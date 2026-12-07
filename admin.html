@@ -219,6 +219,9 @@ body{font-family:'Pretendard',-apple-system,sans-serif;background:var(--bg);colo
 .iv-badge.decide{background:#3C3489;color:#fff}
 .rn-tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:600;margin-top:6px;white-space:nowrap}
 .rn-wait{background:#FEF3E2;color:#7A3D00}.rn-sent{background:#E6F1FB;color:#0C447C}.rn-ok{background:#EAF3DE;color:#27500A}.rn-fail{background:#FCEBEB;color:#A32D2D}.rn-manual{background:#F1EFE8;color:#5F5E5A}
+.ic-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;margin-bottom:12px;background:#EEF4FB;border:1px solid #C7DBF0;border-radius:var(--rsm);font-size:14px;color:#0C3A66}
+.ic-tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:600;margin-top:6px;margin-right:4px;white-space:nowrap}
+.ic-wait{background:#E6F1FB;color:#0C447C}.ic-ok{background:#EAF3DE;color:#27500A}.ic-moved{background:#FCEBEB;color:#A32D2D}.ic-none{background:#F1EFE8;color:#5F5E5A}.ic-fail{background:#FEF3E2;color:#7A3D00}
 .rn-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;margin-bottom:12px;background:#FEF3E2;border:1px solid #F5CFA0;border-radius:var(--rsm);font-size:14px;color:#5A2D00}
 /* 통계 */
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
@@ -711,6 +714,8 @@ function safeUrl(u) {
           </div>
           <!-- 면접 불합격 통보 대기 (슈퍼어드민) -->
           <div id="rejectNotifyBar" class="hidden"></div>
+          <!-- 면접 참석 의향 확인 (슈퍼어드민) -->
+          <div id="intentBar" class="hidden"></div>
           <!-- 칸반 파이프라인 -->
           <div class="pipeline-wrap" id="pipelineWrap"></div>
         </div>
@@ -1010,6 +1015,19 @@ function safeUrl(u) {
       <button class="btn" onclick="rnRefresh()">↻ 수신 결과 확인</button>
       <button class="btn btn-primary" id="rnSendBtn" onclick="rnSend()">선택 발송</button>
       <button class="btn" onclick="closeRejectNotify()">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 면접 참석 의향 확인 -->
+<div id="intentModal" class="confirm-modal hidden">
+  <div class="confirm-inner" style="width:640px;max-width:calc(100vw - 32px);max-height:86vh;overflow:auto;text-align:left">
+    <div class="confirm-title" style="text-align:center">면접 참석 의향 확인</div>
+    <div id="icBody" style="margin-top:10px"></div>
+    <div class="confirm-btns" style="margin-top:16px">
+      <button class="btn" id="icLinkBtn" onclick="icCreate(false)">링크만 만들기</button>
+      <button class="btn btn-primary" id="icSendBtn" onclick="icCreate(true)">선택 알림톡 발송</button>
+      <button class="btn" onclick="closeIntent()">닫기</button>
     </div>
   </div>
 </div>
@@ -2032,6 +2050,7 @@ async function loadApplications() {
   ]);
   window._cachedApprovals = ivApprovals || [];
   window._cachedApprovals2nd = iv2Approvals || [];
+  await _icLoad();
   // 면접관 목록은 loadJobs와 동일 소스(_jobInterviewers1st/2nd) 사용
   window._cachedInterviewers = window._jobInterviewers1st || [];
   window._cachedInterviewers2nd = window._jobInterviewers2nd || [];
@@ -2201,7 +2220,7 @@ function renderPipeline() {
                 ivBadges = `<div class="interviewer-badges" style="margin-top:6px">${ob.html}${decideTag}</div>`;
               }
             }
-            const rnTag = (stage.key === '불합격' && _isIvReject(a)) ? _rnTagHtml(a) : '';
+            const rnTag = ((stage.key === '불합격' && _isIvReject(a)) ? _rnTagHtml(a) : '') + _icTagHtml(a.id);
             return `<div class="app-card" onclick="openModal('${a.id}')">
               <div class="app-card-top">
                 <div class="app-card-avatar" style="background:${ac.bg};color:${ac.color}">${esc((a.name||'?').slice(0,2))}</div>
@@ -2222,6 +2241,7 @@ function renderPipeline() {
     `;
   }).join('');
   renderRejectNotifyBar(apps);
+  renderIntentBar(apps);
   updateStats();
 }
 
@@ -2742,6 +2762,211 @@ async function _rnCall(action, ids, quiet) {
     if (!quiet || f) showToast(`수신 완료 ${d} · 실패 ${f} · 확인 중 ${p}`);
   } else if (action === 'manual') {
     showToast('직접 통보로 기록했습니다');
+  }
+}
+
+// ── 면접 참석 의향 확인 (2026-12-07) ─────────────────────
+// 슈퍼어드민이 지원자를 골라 알림톡(또는 링크)으로 의향 확인 → 지원자가 intent.html에서
+// '참석 의사 있음 / 이직 완료' 선택 → 카드 배지로 표시. 이직 완료여도 자동 처리 없음(표시만)
+const IC_DONE_STAGES = ['최종합격', '불합격'];
+window._intentChecks = {};   // application_id → 최신 의향 확인 1건
+
+async function _icLoad() {
+  window._intentChecks = {};
+  if (adminProfile?.role !== 'superadmin') return;
+  const { data, error } = await sb.from('intent_checks')
+    .select('id, application_id, token, response, responded_at, expires_at, send_status, send_error, sent_at, created_at')
+    .order('created_at', { ascending: false });
+  if (error) { console.warn('intent_checks 불러오기 실패 (SQL 실행 전이면 정상):', error.message); return; }
+  (data || []).forEach(r => { if (!window._intentChecks[r.application_id]) window._intentChecks[r.application_id] = r; });
+}
+function _icState(r) {
+  if (!r) return null;
+  if (r.response === 'attend') return 'attend';
+  if (r.response === 'moved') return 'moved';
+  if (new Date(r.expires_at) <= new Date()) return 'expired';
+  if (r.send_status === 'failed') return 'failed';
+  return 'waiting';
+}
+function _icTagHtml(appId) {
+  if (adminProfile?.role !== 'superadmin') return '';
+  const r = window._intentChecks[appId];
+  const m = {
+    attend:  ['ic-ok',    '✅ 참석 의사 있음'],
+    moved:   ['ic-moved', '🏢 이직 완료'],
+    expired: ['ic-none',  '⌛ 의향 무응답'],
+    failed:  ['ic-fail',  '의향 확인 발송 실패'],
+    waiting: ['ic-wait',  '⏳ 의향 응답 대기'],
+  };
+  const st = _icState(r);
+  if (!st) return '';
+  const [c, t] = m[st];
+  return `<span class="ic-tag ${c}">${t}</span>`;
+}
+function _icUrl(token) { return window.location.href.replace(/[^/]*$/, '') + 'intent.html?token=' + token; }
+function _icDays(a) {
+  const t = a.submitted_at ? new Date(a.submitted_at).getTime() : 0;
+  return t ? Math.floor((Date.now() - t) / 86400000) : null;
+}
+
+function renderIntentBar(apps) {
+  const bar = document.getElementById('intentBar');
+  if (!bar) return;
+  if (adminProfile?.role !== 'superadmin') { bar.className = 'hidden'; bar.innerHTML = ''; return; }
+  const live = (apps || []).filter(a => !IC_DONE_STAGES.includes(a.stage || '지원완료'));
+  const cnt = { waiting: 0, attend: 0, moved: 0 };
+  live.forEach(a => { const st = _icState(window._intentChecks[a.id]); if (st in cnt) cnt[st]++; });
+  const parts = [];
+  if (cnt.waiting) parts.push(`응답 대기 <b>${cnt.waiting}명</b>`);
+  if (cnt.attend) parts.push(`참석 의사 <b>${cnt.attend}명</b>`);
+  if (cnt.moved) parts.push(`이직 완료 <b>${cnt.moved}명</b>`);
+  bar.className = 'ic-bar';
+  bar.innerHTML = `<span>📮 면접 참석 의향 확인${parts.length ? ' — ' + parts.join(' · ') : ''}</span>
+    <button class="btn btn-sm" style="margin-left:auto" onclick="openIntent()">의향 확인 관리</button>`;
+}
+
+let _icMinDays = 0;
+function _icList() {
+  const job = document.getElementById('jobFilter')?.value;
+  return allApps
+    .filter(a => !IC_DONE_STAGES.includes(a.stage || '지원완료') && (!job || a.job_posting_id === job))
+    .filter(a => { const d = _icDays(a); return !_icMinDays || (d != null && d >= _icMinDays); })
+    .sort((x, y) => String(x.submitted_at || '').localeCompare(String(y.submitted_at || ''))); // 오래된 지원자 먼저
+}
+
+async function openIntent() {
+  if (adminProfile?.role !== 'superadmin') { showToast('슈퍼어드민만 사용할 수 있습니다'); return; }
+  document.getElementById('intentModal').classList.remove('hidden');
+  await _icLoad();
+  _icRender();
+}
+function closeIntent() { document.getElementById('intentModal').classList.add('hidden'); renderPipeline(); }
+function icSetMinDays(v) { _icMinDays = parseInt(v, 10) || 0; _icRender(); }
+
+function _icRender() {
+  const body = document.getElementById('icBody');
+  if (!body) return;
+  const list = _icList();
+  const fmt = d => new Date(d).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const filter = `<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13px;color:var(--text2)">
+      진행 중인 지원자 <b>${list.length}명</b> · 지원일 오래된 순
+      <select class="filter-select" style="margin-left:auto" onchange="icSetMinDays(this.value)">
+        ${[[0,'전체'],[30,'지원 30일 이상'],[60,'지원 60일 이상'],[90,'지원 90일 이상']].map(([v,t]) => `<option value="${v}" ${_icMinDays===v?'selected':''}>${t}</option>`).join('')}
+      </select></div>`;
+  if (!list.length) {
+    body.innerHTML = filter + '<div style="padding:24px;text-align:center;color:var(--text3);font-size:13px">해당하는 진행 중 지원자가 없습니다</div>';
+    _icSyncBtn();
+    return;
+  }
+  const rows = list.map(a => {
+    const r = window._intentChecks[a.id];
+    const st = _icState(r);
+    const days = _icDays(a);
+    const done = st === 'attend' || st === 'moved';
+    let info = '';
+    if (r) {
+      if (done) info = `응답 ${fmt(r.responded_at)}`;
+      else if (st === 'expired') info = `${fmt(r.created_at)} 요청 · 응답 없음`;
+      else info = `${fmt(r.sent_at || r.created_at)} ${r.send_status === 'sent' ? '카톡 발송' : r.send_status === 'failed' ? '발송 실패' : '링크 생성'}`;
+    }
+    const err = (st === 'failed' && r.send_error) ? `<div style="font-size:11px;color:var(--r600);margin-top:2px">${esc(r.send_error)}</div>` : '';
+    const copyBtn = (st === 'waiting' || st === 'failed')
+      ? `<button class="btn btn-sm" style="margin-top:4px" onclick="icCopy('${a.id}')">링크 복사</button>` : '';
+    return `<div style="display:flex;align-items:flex-start;gap:10px;padding:10px 2px;border-bottom:0.5px solid var(--border)">
+      <label style="display:flex;align-items:flex-start;gap:10px;flex:1;min-width:0;cursor:pointer">
+        <input type="checkbox" class="ic-chk" value="${a.id}" onchange="_icSyncBtn()" style="width:16px;height:16px;margin-top:2px;flex-shrink:0">
+        <span style="min-width:0">
+          <span style="display:block;font-size:14px;color:var(--text);font-weight:600">${esc(a.name) || '-'}
+            <span style="font-weight:400;font-size:12px;color:var(--text3)">${esc(a.stage || '지원완료')} · 지원 ${days == null ? '-' : days + '일 경과'}</span></span>
+          <span style="display:block;font-size:12px;color:var(--text2)">${esc(a.job_postings?.title) || '-'}</span>
+        </span>
+      </label>
+      <div style="text-align:right;flex-shrink:0">${_icTagHtml(a.id) || '<span class="ic-tag ic-none">미요청</span>'}
+        ${info ? `<div style="font-size:11px;color:var(--text3);margin-top:2px">${info}</div>` : ''}${err}${copyBtn}</div>
+    </div>`;
+  }).join('');
+  body.innerHTML = filter + `<div>${rows}</div>
+    <div style="margin-top:10px;font-size:11.5px;color:var(--text3);line-height:1.6">
+      링크는 7일간 유효하고, 다시 보내면 이전 링크는 만료됩니다. 카카오톡만 발송합니다(문자 대체 없음).<br>
+      알림톡이 아직 설정되지 않았거나 발송에 실패하면 [링크 복사] 후 문자 등으로 직접 전달하세요.<br>
+      '이직 완료' 응답은 표시만 되며, 불합격 처리는 직접 해 주세요.</div>`;
+  _icSyncBtn();
+}
+function _icSyncBtn() {
+  const n = document.querySelectorAll('#icBody .ic-chk:checked').length;
+  const s = document.getElementById('icSendBtn'), l = document.getElementById('icLinkBtn');
+  if (s) s.textContent = n ? `선택 ${n}명 알림톡 발송` : '선택 알림톡 발송';
+  if (l) l.textContent = n ? `선택 ${n}명 링크만 만들기` : '링크만 만들기';
+}
+async function icCopy(appId) {
+  const r = window._intentChecks[appId];
+  if (!r) return;
+  const url = _icUrl(r.token);
+  try { await navigator.clipboard.writeText(url); showToast('✓ 링크 복사됨'); }
+  catch (e) { prompt('아래 링크를 복사해 주세요', url); }
+}
+
+let _icBusy = false;
+async function icCreate(sendKakao) {
+  if (_icBusy) return;
+  const ids = [...document.querySelectorAll('#icBody .ic-chk:checked')].map(c => c.value);
+  if (!ids.length) { showToast('지원자를 선택해 주세요'); return; }
+  if (sendKakao && ids.length > 50) { showToast('한 번에 50명까지 발송할 수 있습니다'); return; }
+  const answered = ids.filter(id => ['attend', 'moved'].includes(_icState(window._intentChecks[id])));
+  const msg = sendKakao
+    ? `${ids.length}명에게 참석 의향 확인 카카오톡을 발송합니다.`
+    : `${ids.length}명의 응답 링크를 만듭니다. (카톡 발송 없음)`;
+  if (!confirm(msg + (answered.length ? `\n\n※ 이미 응답한 ${answered.length}명도 포함되어 있습니다. 새 링크로 다시 묻습니다.` : '') + '\n진행할까요?')) return;
+
+  _icBusy = true;
+  try {
+    const { data: rows, error } = await sb.from('intent_checks')
+      .insert(ids.map(id => ({ application_id: id, created_by: currentAdmin.id, send_status: sendKakao ? null : 'link' })))
+      .select('id, application_id');
+    if (error || !rows?.length) {
+      alert('만들지 못했습니다: ' + (error?.message || '알 수 없는 오류') + '\n\n(intent-check.sql을 먼저 실행했는지 확인해 주세요)');
+      return;
+    }
+    rows.forEach(r => { const a = allApps.find(x => x.id === r.application_id); logAudit(sendKakao ? '참석 의향 확인 요청(카톡)' : '참석 의향 확인 링크 생성', 'application', r.application_id, a?.name); });
+
+    if (!sendKakao) {
+      showToast(`링크 ${rows.length}건 생성 — [링크 복사]로 전달하세요`);
+      return;
+    }
+
+    let res = null, out = {};
+    try {
+      const { data: _s } = await sb.auth.getSession();
+      res = await fetch(SUPABASE_URL + '/functions/v1/send-intent-alimtalk', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'authorization': 'Bearer ' + SUPABASE_KEY, 'apikey': SUPABASE_KEY, 'x-caller-token': _s?.session?.access_token || '' },
+        body: JSON.stringify({ checkIds: rows.map(r => r.id) })
+      });
+      try { out = await res.json(); } catch (e) {}
+    } catch (e) { res = null; }
+
+    if (!res || !res.ok || !out.ok) {
+      // 발송 못 함 → 링크 직접 전달용으로 표시
+      await sb.from('intent_checks').update({ send_status: 'link' }).in('id', rows.map(r => r.id)).is('send_status', null);
+      if (out.code === 'not_configured' || (res && res.status === 404)) {
+        alert('참석 의향 알림톡이 아직 설정되지 않았습니다.\n링크는 만들어졌으니 각 지원자 [링크 복사]로 직접 전달해 주세요.\n\n(카카오 템플릿 승인 후 Secret SOLAPI_TEMPLATE_ID_INTENT 등록 + send-intent-alimtalk 배포 필요)');
+      } else {
+        alert('발송하지 못했습니다: ' + (out.error || (res ? '오류 ' + res.status : '네트워크 오류')) + '\n링크는 만들어졌으니 [링크 복사]로 직접 전달할 수 있습니다.');
+      }
+      return;
+    }
+    const rs = out.results || [];
+    const ok = rs.filter(r => r.ok).length, ng = rs.length - ok;
+    showToast(`카톡 발송 ${ok}명${ng ? ` · 실패 ${ng}명` : ''}`);
+    if (ng) {
+      const nm = id => allApps.find(a => a.id === id)?.name || '-';
+      alert(`발송하지 못한 지원자가 있습니다.\n\n${rs.filter(r => !r.ok).map(r => `· ${nm(r.applicationId)}: ${r.error}`).join('\n')}\n\n[링크 복사]로 직접 전달해 주세요.`);
+    }
+  } finally {
+    _icBusy = false;
+    await _icLoad();
+    _icRender();
+    renderPipeline();
   }
 }
 

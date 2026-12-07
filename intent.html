@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>면접 참석 의향 확인 | 엘앤티렉서스(주)</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Pretendard',-apple-system,sans-serif;background:#F5F4F0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;color:#1a1a1a}
+  .card{background:#fff;border-radius:16px;padding:36px 28px;max-width:480px;width:100%;box-shadow:0 4px 24px rgba(0,0,0,.1)}
+  .logo{font-size:13px;font-weight:600;color:#534AB7;margin-bottom:22px}
+  h1{font-size:21px;font-weight:700;margin-bottom:8px;line-height:1.4}
+  .sub{font-size:15px;color:#555;margin-bottom:24px;line-height:1.7}
+  .opt{display:block;width:100%;text-align:left;border:2px solid #E8E7E2;border-radius:12px;padding:16px 18px;margin-bottom:12px;background:#fff;cursor:pointer;font-family:inherit;transition:all .2s}
+  .opt:hover{border-color:#534AB7;background:#FAFAFE}
+  .opt.selected{border-color:#534AB7;background:#EEEDFE}
+  .opt-title{font-size:16px;font-weight:700;color:#1a1a1a}
+  .opt-desc{font-size:13px;color:#666;margin-top:4px}
+  .btn{width:100%;padding:16px;border-radius:10px;font-size:15px;font-weight:600;border:none;cursor:pointer;margin-top:8px;font-family:inherit}
+  .btn-primary{background:#534AB7;color:#fff}
+  .btn-primary:disabled{background:#C4C2E0;cursor:not-allowed}
+  .center{text-align:center;padding:16px 0}
+  .icon{font-size:44px;margin-bottom:14px}
+  .contact{margin-top:22px;padding:14px;background:#F5F4F0;border-radius:10px;text-align:center}
+  .contact .t{font-size:12px;color:#666;font-weight:600}
+  .contact .p{font-size:14px;font-weight:700;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="card" id="app">
+  <div class="center" style="color:#666;padding:50px 0">불러오는 중...</div>
+</div>
+<script>
+const SUPABASE_URL = 'https://qiekooojogqifgzqagnb.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_rxoD0FpAJ_fonVDTCZAfgg_jGZnMLQu';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const token = new URLSearchParams(location.search).get('token') || '';
+let choice = null;
+
+function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+const CONTACT = `<div class="contact"><div class="t">엘앤티렉서스(주) 채용담당자</div><div class="p">📞 02-2188-3565</div></div>`;
+const LABEL = { attend: '면접 참석 의사 있음', moved: '이직 완료 (참석하지 않음)' };
+function render(html){ document.getElementById('app').innerHTML = `<div class="logo">엘앤티렉서스(주) 채용</div>${html}`; }
+function msg(icon, title, sub){ render(`<div class="center"><div class="icon">${icon}</div><h1>${title}</h1><div class="sub" style="margin-bottom:0">${sub}</div></div>${CONTACT}`); }
+
+async function init() {
+  if (!/^[0-9a-f-]{36}$/i.test(token)) { msg('⚠️', '유효하지 않은 링크입니다', '받으신 카카오톡의 버튼을 다시 눌러 주세요.'); return; }
+  const { data, error } = await sb.rpc('get_intent_check', { p_token: token });
+  if (error || !data) { msg('⚠️', '잠시 후 다시 시도해 주세요', '일시적인 오류가 발생했습니다.'); return; }
+  if (data.status === 'invalid') { msg('⚠️', '유효하지 않은 링크입니다', '받으신 카카오톡의 버튼을 다시 눌러 주세요.'); return; }
+  if (data.status === 'expired') { msg('⌛', '응답 기간이 지난 링크입니다', '문의사항은 채용담당자에게 연락해 주세요.'); return; }
+  if (data.status === 'answered') { msg('✅', '이미 응답하셨습니다', `응답 내용: <b>${esc(LABEL[data.response] || '-')}</b><br>변경이 필요하시면 채용담당자에게 연락해 주세요.`); return; }
+  showForm(data.name, data.title);
+}
+
+function showForm(name, title) {
+  render(`
+    <h1>면접 참석 의향을 알려주세요</h1>
+    <div class="sub">${esc(name)}님, <b>${esc(title || '채용')}</b>에 지원해 주셔서 감사합니다.<br>전형 진행에 앞서 현재 면접 참석 의향을 확인드립니다.</div>
+    <button class="opt" id="o-attend" onclick="pick('attend')">
+      <div class="opt-title">🙋 면접 참석 의사 있음</div>
+      <div class="opt-desc">전형을 계속 진행하고 싶습니다</div>
+    </button>
+    <button class="opt" id="o-moved" onclick="pick('moved')">
+      <div class="opt-title">🏢 이직 완료</div>
+      <div class="opt-desc">다른 곳에 입사하여 면접에 참석하지 않습니다</div>
+    </button>
+    <button class="btn btn-primary" id="submitBtn" onclick="submit()" disabled>응답 제출</button>
+    <div style="font-size:12px;color:#999;text-align:center;margin-top:12px">제출 후에는 변경이 어렵습니다.</div>
+    ${CONTACT}`);
+}
+function pick(v) {
+  choice = v;
+  document.querySelectorAll('.opt').forEach(el => el.classList.remove('selected'));
+  document.getElementById('o-' + v).classList.add('selected');
+  document.getElementById('submitBtn').disabled = false;
+}
+async function submit() {
+  if (!choice) return;
+  if (!confirm(`'${LABEL[choice]}'(으)로 제출하시겠습니까?`)) return;
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true; btn.textContent = '제출 중...';
+  const { data, error } = await sb.rpc('submit_intent_check', { p_token: token, p_response: choice });
+  if (error || !data?.ok) {
+    btn.disabled = false; btn.textContent = '응답 제출';
+    alert((data && data.error) || '오류가 발생했습니다. 다시 시도해 주세요.');
+    return;
+  }
+  if (choice === 'attend') msg('🙌', '응답이 전달되었습니다', '참석 의사를 알려주셔서 감사합니다.<br>전형 일정은 채용담당자가 다시 안내드리겠습니다.');
+  else msg('🎉', '응답이 전달되었습니다', '새로운 곳에서의 시작을 축하드립니다.<br>지원해 주셔서 진심으로 감사합니다.');
+}
+init();
+</script>
+</body>
+</html>
