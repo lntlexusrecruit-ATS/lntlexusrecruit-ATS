@@ -2769,6 +2769,7 @@ async function _rnCall(action, ids, quiet) {
 // 슈퍼어드민이 지원자를 골라 알림톡(또는 링크)으로 의향 확인 → 지원자가 intent.html에서
 // '참석 의사 있음 / 이직 완료' 선택 → 카드 배지로 표시. 이직 완료여도 자동 처리 없음(표시만)
 const IC_DONE_STAGES = ['최종합격', '불합격'];
+const IC_TARGET_STAGE = '1차면접'; // 발송 대상: 1차 면접 대상자만 (2026-12-08)
 window._intentChecks = {};   // application_id → 최신 의향 확인 1건
 
 async function _icLoad() {
@@ -2813,7 +2814,7 @@ function renderIntentBar(apps) {
   const bar = document.getElementById('intentBar');
   if (!bar) return;
   if (adminProfile?.role !== 'superadmin') { bar.className = 'hidden'; bar.innerHTML = ''; return; }
-  const live = (apps || []).filter(a => !IC_DONE_STAGES.includes(a.stage || '지원완료'));
+  const live = (apps || []).filter(a => a.stage === IC_TARGET_STAGE);
   const cnt = { waiting: 0, attend: 0, moved: 0 };
   live.forEach(a => { const st = _icState(window._intentChecks[a.id]); if (st in cnt) cnt[st]++; });
   const parts = [];
@@ -2829,7 +2830,7 @@ let _icMinDays = 0;
 function _icList() {
   const job = document.getElementById('jobFilter')?.value;
   return allApps
-    .filter(a => !IC_DONE_STAGES.includes(a.stage || '지원완료') && (!job || a.job_posting_id === job))
+    .filter(a => a.stage === IC_TARGET_STAGE && (!job || a.job_posting_id === job))
     .filter(a => { const d = _icDays(a); return !_icMinDays || (d != null && d >= _icMinDays); })
     .sort((x, y) => String(x.submitted_at || '').localeCompare(String(y.submitted_at || ''))); // 오래된 지원자 먼저
 }
@@ -2849,12 +2850,12 @@ function _icRender() {
   const list = _icList();
   const fmt = d => new Date(d).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
   const filter = `<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13px;color:var(--text2)">
-      진행 중인 지원자 <b>${list.length}명</b> · 지원일 오래된 순
+      1차 면접 대상자 <b>${list.length}명</b> · 지원일 오래된 순
       <select class="filter-select" style="margin-left:auto" onchange="icSetMinDays(this.value)">
         ${[[0,'전체'],[30,'지원 30일 이상'],[60,'지원 60일 이상'],[90,'지원 90일 이상']].map(([v,t]) => `<option value="${v}" ${_icMinDays===v?'selected':''}>${t}</option>`).join('')}
       </select></div>`;
   if (!list.length) {
-    body.innerHTML = filter + '<div style="padding:24px;text-align:center;color:var(--text3);font-size:13px">해당하는 진행 중 지원자가 없습니다</div>';
+    body.innerHTML = filter + '<div style="padding:24px;text-align:center;color:var(--text3);font-size:13px">해당하는 1차 면접 대상자가 없습니다</div>';
     _icSyncBtn();
     return;
   }
@@ -2887,7 +2888,7 @@ function _icRender() {
   }).join('');
   body.innerHTML = filter + `<div>${rows}</div>
     <div style="margin-top:10px;font-size:11.5px;color:var(--text3);line-height:1.6">
-      링크는 7일간 유효하고, 다시 보내면 이전 링크는 만료됩니다. 카카오톡만 발송합니다(문자 대체 없음).<br>
+      링크는 만든 시점부터 1일(24시간) 유효하고, 다시 보내면 이전 링크는 만료됩니다. 카카오톡만 발송합니다(문자 대체 없음).<br>
       알림톡이 아직 설정되지 않았거나 발송에 실패하면 [링크 복사] 후 문자 등으로 직접 전달하세요.<br>
       '이직 완료' 응답은 표시만 되며, 불합격 처리는 직접 해 주세요.</div>`;
   _icSyncBtn();
@@ -2909,8 +2910,9 @@ async function icCopy(appId) {
 let _icBusy = false;
 async function icCreate(sendKakao) {
   if (_icBusy) return;
-  const ids = [...document.querySelectorAll('#icBody .ic-chk:checked')].map(c => c.value);
-  if (!ids.length) { showToast('지원자를 선택해 주세요'); return; }
+  const ids = [...document.querySelectorAll('#icBody .ic-chk:checked')].map(c => c.value)
+    .filter(id => allApps.find(a => a.id === id)?.stage === IC_TARGET_STAGE);
+  if (!ids.length) { showToast('1차 면접 대상자를 선택해 주세요'); return; }
   if (sendKakao && ids.length > 50) { showToast('한 번에 50명까지 발송할 수 있습니다'); return; }
   const answered = ids.filter(id => ['attend', 'moved'].includes(_icState(window._intentChecks[id])));
   const msg = sendKakao
