@@ -5639,6 +5639,14 @@ async function downloadResume(appId) {
       nullGetter: () => ''
     });
 
+    // Word에 넣을 수 없는 보이지 않는 문자 제거 (복사·붙여넣기로 섞인 \u000b 등 → 'XML corrupt characters' 오류 방지, 2026-12-09)
+    const _xmlSafe = v => typeof v === 'string'
+      ? v.replace(/\u000b|\u000c/g, '\n')
+         .replace(/[\u0000-\u0008\u000e-\u001f\ufffe\uffff]/g, '')
+         .replace(/[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/g, '')
+      : v;
+    Object.keys(data).forEach(k => { data[k] = _xmlSafe(data[k]); });
+
     doc.setData(data);
     doc.render();
 
