@@ -1019,6 +1019,19 @@ function safeUrl(u) {
   </div>
 </div>
 
+<!-- 1차 면접 일괄 일정 -->
+<div id="bulkSchedModal" class="confirm-modal hidden">
+  <div class="confirm-inner" style="width:760px;max-width:calc(100vw - 32px);max-height:88vh;overflow:auto;text-align:left">
+    <div class="confirm-title" style="text-align:center" id="bsTitle">1차 면접 일괄 일정</div>
+    <div id="bsBody" style="margin-top:10px"></div>
+    <div class="confirm-btns" style="margin-top:16px">
+      <button class="btn" onclick="bsRefresh()">↻ 현황 새로고침</button>
+      <button class="btn btn-primary" id="bsSendBtn" onclick="bsSend()">선택 발송</button>
+      <button class="btn" onclick="closeBulkSched()">닫기</button>
+    </div>
+  </div>
+</div>
+
 <!-- 면접 참석 의향 확인 -->
 <div id="intentModal" class="confirm-modal hidden">
   <div class="confirm-inner" style="width:640px;max-width:calc(100vw - 32px);max-height:86vh;overflow:auto;text-align:left">
@@ -2196,12 +2209,14 @@ function renderPipeline() {
   const interviewers = window._jobInterviewers1st || window._cachedInterviewers || [];
   wrap.innerHTML = PIPELINE.map(stage => {
     const stageApps = apps.filter(a => (a.stage || '지원완료') === stage.key);
+    const bulkBtn = (stage.key === '1차면접' && adminProfile?.role === 'superadmin')
+      ? `<button class="btn btn-sm" style="margin-left:auto;padding:3px 8px;font-size:12px" onclick="event.stopPropagation();openBulkSched()">📅 일괄 일정</button>` : '';
     return `
       <div class="pipeline-col">
         <div class="col-header" style="background:${stage.bg}35">
           <div class="col-dot" style="background:${stage.color}"></div>
           <div class="col-name" style="color:${stage.textColor}">${stage.label}</div>
-          <span class="col-count" style="background:${stage.bg};color:${stage.textColor}">${stageApps.length}</span>
+          <span class="col-count" style="background:${stage.bg};color:${stage.textColor}">${stageApps.length}</span>${bulkBtn}
         </div>
         <div class="col-body">
           ${stageApps.length ? stageApps.map((a,i) => {
@@ -2763,6 +2778,299 @@ async function _rnCall(action, ids, quiet) {
   } else if (action === 'manual') {
     showToast('직접 통보로 기록했습니다');
   }
+}
+
+// ── 1차 면접 일괄 일정 (2026-12-10) ──────────────────────
+// 여러 1차 면접 대상자에게 같은 후보 시간을 한 번에 발송 → 선착순 (먼저 확정한 시간은
+// 다른 지원자 화면에서 '마감' — 기존 get-interview-slots / confirm-interview-slot 충돌 검사 그대로 사용)
+// 서버 변경 없음. 지원자별로 기존과 같은 방식(interview_slots + interview_selections + send-alimtalk)
+const BS_EXPIRE_HOURS = 2; // 승인된 알림톡 문구("2시간 동안 유효")와 동일하게 유지
+let _bsJob = '', _bsDates = [], _bsStep = 60, _bsBlocked = new Map(), _bsSels = {}, _bsIvCount = 0, _bsBusy = false, _bsProgress = '';
+
+function _bsHM(t) { return String(t || '').slice(0, 5); }
+function _bsMin(t) { const [h, m] = _bsHM(t).split(':').map(Number); return h * 60 + m; }
+function _bsStr(m) { return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; }
+
+function _bsJobs() {
+  const ids = [...new Set(allApps.filter(a => a.stage === '1차면접').map(a => a.job_posting_id))];
+  return ids.map(id => ({ id, title: allApps.find(a => a.job_posting_id === id)?.job_postings?.title || '-' }));
+}
+function _bsApps() { return allApps.filter(a => a.stage === '1차면접' && a.job_posting_id === _bsJob).sort((x, y) => String(x.submitted_at || '').localeCompare(String(y.submitted_at || ''))); }
+
+// 지원자별 현재 일정 상태
+function _bsState(appId) {
+  const s = _bsSels[appId];
+  if (!s || (s.interview_round || 1) !== 1) return { k: 'none' };
+  if (s.slot_id) return { k: 'done', s };
+  if (s.response_type === 'declined') return { k: 'declined', s };
+  if (s.response_type === 'unavailable') return { k: 'unavail', s };
+  if (s.token && s.expires_at && new Date(s.expires_at) > new Date()) return { k: 'wait', s };
+  if (s.token) return { k: 'expired', s };
+  return { k: 'none' };
+}
+
+async function openBulkSched() {
+  if (adminProfile?.role !== 'superadmin') { showToast('슈퍼어드민만 사용할 수 있습니다'); return; }
+  const jobs = _bsJobs();
+  if (!jobs.length) { showToast('1차 면접 단계 지원자가 없습니다'); return; }
+  const f = document.getElementById('jobFilter')?.value;
+  _bsJob = jobs.some(j => j.id === f) ? f : (_bsJob && jobs.some(j => j.id === _bsJob) ? _bsJob : jobs[0].id);
+  _bsDates = []; _bsProgress = '';
+  document.getElementById('bulkSchedModal').classList.remove('hidden');
+  await _bsLoad();
+}
+function closeBulkSched() { if (_bsBusy) return; document.getElementById('bulkSchedModal').classList.add('hidden'); }
+async function bsSetJob(id) { _bsJob = id; _bsDates = []; await _bsLoad(); }
+async function bsRefresh() { if (!_bsBusy) await _bsLoad(); }
+
+async function _bsLoad() {
+  const body = document.getElementById('bsBody');
+  body.innerHTML = '<div class="loading"><div class="spinner"></div>불러오는 중...</div>';
+  const apps = _bsApps();
+  const job = allJobs.find(j => j.id === _bsJob) || {};
+  _bsStep = (apps[0]?.job_postings?.job_category === '영업') ? 30 : 60;
+  if (!_bsDates.length) {
+    let loc = job.interview_location_1st || '';
+    if (!loc) { try { const { data: jp } = await sb.from('job_postings').select('interview_location_1st').eq('id', _bsJob).maybeSingle(); loc = jp?.interview_location_1st || ''; } catch (e) {} }
+    _bsDates = [{ date: '', start: '10:00', end: '17:00', loc }];
+  }
+  // 현재 일정 상태
+  _bsSels = {};
+  if (apps.length) {
+    const { data } = await sb.from('interview_selections')
+      .select('*, interview_slots(slot_date, slot_time, slot_location)').in('application_id', apps.map(a => a.id));
+    (data || []).forEach(r => { _bsSels[r.application_id] = r; });
+  }
+  // 면접관 일정 충돌 (같은 면접관이 이미 확정된 시간) — 개별 일정 화면과 같은 기준
+  _bsBlocked = new Map(); _bsIvCount = 0;
+  try {
+    const { data: ivs } = await sb.from('job_interviewers').select('admin_id').eq('job_id', _bsJob);
+    const adminIds = [...new Set((ivs || []).map(i => i.admin_id).filter(Boolean))];
+    _bsIvCount = adminIds.length;
+    if (adminIds.length) {
+      const [{ data: as1 }, { data: as2 }] = await Promise.all([
+        sb.from('job_interviewers').select('job_id').in('admin_id', adminIds),
+        sb.from('job_interviewers_2nd').select('job_id').in('admin_id', adminIds)
+      ]);
+      const j1 = [...new Set((as1 || []).map(r => r.job_id))], j2 = [...new Set((as2 || []).map(r => r.job_id))];
+      const allJ = [...new Set([...j1, ...j2])];
+      if (allJ.length) {
+        const { data: rel } = await sb.from('applications').select('id, name, job_posting_id').in('job_posting_id', allJ);
+        const meta = {}; (rel || []).forEach(r => { meta[r.id] = r; });
+        const relIds = Object.keys(meta);
+        for (let i = 0; i < relIds.length; i += 200) {
+          const { data: cs } = await sb.from('interview_selections')
+            .select('application_id, interview_round, interview_slots(slot_date, slot_time, interview_round)')
+            .in('application_id', relIds.slice(i, i + 200)).not('slot_id', 'is', null);
+          (cs || []).forEach(c => {
+            const sl = c.interview_slots, m = meta[c.application_id];
+            if (!sl || !m) return;
+            const rd = c.interview_round || sl.interview_round || 1;
+            if (rd === 2 ? j2.includes(m.job_posting_id) : j1.includes(m.job_posting_id))
+              _bsBlocked.set(`${sl.slot_date}|${_bsHM(sl.slot_time)}`, `${m.name} ${rd}차면접`);
+          });
+        }
+      }
+    }
+  } catch (e) { console.error('bulk conflict check error', e); }
+  _bsRender();
+}
+
+// 입력값 → 후보 시간 목록
+function _bsSlots() {
+  const out = [];
+  _bsDates.forEach(d => {
+    if (!d.date || !d.start) return;
+    const s = _bsMin(d.start), e = d.end ? _bsMin(d.end) : s + _bsStep;
+    for (let t = s; t < e; t += _bsStep) {
+      const time = _bsStr(t);
+      out.push({ date: d.date, time, end: _bsStr(Math.min(t + _bsStep, e)), loc: (d.loc || '').trim(), blocked: _bsBlocked.get(`${d.date}|${time}`) || '' });
+    }
+  });
+  return out;
+}
+function bsDateSet(i, k, v) { _bsDates[i][k] = v; _bsRenderSlots(); }
+function bsDateAdd() { _bsReadDates(); const last = _bsDates[_bsDates.length - 1] || {}; _bsDates.push({ date: '', start: last.start || '10:00', end: last.end || '17:00', loc: last.loc || '' }); _bsRender(); }
+function bsDateDel(i) { _bsReadDates(); _bsDates.splice(i, 1); if (!_bsDates.length) _bsDates.push({ date: '', start: '10:00', end: '17:00', loc: '' }); _bsRender(); }
+function bsSetStep(v) { _bsStep = parseInt(v, 10) || 60; _bsRenderSlots(); }
+function _bsReadDates() {
+  _bsDates.forEach((d, i) => {
+    ['date', 'start', 'end', 'loc'].forEach(k => { const el = document.getElementById(`bs_${k}_${i}`); if (el) d[k] = el.value; });
+  });
+}
+function _bsRenderSlots() {
+  const box = document.getElementById('bsSlotPreview');
+  if (!box) return;
+  const slots = _bsSlots();
+  const ok = slots.filter(s => !s.blocked);
+  const n = document.querySelectorAll('#bsBody .bs-chk:checked').length;
+  if (!slots.length) { box.innerHTML = '<div style="font-size:12px;color:var(--text3)">날짜와 시간을 입력하면 후보 시간이 여기에 표시됩니다</div>'; _bsSyncBtn(); return; }
+  box.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:4px">${slots.map(s => s.blocked
+      ? `<span title="면접관 일정 중복: ${esc(s.blocked)}" style="font-size:12px;padding:3px 7px;border-radius:6px;background:#F1EFE8;color:#999;text-decoration:line-through">${s.date.slice(5).replace('-', '/')} ${s.time}</span>`
+      : `<span style="font-size:12px;padding:3px 7px;border-radius:6px;background:#EEEDFE;color:#3C3489">${s.date.slice(5).replace('-', '/')} ${s.time}</span>`).join('')}</div>
+    <div style="font-size:12px;color:var(--text2);margin-top:6px">후보 시간 <b>${ok.length}개</b>${slots.length > ok.length ? ` (면접관 일정 중복 ${slots.length - ok.length}개 자동 제외)` : ''} · 선택 대상 <b>${n}명</b>
+      ${ok.length && n > ok.length ? `<span style="color:#B25C00"> — 시간이 인원보다 적어 늦게 들어온 지원자는 고를 시간이 없습니다</span>` : ''}</div>`;
+  _bsSyncBtn();
+}
+function _bsSyncBtn() {
+  const b = document.getElementById('bsSendBtn');
+  if (!b) return;
+  const n = document.querySelectorAll('#bsBody .bs-chk:checked').length;
+  b.textContent = _bsBusy ? '발송 중...' : (n ? `${n}명에게 알림톡 발송` : '선택 발송');
+}
+function bsToggleAll(on) { document.querySelectorAll('#bsBody .bs-chk:not(:disabled)').forEach(c => { c.checked = on; }); _bsRenderSlots(); }
+
+function _bsRender() {
+  const body = document.getElementById('bsBody');
+  const jobs = _bsJobs();
+  const apps = _bsApps();
+  const fmtExp = d => { const ms = new Date(d) - new Date(); const m = Math.max(0, Math.floor(ms / 60000)); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')} 남음`; };
+  const cnt = { done: 0, wait: 0, unavail: 0, declined: 0, expired: 0, none: 0 };
+  apps.forEach(a => cnt[_bsState(a.id).k]++);
+  const chip = (bg, fg, t) => `<span style="font-size:12px;padding:3px 10px;border-radius:12px;background:${bg};color:${fg};font-weight:600">${t}</span>`;
+  const summary = `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+    ${chip('#EAF3DE', '#27500A', `확정 ${cnt.done}`)}${chip('#E6F1FB', '#0C447C', `응답 대기 ${cnt.wait}`)}${chip('#FEF3E2', '#7A3D00', `참석불가 ${cnt.unavail}`)}${chip('#FCEBEB', '#A32D2D', `포기 ${cnt.declined}`)}${chip('#F1EFE8', '#5F5E5A', `만료·미발송 ${cnt.expired + cnt.none}`)}</div>`;
+
+  const rows = apps.map(a => {
+    const st = _bsState(a.id), s = st.s;
+    let tag = '', extra = '';
+    if (st.k === 'done') { const sl = s.interview_slots || {}; tag = `<span style="color:#27500A;font-weight:600">✓ ${formatSlotDate(sl.slot_date)} ${formatSlotTime(sl.slot_time)} 확정</span>`; }
+    else if (st.k === 'wait') { tag = `<span style="color:#0C447C;font-weight:600">⏳ 응답 대기 · ${fmtExp(s.expires_at)}</span>`; extra = `<button class="btn btn-sm" style="margin-left:6px;padding:2px 8px;font-size:11.5px" onclick="bsCopy('${a.id}')">링크 복사</button>`; }
+    else if (st.k === 'unavail') tag = `<span style="color:#7A3D00;font-weight:600" title="${esc(s.available_dates || '')}">참석불가 · ${esc((s.available_dates || '').slice(0, 24))}</span>`;
+    else if (st.k === 'declined') tag = `<span style="color:#A32D2D;font-weight:600">❌ 면접 포기 · ${esc(s.decline_reason || '-')}</span>`;
+    else if (st.k === 'expired') tag = `<span style="color:#888">⌛ 링크 만료 (미응답)</span>`;
+    else tag = `<span style="color:#888">미발송</span>`;
+    const lock = st.k === 'done';
+    const def = !lock && st.k !== 'declined';
+    return `<div style="display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:0.5px solid var(--border);font-size:13.5px">
+      <label style="display:flex;align-items:center;gap:8px;flex:1;min-width:0;cursor:${lock ? 'default' : 'pointer'}">
+        <input type="checkbox" class="bs-chk" value="${a.id}" ${lock ? 'disabled' : (def ? 'checked' : '')} onchange="_bsRenderSlots()" style="width:16px;height:16px">
+        <span style="font-weight:600;color:var(--text)">${esc(a.name) || '-'}</span>
+      </label>
+      <span style="text-align:right;font-size:12.5px">${tag}${extra}</span>
+    </div>`;
+  }).join('');
+
+  const dateRows = _bsDates.map((d, i) => `
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px;background:var(--surface2);border-radius:var(--rxs);margin-bottom:6px">
+      <input type="date" id="bs_date_${i}" value="${esc(d.date)}" onchange="bsDateSet(${i},'date',this.value)" style="padding:6px;border:0.5px solid var(--border);border-radius:var(--rxs);font-size:13px">
+      <input type="time" id="bs_start_${i}" value="${esc(d.start)}" onchange="bsDateSet(${i},'start',this.value)" style="padding:6px;border:0.5px solid var(--border);border-radius:var(--rxs);font-size:13px">
+      <span style="font-size:12px">~</span>
+      <input type="time" id="bs_end_${i}" value="${esc(d.end)}" onchange="bsDateSet(${i},'end',this.value)" style="padding:6px;border:0.5px solid var(--border);border-radius:var(--rxs);font-size:13px">
+      <input type="text" id="bs_loc_${i}" value="${esc(d.loc)}" placeholder="장소" onchange="bsDateSet(${i},'loc',this.value)" style="flex:1;min-width:120px;padding:6px;border:0.5px solid var(--border);border-radius:var(--rxs);font-size:13px">
+      ${_bsDates.length > 1 ? `<button class="btn btn-sm" onclick="bsDateDel(${i})">삭제</button>` : ''}
+    </div>`).join('');
+
+  const ivWarn = !_bsIvCount ? `<div style="margin-bottom:10px;padding:9px 12px;background:#FCEBEB;border-radius:8px;font-size:12.5px;color:#A32D2D;line-height:1.6">
+    ⚠ 이 공고에 1차 면접관이 지정되어 있지 않습니다. 이 상태에서는 <b>선착순 마감이 작동하지 않아</b> 여러 명이 같은 시간을 고를 수 있습니다.<br>공고 관리에서 1차 면접관을 먼저 지정해 주세요.</div>` : '';
+
+  body.innerHTML = `
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:13px">
+      <span style="color:var(--text2)">공고</span>
+      <select class="filter-select" onchange="bsSetJob(this.value)" ${_bsBusy ? 'disabled' : ''}>${jobs.map(j => `<option value="${j.id}" ${j.id === _bsJob ? 'selected' : ''}>${esc(j.title)}</option>`).join('')}</select>
+    </div>
+    ${ivWarn}
+    ${_bsProgress ? `<div style="margin-bottom:10px;padding:9px 12px;background:var(--surface2);border-radius:8px;font-size:12.5px;line-height:1.7;white-space:pre-line">${_bsProgress}</div>` : ''}
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px">
+      <div>
+        <div style="display:flex;align-items:center;margin-bottom:6px">
+          <span style="font-size:13px;font-weight:700">1차 면접 대상자 ${apps.length}명</span>
+          <span style="margin-left:auto;font-size:12px"><a href="javascript:void(0)" onclick="bsToggleAll(true)">전체 선택</a> · <a href="javascript:void(0)" onclick="bsToggleAll(false)">해제</a></span>
+        </div>
+        ${summary}
+        <div style="max-height:46vh;overflow:auto">${rows || '<div style="padding:16px;color:var(--text3);font-size:13px">대상자가 없습니다</div>'}</div>
+      </div>
+      <div>
+        <div style="display:flex;align-items:center;margin-bottom:6px">
+          <span style="font-size:13px;font-weight:700">후보 시간 (선택한 모두에게 동일)</span>
+          <select class="filter-select" style="margin-left:auto;font-size:12px" onchange="bsSetStep(this.value)">
+            ${[30, 60].map(v => `<option value="${v}" ${_bsStep === v ? 'selected' : ''}>${v}분 간격</option>`).join('')}
+          </select>
+        </div>
+        ${dateRows}
+        <button class="btn btn-sm" onclick="bsDateAdd()">+ 날짜 추가</button>
+        <div id="bsSlotPreview" style="margin-top:10px"></div>
+        <div style="margin-top:10px;padding:9px 12px;background:#FEF3E2;border-radius:8px;font-size:12.5px;color:#7A3D00;line-height:1.6">
+          선착순: 먼저 확정한 지원자의 시간은 나머지 지원자 화면에서 '마감'으로 바뀝니다.<br>
+          링크는 발송 후 ${BS_EXPIRE_HOURS}시간 유효합니다. 이미 발송된 지원자에게 다시 보내면 기존 링크와 후보 시간은 무효가 됩니다.
+        </div>
+      </div>
+    </div>`;
+  _bsRenderSlots();
+}
+
+async function bsCopy(appId) {
+  const s = _bsSels[appId];
+  if (!s?.token) return;
+  const url = window.location.href.replace(/[^/]*$/, '') + 'schedule-select.html?token=' + s.token;
+  try { await navigator.clipboard.writeText(url); showToast('✓ 링크 복사됨'); } catch (e) { prompt('아래 링크를 복사해 주세요', url); }
+}
+
+async function bsSend() {
+  if (_bsBusy) return;
+  _bsReadDates();
+  const ids = [...document.querySelectorAll('#bsBody .bs-chk:checked')].map(c => c.value)
+    .filter(id => { const a = allApps.find(x => x.id === id); return a && a.stage === '1차면접' && _bsState(id).k !== 'done'; });
+  if (!ids.length) { showToast('발송할 지원자를 선택해 주세요'); return; }
+  const slots = _bsSlots().filter(s => !s.blocked);
+  if (!slots.length) { showToast('후보 시간을 입력해 주세요'); return; }
+  if (slots.some(s => s.date < new Date().toISOString().slice(0, 10))) { showToast('지난 날짜가 포함되어 있습니다'); return; }
+  const resend = ids.filter(id => ['wait', 'unavail', 'declined', 'expired'].includes(_bsState(id).k)).length;
+  let msg = `${ids.length}명에게 같은 후보 시간 ${slots.length}개로 면접 일정 선택 알림톡을 발송합니다.\n(선착순 · 링크 ${BS_EXPIRE_HOURS}시간 유효)`;
+  if (resend) msg += `\n\n※ 이미 발송했던 ${resend}명은 기존 링크·후보 시간이 무효가 되고 새로 발송됩니다.`;
+  if (!_bsIvCount) msg += `\n\n⚠ 1차 면접관이 지정되지 않아 선착순 마감이 작동하지 않습니다.`;
+  if (!confirm(msg + '\n\n진행할까요?')) return;
+
+  _bsBusy = true; _bsSyncBtn();
+  const results = [];
+  const base = window.location.href.replace(/[^/]*$/, '');
+  for (let i = 0; i < ids.length; i++) {
+    const id = ids[i];
+    const a = allApps.find(x => x.id === id);
+    _bsProgress = `발송 중... ${i + 1} / ${ids.length} (${esc(a?.name || '-')})`;
+    const pg = document.getElementById('bsBody').querySelector('div[style*="white-space:pre-line"]');
+    if (pg) pg.textContent = _bsProgress; else _bsRender();
+    try {
+      // 1) 이 지원자의 기존 1차 후보 시간 정리 (확정된 일정이 없는 지원자만 대상)
+      const { error: delErr } = await sb.from('interview_slots').delete().eq('application_id', id).eq('interview_round', 1);
+      if (delErr) throw new Error('기존 후보 시간 정리 실패: ' + delErr.message);
+      // 2) 같은 후보 시간 등록 (지원자에게 보이는 '발송 후보' 상태)
+      const { error: insErr } = await sb.from('interview_slots').insert(slots.map(s => ({
+        application_id: id, interview_round: 1, slot_date: s.date, slot_time: s.time, slot_time_end: s.end,
+        slot_location: s.loc || null, is_confirmed: true, created_by: currentAdmin.id
+      })));
+      if (insErr) throw new Error('후보 시간 저장 실패: ' + insErr.message);
+      // 3) 선택 링크 (기존 레코드 있으면 초기화 후 재사용)
+      const token = crypto.randomUUID();
+      const expiresAt = new Date(Date.now() + BS_EXPIRE_HOURS * 3600 * 1000).toISOString();
+      const { data: ex } = await sb.from('interview_selections').select('id').eq('application_id', id).maybeSingle();
+      if (ex) {
+        const b = { token, slot_id: null, expires_at: expiresAt, selected_at: null, interview_round: 1 };
+        const { error: u1 } = await sb.from('interview_selections')
+          .update({ ...b, response_type: null, decline_reason: null, decline_detail: null, available_dates: null, responded_at: null }).eq('id', ex.id);
+        if (u1) { const { error: u2 } = await sb.from('interview_selections').update(b).eq('id', ex.id); if (u2) throw new Error('링크 저장 실패: ' + u2.message); }
+      } else {
+        const { error: i1 } = await sb.from('interview_selections').insert({ application_id: id, token, expires_at: expiresAt, interview_round: 1 });
+        if (i1) throw new Error('링크 저장 실패: ' + i1.message);
+      }
+      logAudit('1차 면접 일괄 일정 발송', 'application', id, a?.name);
+      // 4) 알림톡
+      const r = await sendAlimtalk(token);
+      results.push({ id, name: a?.name, ok: r.ok, msg: r.msg, url: base + 'schedule-select.html?token=' + token });
+    } catch (e) {
+      results.push({ id, name: a?.name, ok: false, fail: true, msg: e.message || '오류' });
+    }
+  }
+  _bsBusy = false;
+  const okN = results.filter(r => r.ok).length;
+  const linkOnly = results.filter(r => !r.ok && !r.fail);
+  const failed = results.filter(r => r.fail);
+  _bsProgress = `✅ 알림톡 발송 ${okN}명` +
+    (linkOnly.length ? `\n⚠ 알림톡 실패 ${linkOnly.length}명 — 아래 목록의 [링크 복사]로 직접 전달하세요: ${linkOnly.map(r => esc(r.name)).join(', ')}` : '') +
+    (failed.length ? `\n❌ 처리 실패 ${failed.length}명: ${failed.map(r => `${esc(r.name)}(${esc(r.msg)})`).join(', ')}` : '');
+  showToast(`일괄 발송 완료: 알림톡 ${okN}명${linkOnly.length ? ` · 링크 직접 전달 ${linkOnly.length}명` : ''}${failed.length ? ` · 실패 ${failed.length}명` : ''}`);
+  _bsDates = _bsDates.map(d => ({ ...d }));
+  await _bsLoad();
 }
 
 // ── 면접 참석 의향 확인 (2026-12-07) ─────────────────────
