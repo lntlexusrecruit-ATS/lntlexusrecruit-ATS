@@ -6178,6 +6178,12 @@ async function loadInterviewRoom() {
     if (!byDate[date]) byDate[date] = [];
     byDate[date].push({ app, slot });
   });
+  // 같은 날짜 안에서는 면접 시간 순 (2026-12-11)
+  Object.keys(byDate).forEach(d => {
+    if (d === 'unscheduled') return;
+    byDate[d].sort((x, y) => String(x.slot?.slot_time || '').localeCompare(String(y.slot?.slot_time || ''))
+      || String(x.app.name || '').localeCompare(String(y.app.name || ''), 'ko'));
+  });
 
   window._ivRoomByDate = byDate; // 달력 월 이동 시 재사용
 
