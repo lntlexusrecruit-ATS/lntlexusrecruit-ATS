@@ -118,7 +118,7 @@ body{font-family:'Pretendard',-apple-system,sans-serif;background:var(--bg);colo
 /* 면접 진행 */
 .iv-room-group{margin-bottom:24px}
 .iv-room-date{font-size:14px;font-weight:700;color:#1a1a1a;padding:10px 0 8px;border-bottom:2px solid var(--border);margin-bottom:12px;display:flex;align-items:center;gap:8px}
-.iv-room-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin-bottom:10px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:all .15s}
+.iv-room-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:9px 16px;margin-bottom:7px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:all .15s}
 .iv-room-card:hover{border-color:var(--accent);box-shadow:0 2px 12px rgba(83,74,183,.1)}
 .iv-room-time{font-size:15px;font-weight:700;color:#534AB7;min-width:90px}
 .iv-room-name{font-size:16px;font-weight:700;color:#1a1a1a}
@@ -126,28 +126,28 @@ body{font-family:'Pretendard',-apple-system,sans-serif;background:var(--bg);colo
 .iv-room-status{margin-left:auto;font-size:12px;padding:4px 12px;border-radius:20px;font-weight:600;white-space:nowrap}
 
 /* 면접 한눈에 보기 (2026-12-28) */
-.ib-box{margin-top:18px}
+.ib-box{margin-top:12px}
 .ib-head{display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:2px solid var(--border);margin-bottom:10px;font-size:15px;font-weight:700;color:#1a1a1a}
-.ib-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-bottom:10px;cursor:pointer;transition:all .15s}
+.ib-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:9px 12px;margin-bottom:8px;cursor:pointer;transition:all .15s}
 .ib-card:hover{border-color:var(--accent);box-shadow:0 2px 12px rgba(83,74,183,.1)}
-.ib-faces{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:10px 6px;margin-top:10px}
-.ib-face{text-align:center;min-width:0}
+.ib-faces{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px 10px;margin-top:8px}
+.ib-face{display:flex;align-items:center;gap:7px;min-width:0}
 .ib-ph{position:relative;overflow:hidden;background:#EEEDFE;color:#3C3489;font-weight:700;display:flex;align-items:center;justify-content:center;border-radius:8px;flex-shrink:0}
 .ib-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ib-win{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:95;display:flex;align-items:center;justify-content:center;padding:20px}
-.ib-panel{background:var(--surface);border-radius:var(--radius);width:1240px;max-width:100%;height:100%;display:flex;flex-direction:column;overflow:hidden}
+.ib-panel{background:var(--surface);border-radius:var(--radius);width:1240px;max-width:100%;max-height:100%;display:flex;flex-direction:column;overflow:hidden}
 .ib-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--border)}
 .ib-body{flex:1;overflow:auto;padding:0 20px 20px}
 .ib-tab{border:1px solid var(--border2);background:#fff;color:#444;padding:6px 14px;font-size:14px;font-family:inherit;cursor:pointer}
 .ib-tab.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
 .ib-table{width:100%;border-collapse:collapse;font-size:15px;color:#333}
-.ib-table th{position:sticky;top:0;z-index:2;background:var(--surface);font-size:13px;font-weight:600;color:#555;padding:12px 8px;border-bottom:1px solid var(--border2);white-space:nowrap;text-align:center}
-.ib-table td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:center;vertical-align:middle}
+.ib-table th{position:sticky;top:0;z-index:2;background:var(--surface);font-size:13px;font-weight:600;color:#555;padding:8px;border-bottom:1px solid var(--border2);white-space:nowrap;text-align:center}
+.ib-table td{padding:4px 8px;border-bottom:1px solid var(--border);text-align:center;vertical-align:middle}
 .ib-table th.l,.ib-table td.l{text-align:left}
 .ib-row{cursor:pointer}
 .ib-row:hover td{background:#FAFAFE}
 .ib-act{white-space:nowrap}
-.ib-act button{font-family:inherit;font-size:14px;font-weight:600;border-radius:8px;padding:7px 12px;cursor:pointer;border:1px solid transparent}
+.ib-act button{font-family:inherit;font-size:14px;font-weight:600;border-radius:8px;padding:5px 11px;cursor:pointer;border:1px solid transparent}
 .ib-p{background:#EAF3DE;color:#27500A}.ib-f{background:#FCEBEB;color:#A32D2D}
 .ib-act .ib-p.mine{border-color:#27500A}.ib-act .ib-f.mine{border-color:#A32D2D}
 .ib-tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:20px;white-space:nowrap}
@@ -161,8 +161,8 @@ body{font-family:'Pretendard',-apple-system,sans-serif;background:var(--bg);colo
 .iv-cal-title{font-size:14px;font-weight:700;color:var(--text)}
 .iv-cal-weekrow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-bottom:4px}
 .iv-cal-weeklabel{text-align:center;font-size:11px;color:var(--text3);padding:4px 0}
-.iv-cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:100px;gap:3px}
-.iv-cal-cell{height:100px;min-width:0;overflow:hidden;border-radius:var(--rxs);padding:4px;background:var(--surface);border:0.5px solid var(--border);display:flex;flex-direction:column}
+.iv-cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:64px;gap:3px}
+.iv-cal-cell{height:64px;min-width:0;overflow:hidden;border-radius:var(--rxs);padding:4px;background:var(--surface);border:0.5px solid var(--border);display:flex;flex-direction:column}
 .iv-cal-cell.empty{background:transparent;border:none}
 .iv-cal-cell.today{border:1.5px solid var(--accent)}
 .iv-cal-cell.has-items{background:#EEEDFE}
@@ -6292,8 +6292,8 @@ function renderIvCalendar() {
     cells += `<div class="iv-cal-cell ${items.length ? 'has-items clickable' : ''} ${isToday ? 'today' : ''}" id="ivcell-${dateStr}" ${items.length ? `onclick="ivScrollToDate('${dateStr}')"` : ''}>
       <div class="iv-cal-daynum" style="color:${dow===0?'#A32D2D':dow===6?'#185FA5':'inherit'}">${d}</div>
       <div class="iv-cal-chips">
-        ${items.slice(0,3).map(({app, slot}) => `<div class="iv-cal-chip">${slot ? formatSlotTime(slot.slot_time).replace('오전','오전 ').replace('오후','오후 ') : ''} ${esc(app.name)}</div>`).join('')}
-        ${items.length > 3 ? `<div class="iv-cal-more" onclick="event.stopPropagation(); ivShowDayPopover('${dateStr}', this)">+${items.length-3}명 더</div>` : ''}
+        ${items.slice(0, items.length > 2 ? 1 : 2).map(({app, slot}) => `<div class="iv-cal-chip">${slot ? formatSlotTime(slot.slot_time).replace('오전','오전 ').replace('오후','오후 ') : ''} ${esc(app.name)}</div>`).join('')}
+        ${items.length > 2 ? `<div class="iv-cal-more" style="font-size:11px" onclick="event.stopPropagation(); ivShowDayPopover('${dateStr}', this)">+${items.length-1}명 더</div>` : ''}
       </div>
     </div>`;
   }
@@ -6311,6 +6311,7 @@ function renderIvCalendar() {
 
 function ivScrollToDate(dateStr) {
   ivClosePopover();
+  if (_ib.ready) { _ib.mode = 'date'; _ib.date = dateStr; _ibRenderMini(); } // 한눈에 보기도 그 날짜로
   const el = document.getElementById('ivdate-' + dateStr);
   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -6478,7 +6479,7 @@ function renderIvList(sortedDates, byDate, todayStr) {
 // 면접 진행 화면 달력 아래: 공고별 얼굴·이름·평균 → 누르면 큰 창 (면접관별 점수·의견·합격/불합격)
 // 보는 사람: 슈퍼어드민 + 그 공고의 1차/2차 면접관 (서류검토만 담당하는 사람은 제외)
 // 점수: interview_evaluations 합계를 60점 만점으로 환산 / 합격·불합격은 handleInterviewOpinion 그대로 사용
-var _ib = { job: '', round: 1, sort: 'avg', open: null, evals: [], ops: { 1: [], 2: [] }, times: {}, photos: {}, seq: 0, ready: false, err: '' };
+var _ib = { mode: 'date', date: '', job: '', round: 1, sort: 'avg', open: null, evals: [], ops: { 1: [], 2: [] }, times: {}, photos: {}, seq: 0, ready: false, err: '' };
 
 function _ibIvs(jobId, r) { return ((r === 2 ? window._jobInterviewers2nd : window._jobInterviewers1st) || []).filter(i => i.job_id === jobId); }
 function _ibCanSee(jobId) {
@@ -6502,6 +6503,9 @@ function _ibStatus(a, r) {
   return null;
 }
 function _ibApps() { return allApps.filter(a => !a.is_draft && _ibCanSee(a.job_posting_id) && (_ibStatus(a, 1) || _ibStatus(a, 2))); }
+// 면접 일정이 잡혔거나 이미 평가표가 있는 사람만 표시 (일정 미지정은 제외)
+function _ibHas(a, r) { return !!_ibStatus(a, r) && (!!_ibTime(a.id, r) || _ibEvals(a.id, r).length > 0); }
+function _ibShown() { return _ibApps().filter(a => _ibHas(a, 1) || _ibHas(a, 2)); }
 function _ibScore(e) {
   const q = e?.question_scores;
   if (!q || q.total == null) return null;
@@ -6518,7 +6522,35 @@ function _ibEvalDone(a, r) {
   const ivs = _ibIvs(a.job_posting_id, r), ev = _ibEvals(a.id, r);
   return ivs.length ? ivs.every(i => ev.some(e => e.admin_id === i.admin_id)) : ev.length > 0;
 }
-function _ibTime(appId, r) { return _ib.times[appId + '|' + r] || null; }
+function _ibTime(appId, r) {
+  const t = _ib.times[appId + '|' + r];
+  if (t) return t;
+  // 2차 링크를 보내면 1차 선택 기록이 지워짐 → 2차 일정이 확정되기 전까지는 지원서의 면접일이 1차 면접일
+  const a = allApps.find(x => x.id === appId);
+  if (r === 1 && a?.interview_date && !_ib.times[appId + '|2']) return { slot_date: String(a.interview_date).slice(0, 10), slot_time: a.interview_time || '' };
+  return null;
+}
+// 날짜별: 그날 면접 본(볼) 사람 전부 — 공고·차수가 달라도 한 목록
+function _ibDayRows(date) {
+  const out = [];
+  _ibApps().forEach(a => [1, 2].forEach(r => { if (_ibStatus(a, r) && _ibTime(a.id, r)?.slot_date === date) out.push({ a, r }); }));
+  return out;
+}
+function _ibDates() {
+  const d = {};
+  _ibApps().forEach(a => [1, 2].forEach(r => { const t = _ibStatus(a, r) && _ibTime(a.id, r); if (t?.slot_date) d[t.slot_date] = (d[t.slot_date] || 0) + 1; }));
+  return Object.keys(d).sort().reverse().map(k => ({ date: k, n: d[k] }));
+}
+// 기본 날짜 = 오늘까지 중 가장 최근 면접일, 없으면 가장 가까운 예정일
+function _ibFixDate() {
+  const ds = _ibDates();
+  if (!ds.some(x => x.date === _ib.date)) _ib.date = (ds.find(x => x.date <= _localYmd()) || ds[ds.length - 1] || {}).date || '';
+  return ds;
+}
+function _ibResult(a, r) {
+  const st = _ibStatus(a, r);
+  return st === 'pass' ? { t: r === 1 && a.stage !== '최종합격' ? '1차 합격' : '최종합격', bg: '#EAF3DE', fg: '#27500A' } : st === 'fail' ? { t: '불합격', bg: '#FCEBEB', fg: '#A32D2D' } : null;
+}
 function _ibPhoto(a, w, h, fs) {
   const u = _ib.photos[a.photo_url];
   return `<div class="ib-ph" style="width:${w}px;height:${h}px;font-size:${fs}px">${esc((a.name || '?').slice(0, 2))}${u ? `<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</div>`;
@@ -6548,6 +6580,17 @@ async function ibLoad() {
     if (seq !== _ib.seq) return; // 더 최근 조회가 있으면 버림
     _ib.evals = evals; _ib.ops = { 1: o1, 2: o2 }; _ib.times = {};
     sels.forEach(s => { if (s.slot_id && s.interview_slots) _ib.times[s.application_id + '|' + (s.interview_round || 1)] = s.interview_slots; });
+    // 2차 링크 발송으로 1차 선택 기록이 지워진 사람: 1차 후보 날짜 중 평가표를 처음 쓴 날과 같은 날을 1차 면접일로 봄
+    const lost = apps.filter(a => _ibStatus(a, 1) === 'pass' && !_ib.times[a.id + '|1'] && _ibEvals(a.id, 1).length).map(a => a.id);
+    if (lost.length) {
+      const old = await _ibFetch('interview_slots', 'application_id, interview_round, slot_date, slot_time, is_confirmed', lost);
+      if (seq !== _ib.seq) return;
+      lost.forEach(id => {
+        const days = _ibEvals(id, 1).map(e => e.created_at ? _localYmd(new Date(e.created_at)) : '');
+        const hit = old.filter(o => o.application_id === id && (o.interview_round || 1) === 1 && o.is_confirmed && days.includes(o.slot_date));
+        if (hit.length) _ib.times[id + '|1'] = { slot_date: hit[0].slot_date, slot_time: hit.length === 1 ? hit[0].slot_time : '' };
+      });
+    }
     _ib.ready = true; _ib.err = '';
     _ibRender();
     await _ibLoadPhotos(apps);
@@ -6577,58 +6620,84 @@ function _ibRender() {
   _ibRenderMini();
   if (!document.getElementById('ibWin').classList.contains('hidden')) _ibRenderWin();
 }
-function _ibSortApps(list, r, sort) {
-  const t = a => { const s = _ibTime(a.id, r); return s ? `${s.slot_date} ${s.slot_time}` : '9'; };
-  const byTime = (x, y) => t(x).localeCompare(t(y)) || String(x.name || '').localeCompare(String(y.name || ''), 'ko');
-  return list.slice().sort((x, y) => sort === 'time' ? byTime(x, y)
-    : sort === 'name' ? String(x.name || '').localeCompare(String(y.name || ''), 'ko')
-    : ((_ibAvg(y.id, r) ?? -1) - (_ibAvg(x.id, r) ?? -1)) || byTime(x, y));
+function _ibSort(rows, sort) {
+  const t = x => { const s = _ibTime(x.a.id, x.r); return s ? `${s.slot_date} ${s.slot_time}` : '9'; };
+  const nm = (x, y) => String(x.a.name || '').localeCompare(String(y.a.name || ''), 'ko');
+  const byTime = (x, y) => t(x).localeCompare(t(y)) || nm(x, y);
+  return rows.slice().sort((x, y) => sort === 'time' ? byTime(x, y) : sort === 'name' ? nm(x, y)
+    : ((_ibAvg(y.a.id, y.r) ?? -1) - (_ibAvg(x.a.id, x.r) ?? -1)) || byTime(x, y));
 }
 
 // 달력 아래 간략 보기
+function _ibFacesHtml(rows, showBranch) {
+  const avgs = rows.map(({ a, r }) => _ibAvg(a.id, r)).filter(v => v != null);
+  return `<div class="ib-faces">${_ibSort(rows, 'avg').map(({ a, r }) => { const v = _ibAvg(a.id, r), rs = _ibResult(a, r); return `<div class="ib-face">
+    <span style="width:16px;text-align:center;font-size:13px;font-weight:700;color:#555;flex-shrink:0">${v == null ? '-' : avgs.filter(x => x > v + 1e-9).length + 1}</span>
+    ${_ibPhoto(a, 32, 40, 11)}
+    <div style="min-width:0;line-height:1.35">
+      <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b style="font-size:14px;color:#222">${esc(a.name) || '-'}</b> <span style="font-size:14px;color:${v == null ? '#777' : '#534AB7'};font-weight:${v == null ? 400 : 700}">${v == null ? '평가 전' : _ibN(v)}</span></div>
+      <div style="font-size:12px;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${rs ? `<b style="color:${rs.fg}">${rs.t}</b>${showBranch ? ' · ' : ''}` : ''}${showBranch ? esc(_ibBranch(a)) : ''}</div>
+    </div></div>`; }).join('')}</div>`;
+}
+function _ibModeTabs(fn) {
+  return `<span style="display:inline-flex"><button class="ib-tab ${_ib.mode === 'date' ? 'on' : ''}" style="border-radius:8px 0 0 8px" onclick="${fn}('date')">날짜별</button><button class="ib-tab ${_ib.mode === 'job' ? 'on' : ''}" style="border-radius:0 8px 8px 0;border-left:none" onclick="${fn}('job')">공고별</button></span>`;
+}
+function _ibDateSelect(ds) {
+  return `<select class="filter-select" style="font-size:14px" onclick="event.stopPropagation()" onchange="ibSet('date',this.value)">${ds.map(x => `<option value="${x.date}" ${x.date === _ib.date ? 'selected' : ''}>${formatSlotDate(x.date)} · ${x.n}명</option>`).join('')}</select>`;
+}
 function _ibRenderMini() {
   const wrap = document.getElementById('ivBoardWrap');
   if (!wrap) return;
   if (_ib.err) { wrap.innerHTML = `<div class="ib-box"><div class="ib-head">📊 면접 한눈에 보기</div><div style="font-size:14px;color:#A32D2D">점수를 불러오지 못했습니다: ${esc(_ib.err)}</div></div>`; return; }
-  const apps = _ibApps();
+  const apps = _ibShown();
   if (!apps.length) { wrap.innerHTML = ''; return; }
-  const groups = [];
-  [...new Set(apps.map(a => a.job_posting_id))].forEach(job => [1, 2].forEach(r => {
-    const list = apps.filter(a => a.job_posting_id === job && _ibStatus(a, r) === 'pending');
-    if (list.length) groups.push({ job, r, list });
-  }));
-  groups.sort((x, y) => y.list.length - x.list.length);
-  wrap.innerHTML = `<div class="ib-box">
-    <div class="ib-head">📊 면접 한눈에 보기<button class="btn btn-sm" style="margin-left:auto" onclick="ibOpen()">크게 보기</button></div>
-    ${groups.length ? groups.map(g => `<div class="ib-card" onclick="ibOpen('${g.job}',${g.r})">
+  let html = '';
+  if (_ib.mode === 'date') {
+    const ds = _ibFixDate(), rows = _ib.date ? _ibDayRows(_ib.date) : [];
+    html = !rows.length ? '<div style="font-size:14px;color:#555;padding:6px 0">면접 날짜가 정해진 지원자가 없습니다</div>' : `<div class="ib-card" onclick="ibOpen('date')">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">${_ibDateSelect(ds)}
+        <span style="margin-left:auto;font-size:13px;color:#555;white-space:nowrap">평가 완료 ${rows.filter(x => _ibEvalDone(x.a, x.r)).length}/${rows.length}</span></div>
+      ${_ibFacesHtml(rows, true)}</div>`;
+  } else {
+    const groups = [];
+    [...new Set(apps.map(a => a.job_posting_id))].forEach(job => [1, 2].forEach(r => {
+      const list = apps.filter(a => a.job_posting_id === job && _ibStatus(a, r) === 'pending' && _ibHas(a, r));
+      if (list.length) groups.push({ job, r, list });
+    }));
+    groups.sort((x, y) => y.list.length - x.list.length);
+    html = groups.length ? groups.map(g => `<div class="ib-card" onclick="ibOpen('job','${g.job}',${g.r})">
       <div style="display:flex;align-items:center;gap:8px">
         <span style="font-size:15px;font-weight:700;color:#222;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(g.list[0].job_postings?.title) || '-'}</span>
+        <span style="font-size:13px;font-weight:600;color:#534AB7;white-space:nowrap">${esc(_ibBranch(g.list[0]))}</span>
         <span class="ib-tag" style="background:#EEEDFE;color:#3C3489">${g.r}차 ${g.list.length}명</span>
         <span style="margin-left:auto;font-size:13px;color:#555;white-space:nowrap">평가 완료 ${g.list.filter(a => _ibEvalDone(a, g.r)).length}/${g.list.length}</span>
       </div>
-      <div style="font-size:14px;font-weight:600;color:#534AB7;margin-top:2px">📍 ${esc(_ibBranch(g.list[0]))}</div>
-      <div class="ib-faces">${_ibSortApps(g.list, g.r, 'avg').map(a => { const v = _ibAvg(a.id, g.r); return `<div class="ib-face">
-        <div style="display:flex;justify-content:center">${_ibPhoto(a, 54, 68, 15)}</div>
-        <div style="font-size:13px;font-weight:600;color:#333;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(a.name) || '-'}</div>
-        <div style="font-size:13px;color:${v == null ? '#888' : '#534AB7'};font-weight:${v == null ? 400 : 700}">${v == null ? '평가 전' : _ibN(v) + '점'}</div></div>`; }).join('')}</div>
-    </div>`).join('') : '<div style="font-size:14px;color:#666;padding:6px 0">진행 중인 면접이 없습니다. 지난 결과는 [크게 보기]에서 볼 수 있습니다.</div>'}
-  </div>`;
+      ${_ibFacesHtml(g.list.map(a => ({ a, r: g.r })), false)}
+    </div>`).join('') : '<div style="font-size:14px;color:#555;padding:6px 0">진행 중인 면접이 없습니다. 지난 결과는 [크게 보기]에서 볼 수 있습니다.</div>';
+  }
+  wrap.innerHTML = `<div class="ib-box">
+    <div class="ib-head">📊 면접 한눈에 보기<span style="margin-left:auto;display:flex;gap:6px;align-items:center">${_ibModeTabs('ibMode')}<button class="btn btn-sm" onclick="ibOpen()">크게 보기</button></span></div>${html}</div>`;
+}
+function ibMode(m) { _ib.mode = m; _ib.open = null; if (m === 'job') _ibFixJob(); _ibRender(); }
+function _ibFixJob() {
+  const apps = _ibShown();
+  if (apps.some(a => a.job_posting_id === _ib.job)) return;
+  const p = apps.find(a => _ibStatus(a, 1) === 'pending') || apps.find(a => _ibStatus(a, 2) === 'pending') || apps[0];
+  if (p) { _ib.job = p.job_posting_id; _ib.round = p.stage === '2차면접' ? 2 : 1; }
 }
 
-// 큰 창
-async function ibOpen(job, round) {
-  const apps = _ibApps();
-  if (!apps.length) { showToast('볼 수 있는 면접이 없습니다'); return; }
-  if (job) { _ib.job = job; _ib.round = round || 1; }
-  else if (!apps.some(a => a.job_posting_id === _ib.job)) {
-    const p = apps.find(a => _ibStatus(a, 1) === 'pending') || apps.find(a => _ibStatus(a, 2) === 'pending') || apps[0];
-    _ib.job = p.job_posting_id; _ib.round = p.stage === '2차면접' ? 2 : 1;
-  }
+// 큰 창: ibOpen() 지금 보기 그대로 / ibOpen('date', 날짜) / ibOpen('job', 공고, 차수)
+function ibOpen(mode, key, round) {
+  if (!_ibShown().length) { showToast('볼 수 있는 면접이 없습니다'); return; }
+  if (mode) _ib.mode = mode;
+  if (mode === 'date' && key) _ib.date = key;
+  if (mode === 'job' && key) { _ib.job = key; _ib.round = round || 1; }
+  _ibFixJob();
   _ib.open = null;
   _ib.sort = 'avg'; // 열 때마다 평균 높은 순
   document.getElementById('ibWin').classList.remove('hidden');
   document.body.style.overflow = 'hidden';
-  _ibRenderWin();
+  _ibRender();
 }
 function ibClose() {
   const w = document.getElementById('ibWin');
@@ -6641,72 +6710,85 @@ document.addEventListener('keydown', e => {
   if (['modalOverlay', 'ivDecideModal', 'confirmModal'].some(id => !document.getElementById(id)?.classList.contains('hidden'))) return;
   ibClose();
 });
-function ibSet(k, v) { _ib[k] = k === 'round' ? Number(v) : v; if (k !== 'sort') _ib.open = null; _ibRenderWin(); }
+function ibSet(k, v) { _ib[k] = k === 'round' ? Number(v) : v; if (k !== 'sort') _ib.open = null; _ibRender(); }
 function ibToggle(id) { _ib.open = _ib.open === id ? null : id; _ibRenderWin(); }
 async function ibRefresh() { await loadApplications(); await ibLoad(); showToast('✓ 최신 점수로 바꿨습니다'); }
 
 function _ibRenderWin() {
-  const r = _ib.round, me = currentAdmin?.id, isSuper = adminProfile?.role === 'superadmin';
-  const apps = _ibApps();
-  const jobs = [...new Set(apps.map(a => a.job_posting_id))].map(id => ({ id, title: apps.find(a => a.job_posting_id === id).job_postings?.title || '-', br: _ibBranch(apps.find(a => a.job_posting_id === id)), n: apps.filter(a => a.job_posting_id === id && ['1차면접', '2차면접'].includes(a.stage)).length }))
-    .sort((x, y) => y.n - x.n);
-  const list = _ibSortApps(apps.filter(a => a.job_posting_id === _ib.job && _ibStatus(a, r)), r, _ib.sort);
+  const me = currentAdmin?.id, isSuper = adminProfile?.role === 'superadmin', byDate = _ib.mode === 'date';
+  const apps = _ibShown();
+  let pick, rows0;
+  if (byDate) {
+    const ds = _ibFixDate();
+    pick = ds.length ? _ibDateSelect(ds) : '';
+    rows0 = _ib.date ? _ibDayRows(_ib.date) : [];
+  } else {
+    const r = _ib.round;
+    const jobs = [...new Set(apps.map(a => a.job_posting_id))].map(id => ({ id, title: apps.find(a => a.job_posting_id === id).job_postings?.title || '-', br: _ibBranch(apps.find(a => a.job_posting_id === id)), n: apps.filter(a => a.job_posting_id === id && ['1차면접', '2차면접'].includes(a.stage) && _ibHas(a, a.stage === '2차면접' ? 2 : 1)).length }))
+      .sort((x, y) => y.n - x.n);
+    pick = `<select class="filter-select" style="font-size:14px;max-width:320px" onchange="ibSet('job',this.value)">${jobs.map(j => `<option value="${j.id}" ${j.id === _ib.job ? 'selected' : ''}>[${esc(j.br)}] ${esc(j.title)}${j.n ? ` (진행 ${j.n}명)` : ''}</option>`).join('')}</select>
+      <span style="display:inline-flex"><button class="ib-tab ${r === 1 ? 'on' : ''}" style="border-radius:8px 0 0 8px" onclick="ibSet('round',1)">1차 면접</button><button class="ib-tab ${r === 2 ? 'on' : ''}" style="border-radius:0 8px 8px 0;border-left:none" onclick="ibSet('round',2)">2차 면접</button></span>`;
+    rows0 = apps.filter(a => a.job_posting_id === _ib.job && _ibHas(a, r)).map(a => ({ a, r }));
+  }
+  const list = _ibSort(rows0, _ib.sort);
   document.getElementById('ibBar').innerHTML = `
-    <span style="font-size:17px;font-weight:700;color:#1a1a1a">면접 한눈에 보기</span>
-    <select class="filter-select" style="font-size:14px;max-width:340px" onchange="ibSet('job',this.value)">${jobs.map(j => `<option value="${j.id}" ${j.id === _ib.job ? 'selected' : ''}>[${esc(j.br)}] ${esc(j.title)}${j.n ? ` (진행 ${j.n}명)` : ''}</option>`).join('')}</select>
-    <span style="display:inline-flex"><button class="ib-tab ${r === 1 ? 'on' : ''}" style="border-radius:8px 0 0 8px" onclick="ibSet('round',1)">1차 면접</button><button class="ib-tab ${r === 2 ? 'on' : ''}" style="border-radius:0 8px 8px 0;border-left:none" onclick="ibSet('round',2)">2차 면접</button></span>
+    <span style="font-size:17px;font-weight:700;color:#1a1a1a">면접 한눈에 보기</span>${_ibModeTabs('ibMode')}${pick}
     <select class="filter-select" style="font-size:14px" onchange="ibSet('sort',this.value)">${[['avg', '평균 점수 높은 순'], ['time', '면접 시간 순'], ['name', '이름 순']].map(([v, t]) => `<option value="${v}" ${_ib.sort === v ? 'selected' : ''}>${t}</option>`).join('')}</select>
     <span style="margin-left:auto;display:flex;gap:6px"><button class="btn btn-sm" onclick="ibRefresh()">↻ 새로고침</button><button class="btn btn-sm" onclick="ibClose()">✕ 닫기</button></span>`;
 
   const body = document.getElementById('ibBody');
   if (_ib.err) { body.innerHTML = `<div style="padding:40px;text-align:center;color:#A32D2D">점수를 불러오지 못했습니다: ${esc(_ib.err)}</div>`; return; }
-  if (!list.length) { body.innerHTML = `<div style="padding:60px;text-align:center;color:#666;font-size:15px">${r}차 면접 대상자가 없습니다</div>`; return; }
+  if (!list.length) { body.innerHTML = `<div style="padding:60px;text-align:center;color:#555;font-size:15px">${byDate ? '면접 날짜가 정해진 지원자가 없습니다' : `${_ib.round}차 면접 대상자가 없습니다`}</div>`; return; }
 
-  // 면접관 칸 = 배정된 면접관 + (배정은 빠졌지만) 평가를 남긴 사람
-  const ivs = _ibIvs(_ib.job, r).map(i => ({ id: i.admin_id, name: i.admin_profiles?.name || '-' }));
-  list.forEach(a => _ibEvals(a.id, r).forEach(e => { if (!ivs.some(i => i.id === e.admin_id)) ivs.push({ id: e.admin_id, name: e.admin_profiles?.name || '-' }); }));
-  const iAmIv = _ibIvs(_ib.job, r).some(i => i.admin_id === me);
-  const avgs = list.map(a => _ibAvg(a.id, r)).filter(v => v != null);
-  const cols = 5 + ivs.length;
+  // 면접관 칸 = 목록에 있는 공고의 면접관 전원 + (배정은 빠졌지만) 평가를 남긴 사람
+  const ivs = [];
+  const addIv = (id, name) => { if (!ivs.some(i => i.id === id)) ivs.push({ id, name: name || '-' }); };
+  list.forEach(({ a, r }) => _ibIvs(a.job_posting_id, r).forEach(i => addIv(i.admin_id, i.admin_profiles?.name)));
+  list.forEach(({ a, r }) => _ibEvals(a.id, r).forEach(e => addIv(e.admin_id, e.admin_profiles?.name)));
+  const avgs = list.map(({ a, r }) => _ibAvg(a.id, r)).filter(v => v != null);
 
-  const rows = list.map(a => {
-    const st = _ibStatus(a, r), evs = _ibEvals(a.id, r), ops = _ibOps(a.id, r), avg = _ibAvg(a.id, r), tm = _ibTime(a.id, r);
+  const rows = list.map(({ a, r }) => {
+    const st = _ibStatus(a, r), evs = _ibEvals(a.id, r), ops = _ibOps(a.id, r), avg = _ibAvg(a.id, r), tm = _ibTime(a.id, r), rs = _ibResult(a, r);
+    const mineIvs = _ibIvs(a.job_posting_id, r), iAmIv = mineIvs.some(i => i.admin_id === me), key = a.id + '|' + r;
     const rank = avg == null ? '-' : avgs.filter(v => v > avg + 1e-9).length + 1;
+    let need = 0;
     const cells = ivs.map(i => {
       const e = evs.find(x => x.admin_id === i.id), o = ops.find(x => x.admin_id === i.id), v = _ibScore(e);
-      return `<td>${e ? `<span style="font-weight:600">${v == null ? '예전 양식' : _ibN(v)}</span>` : '<span style="font-size:13px;color:#B25C00">미작성</span>'}
-        <div style="font-size:12px;font-weight:600;color:${o ? (_opDecision(o) === 'fail' ? '#A32D2D' : '#27500A') : '#888'}">${o ? (_opDecision(o) === 'fail' ? '불합격' : '합격') : '의견 없음'}</div></td>`;
+      if (!e && !o && !mineIvs.some(x => x.admin_id === i.id)) return '<td style="color:#999" title="이 공고의 면접관이 아닙니다">–</td>';
+      need++;
+      const op = o ? (_opDecision(o) === 'fail' ? ' <span style="font-size:12px;font-weight:600;color:#A32D2D">불합격</span>' : ' <span style="font-size:12px;font-weight:600;color:#27500A">합격</span>') : '';
+      return `<td style="white-space:nowrap">${e ? `<b style="font-weight:600">${v == null ? '예전 양식' : _ibN(v)}</b>` : '<span style="font-size:13px;color:#B25C00">미작성</span>'}${op}</td>`;
     }).join('');
     const mine = ops.find(o => o.admin_id === me), md = mine ? _opDecision(mine) : null;
     let act;
-    if (st === 'pass') act = `<span class="ib-tag" style="background:#EAF3DE;color:#27500A">${r === 1 && a.stage !== '최종합격' ? '1차 합격' : '최종합격'}</span>`;
-    else if (st === 'fail') act = '<span class="ib-tag" style="background:#FCEBEB;color:#A32D2D">불합격 확정</span>';
+    if (rs) act = `<span class="ib-tag" style="background:${rs.bg};color:${rs.fg}">${rs.t}${st === 'fail' ? ' 확정' : ''}</span>`;
     else if (!isSuper && iAmIv && !evs.some(e => e.admin_id === me)) act = `<button style="background:#EEEDFE;color:#3C3489" onclick="ibSession('${a.id}')">평가표 작성</button>`;
-    else if (isSuper || iAmIv) act = `<button class="ib-p ${md === 'pass' ? 'mine' : ''}" onclick="ibDecide('${a.id}','pass')">합격${isSuper ? ' 확정' : ''}</button> <button class="ib-f ${md === 'fail' ? 'mine' : ''}" onclick="ibDecide('${a.id}','fail')">불합격${isSuper ? ' 확정' : ''}</button>`;
-    else act = '<span style="font-size:13px;color:#666">진행 중</span>';
+    else if (isSuper || iAmIv) act = `<button class="ib-p ${md === 'pass' ? 'mine' : ''}" onclick="ibDecide('${a.id}','pass',${r})">합격${isSuper ? ' 확정' : ''}</button> <button class="ib-f ${md === 'fail' ? 'mine' : ''}" onclick="ibDecide('${a.id}','fail',${r})">불합격${isSuper ? ' 확정' : ''}</button>`;
+    else act = '<span style="font-size:13px;color:#555">진행 중</span>';
     const nScore = evs.filter(e => _ibScore(e) != null).length;
-    const main = `<tr class="ib-row" onclick="ibToggle('${a.id}')">
+    const when = tm ? `${byDate ? '' : formatSlotDate(tm.slot_date) + ' '}${formatSlotTime(tm.slot_time)}` : '';
+    return `<tr class="ib-row" onclick="ibToggle('${key}')">
       <td style="font-weight:700">${rank}</td>
-      <td>${_ibPhoto(a, 60, 76, 17)}</td>
-      <td class="l"><div style="font-size:16px;font-weight:700;color:#1a1a1a;white-space:nowrap">${esc(a.name) || '-'} <span style="font-size:12px;color:#777">${_ib.open === a.id ? '▲' : '▼'}</span></div>
-        <div style="font-size:14px;font-weight:600;color:#534AB7;white-space:nowrap">📍 ${esc(_ibBranch(a))}</div>
-        <div style="font-size:13px;color:#555;white-space:nowrap">${tm ? `${formatSlotDate(tm.slot_date)} ${formatSlotTime(tm.slot_time)}` : ''}</div></td>
+      <td>${_ibPhoto(a, 34, 42, 12)}</td>
+      <td class="l" style="font-size:16px;font-weight:700;color:#1a1a1a;white-space:nowrap">${esc(a.name) || '-'} <span style="font-size:11px;color:#666">${_ib.open === key ? '▲' : '▼'}</span></td>
+      <td class="l" title="${esc(a.job_postings?.title)}" style="font-size:14px;font-weight:600;color:#534AB7;white-space:nowrap">${esc(_ibBranch(a))}</td>
+      <td style="font-size:14px;color:#444;white-space:nowrap">${when}${byDate && r === 2 ? ' <span class="ib-tag" style="background:#E6F1FB;color:#0C447C">2차</span>' : ''}</td>
       ${cells}
-      <td><span style="font-size:18px;font-weight:700;color:#534AB7">${_ibN(avg)}</span>${ivs.length > nScore && nScore ? `<div style="font-size:12px;color:#666">${nScore}/${ivs.length}명</div>` : ''}</td>
-      <td class="ib-act" onclick="event.stopPropagation()">${act}</td></tr>`;
-    return main + (_ib.open === a.id ? `<tr><td class="l" colspan="${cols}" style="background:#FAFAFE;padding:16px">${_ibDetail(a, evs, ops, st)}</td></tr>` : '');
+      <td style="white-space:nowrap"><span style="font-size:17px;font-weight:700;color:#534AB7">${_ibN(avg)}</span>${need > nScore && nScore ? ` <span style="font-size:12px;color:#555">${nScore}/${need}명</span>` : ''}</td>
+      <td class="ib-act" onclick="event.stopPropagation()">${act}</td></tr>`
+      + (_ib.open === key ? `<tr><td class="l" colspan="${7 + ivs.length}" style="background:#FAFAFE;padding:16px">${_ibDetail(a, evs, ops, st)}</td></tr>` : '');
   }).join('');
 
-  const pend = list.filter(a => _ibStatus(a, r) === 'pending');
+  const cnt = k => list.filter(x => _ibStatus(x.a, x.r) === k).length;
   body.innerHTML = `
-    <div style="display:flex;gap:6px;flex-wrap:wrap;padding:14px 0 4px">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 2px">
       <span class="ib-tag" style="background:#F1EFE8;color:#444">전체 ${list.length}명</span>
-      <span class="ib-tag" style="background:#E6F1FB;color:#0C447C">평가 완료 ${pend.filter(a => _ibEvalDone(a, r)).length}/${pend.length}</span>
-      <span class="ib-tag" style="background:#EAF3DE;color:#27500A">합격 ${list.filter(a => _ibStatus(a, r) === 'pass').length}</span>
-      <span class="ib-tag" style="background:#FCEBEB;color:#A32D2D">불합격 ${list.filter(a => _ibStatus(a, r) === 'fail').length}</span>
-      <span style="font-size:13px;color:#666;margin-left:4px">60점 만점 · 이름을 누르면 항목별 점수와 코멘트가 보입니다</span>
+      <span class="ib-tag" style="background:#E6F1FB;color:#0C447C">평가 완료 ${list.filter(x => _ibEvalDone(x.a, x.r)).length}/${list.length}</span>
+      <span class="ib-tag" style="background:#EAF3DE;color:#27500A">합격 ${cnt('pass')}</span>
+      <span class="ib-tag" style="background:#FCEBEB;color:#A32D2D">불합격 ${cnt('fail')}</span>
+      <span style="font-size:13px;color:#555;margin-left:4px">60점 만점 · 이름을 누르면 항목별 점수와 코멘트가 보입니다</span>
     </div>
-    <table class="ib-table"><thead><tr><th>순위</th><th>사진</th><th class="l">지원자</th>${ivs.map(i => `<th>${esc(i.name)}${i.id === me ? ' (나)' : ''}</th>`).join('')}<th>평균</th><th>합격 여부</th></tr></thead><tbody>${rows}</tbody></table>`;
+    <table class="ib-table"><thead><tr><th>순위</th><th>사진</th><th class="l">이름</th><th class="l">지점</th><th>면접 시간</th>${ivs.map(i => `<th>${esc(i.name)}${i.id === me ? ' (나)' : ''}</th>`).join('')}<th>평균</th><th>합격 여부</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 function _ibDetail(a, evs, ops, st) {
   // 항목별 평균 (현재 양식으로 작성된 평가만)
@@ -6725,8 +6807,8 @@ function _ibDetail(a, evs, ops, st) {
 function ibSession(id) { ibClose(); openInterviewSession(id, false); }
 
 let _ibBusy = false;
-async function ibDecide(id, decision) {
-  const r = _ib.round, app = allApps.find(a => a.id === id);
+async function ibDecide(id, decision, r) {
+  const app = allApps.find(a => a.id === id);
   if (!app || app.stage !== _ibStageName(r)) { showToast('단계가 바뀐 지원자입니다. 새로고침해 주세요'); return; }
   const run = async () => {
     if (_ibBusy) return;
