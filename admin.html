@@ -23,18 +23,18 @@ function saveAs(blob, filename) {
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --p50:#EEEDFE;--p100:#CECBF6;--p600:#534AB7;--p700:#4540A0;--p800:#3C3489;
-  --t50:#E1F5EE;--t600:#0F6E56;--t800:#085041;
-  --r50:#FCEBEB;--r600:#A32D2D;
-  --g50:#EAF3DE;--g600:#3B6D11;--g800:#27500A;
-  --a50:#FAEEDA;--a600:#854F0B;
-  --b50:#E6F1FB;--b600:#185FA5;--b800:#0C447C;
-  --gray50:#F7F6F2;--gray100:#EDEDEA;--gray200:#D6D4CE;--gray400:#9E9C97;--gray600:#5F5E5A;--gray900:#1A1918;
-  --bg:#F4F3EF;--surface:#fff;--surface2:#F7F6F2;
-  --border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.14);
-  --text:#1A1918;--text2:#5F5E5A;--text3:#A09E98;
-  --accent:#534AB7;--accent-hover:#3C3489;--accent-bg:#EEEDFE;
-  --radius:12px;--rsm:8px;--rxs:6px;
+  --p50:#E0E8F2;--p100:#C3D0E0;--p600:#405775;--p700:#38506E;--p800:#2F435C;
+  --t50:#E3F1E8;--t600:#1F6B42;--t800:#1F6B42;
+  --r50:#F7E7E4;--r600:#8A2C22;
+  --g50:#E3F1E8;--g600:#1F6B42;--g800:#1F6B42;
+  --a50:#FCEBDA;--a600:#A34A0C;
+  --b50:#E0E8F2;--b600:#405775;--b800:#405775;
+  --gray50:#F6F4F0;--gray100:#EFEDE8;--gray200:#D9D6CF;--gray400:#9A968E;--gray600:#5C5954;--gray900:#262522;
+  --bg:#ECEEF0;--surface:#fff;--surface2:#F6F4F0;
+  --border:rgba(38,37,34,0.14);--border2:rgba(38,37,34,0.24);
+  --text:#262522;--text2:#5C5954;--text3:#6E6B65;
+  --accent:#405775;--accent-hover:#2F435C;--accent-bg:#E0E8F2;
+  --radius:8px;--rsm:6px;--rxs:6px;
 }
 body{font-family:'Pretendard',-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;line-height:1.6;}
 .hidden{display:none!important}
@@ -48,7 +48,7 @@ body{font-family:'Pretendard',-apple-system,sans-serif;background:var(--bg);colo
 .field{margin-bottom:14px}
 .field label{font-size:12px;font-weight:500;color:var(--text2);display:block;margin-bottom:5px}
 .field input,.field select,.field textarea{font-family:'Pretendard',sans-serif;font-size:13px;color:var(--text);background:var(--surface2);border:0.5px solid var(--border2);border-radius:var(--rxs);padding:10px 12px;outline:none;width:100%;transition:all .15s}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);background:var(--surface);box-shadow:0 0 0 3px rgba(83,74,183,.08)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);background:var(--surface);box-shadow:0 0 0 3px rgba(64,87,117,.08)}
 .field input::placeholder,.field textarea::placeholder{color:var(--text3)}
 .err{font-size:12px;color:var(--r600);margin-top:6px}
 
@@ -73,7 +73,7 @@ body{font-family:'Pretendard',-apple-system,sans-serif;background:var(--bg);colo
 .sb-footer-hint{font-size:11px;color:var(--text3);margin-left:auto;white-space:nowrap}
 .avatar{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0;background:var(--accent);color:#fff}
 .role-badge{font-size:10px;padding:2px 8px;border-radius:20px;margin-top:2px;display:inline-block}
-.role-super{background:#FAEEDA;color:#633806}.role-agency{background:#FEF3C7;color:#92400E}
+.role-super{background:#FCEBDA;color:#A34A0C}.role-agency{background:#FEF3C7;color:#92400E}
 .role-manager{background:var(--p50);color:var(--p800)}
 .main{margin-left:220px;transition:margin-left .25s;flex:1;display:flex;flex-direction:column;min-height:100vh}
 
@@ -87,7 +87,7 @@ body{font-family:'Pretendard',-apple-system,sans-serif;background:var(--bg);colo
 .btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
 .btn-primary:hover{background:var(--accent-hover)}
 .btn-success{background:var(--g50);color:var(--g800);border-color:rgba(59,109,17,.2)}
-.btn-success:hover{background:#d8edc8}
+.btn-success:hover{background:#D3E8DB}
 .btn-danger{color:var(--r600);border-color:rgba(163,45,45,.3)}
 .btn-danger:hover{background:var(--r50)}
 .btn-sm{padding:5px 12px;font-size:12px}
@@ -106,7 +106,7 @@ body{font-family:'Pretendard',-apple-system,sans-serif;background:var(--bg);colo
 
 /* 지원자 카드 */
 .app-card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--rsm);padding:12px;cursor:pointer;transition:all .15s}
-.app-card:hover{border-color:var(--accent);box-shadow:0 2px 8px rgba(83,74,183,.1)}
+.app-card:hover{border-color:var(--accent);box-shadow:0 2px 8px rgba(64,87,117,.1)}
 .app-card-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .app-card-avatar{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0}
 .app-card-name{font-size:13px;font-weight:500}
@@ -117,39 +117,39 @@ body{font-family:'Pretendard',-apple-system,sans-serif;background:var(--bg);colo
 
 /* 면접 진행 */
 .iv-room-group{margin-bottom:24px}
-.iv-room-date{font-size:14px;font-weight:700;color:#1a1a1a;padding:10px 0 8px;border-bottom:2px solid var(--border);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.iv-room-date{font-size:14px;font-weight:700;color:#262522;padding:10px 0 8px;border-bottom:2px solid var(--border);margin-bottom:12px;display:flex;align-items:center;gap:8px}
 .iv-room-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:9px 16px;margin-bottom:7px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:all .15s}
-.iv-room-card:hover{border-color:var(--accent);box-shadow:0 2px 12px rgba(83,74,183,.1)}
-.iv-room-time{font-size:15px;font-weight:700;color:#534AB7;min-width:90px}
-.iv-room-name{font-size:16px;font-weight:700;color:#1a1a1a}
-.iv-room-job{font-size:12px;color:#666;margin-top:2px}
+.iv-room-card:hover{border-color:var(--accent);box-shadow:0 2px 12px rgba(64,87,117,.1)}
+.iv-room-time{font-size:15px;font-weight:700;color:#405775;min-width:90px}
+.iv-room-name{font-size:16px;font-weight:700;color:#262522}
+.iv-room-job{font-size:12px;color:#5C5954;margin-top:2px}
 .iv-room-status{margin-left:auto;font-size:12px;padding:4px 12px;border-radius:20px;font-weight:600;white-space:nowrap}
 
 /* 면접 한눈에 보기 (2026-12-28) */
 .ib-box{margin-top:12px}
-.ib-head{display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:2px solid var(--border);margin-bottom:10px;font-size:15px;font-weight:700;color:#1a1a1a}
+.ib-head{display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:2px solid var(--border);margin-bottom:10px;font-size:15px;font-weight:700;color:#262522}
 .ib-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:9px 12px;margin-bottom:8px;cursor:pointer;transition:all .15s}
-.ib-card:hover{border-color:var(--accent);box-shadow:0 2px 12px rgba(83,74,183,.1)}
+.ib-card:hover{border-color:var(--accent);box-shadow:0 2px 12px rgba(64,87,117,.1)}
 .ib-faces{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px 10px;margin-top:8px}
 .ib-face{display:flex;align-items:center;gap:7px;min-width:0}
-.ib-ph{position:relative;overflow:hidden;background:#EEEDFE;color:#3C3489;font-weight:700;display:flex;align-items:center;justify-content:center;border-radius:8px;flex-shrink:0}
+.ib-ph{position:relative;overflow:hidden;background:#E0E8F2;color:#2F435C;font-weight:700;display:flex;align-items:center;justify-content:center;border-radius:8px;flex-shrink:0}
 .ib-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ib-win{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:95;display:flex;align-items:center;justify-content:center;padding:20px}
 .ib-panel{background:var(--surface);border-radius:var(--radius);width:1240px;max-width:100%;max-height:100%;display:flex;flex-direction:column;overflow:hidden}
 .ib-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--border)}
 .ib-body{flex:1;overflow:auto;padding:0 20px 20px}
-.ib-tab{border:1px solid var(--border2);background:#fff;color:#444;padding:6px 14px;font-size:14px;font-family:inherit;cursor:pointer}
+.ib-tab{border:1px solid var(--border2);background:#fff;color:#262522;padding:6px 14px;font-size:14px;font-family:inherit;cursor:pointer}
 .ib-tab.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
-.ib-table{width:100%;border-collapse:collapse;font-size:15px;color:#333}
-.ib-table th{position:sticky;top:0;z-index:2;background:var(--surface);font-size:13px;font-weight:600;color:#555;padding:8px;border-bottom:1px solid var(--border2);white-space:nowrap;text-align:center}
+.ib-table{width:100%;border-collapse:collapse;font-size:15px;color:#262522}
+.ib-table th{position:sticky;top:0;z-index:2;background:var(--surface);font-size:13px;font-weight:600;color:#5C5954;padding:8px;border-bottom:1px solid var(--border2);white-space:nowrap;text-align:center}
 .ib-table td{padding:4px 8px;border-bottom:1px solid var(--border);text-align:center;vertical-align:middle}
 .ib-table th.l,.ib-table td.l{text-align:left}
 .ib-row{cursor:pointer}
-.ib-row:hover td{background:#FAFAFE}
+.ib-row:hover td{background:#FAF9F7}
 .ib-act{white-space:nowrap}
 .ib-act button{font-family:inherit;font-size:14px;font-weight:600;border-radius:8px;padding:5px 11px;cursor:pointer;border:1px solid transparent}
-.ib-p{background:#EAF3DE;color:#27500A}.ib-f{background:#FCEBEB;color:#A32D2D}
-.ib-act .ib-p.mine{border-color:#27500A}.ib-act .ib-f.mine{border-color:#A32D2D}
+.ib-p{background:#E3F1E8;color:#1F6B42}.ib-f{background:#F7E7E4;color:#8A2C22}
+.ib-act .ib-p.mine{border-color:#1F6B42}.ib-act .ib-f.mine{border-color:#8A2C22}
 .ib-tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:20px;white-space:nowrap}
 
 /* 면접 진행 - 캘린더 레이아웃 */
@@ -165,14 +165,14 @@ body{font-family:'Pretendard',-apple-system,sans-serif;background:var(--bg);colo
 .iv-cal-cell{height:64px;min-width:0;overflow:hidden;border-radius:var(--rxs);padding:4px;background:var(--surface);border:0.5px solid var(--border);display:flex;flex-direction:column}
 .iv-cal-cell.empty{background:transparent;border:none}
 .iv-cal-cell.today{border:1.5px solid var(--accent)}
-.iv-cal-cell.has-items{background:#EEEDFE}
+.iv-cal-cell.has-items{background:#E0E8F2}
 .iv-cal-cell.clickable{cursor:pointer;transition:transform .1s}
 .iv-cal-cell.clickable:hover{transform:translateY(-1px);box-shadow:0 2px 6px rgba(0,0,0,0.08)}
 .iv-cal-daynum{font-size:11px;font-weight:600;color:var(--text2);margin-bottom:2px;flex-shrink:0}
 .iv-cal-chips{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:2px}
-.iv-cal-chip{font-size:9px;background:#534AB7;color:#fff;border-radius:4px;padding:1px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:0}
+.iv-cal-chip{font-size:9px;background:#405775;color:#fff;border-radius:4px;padding:1px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:0}
 .iv-cal-daynum{font-size:11px;font-weight:600;color:var(--text2);margin-bottom:2px}
-.iv-cal-chip{font-size:9px;background:#534AB7;color:#fff;border-radius:4px;padding:1px 4px;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.iv-cal-chip{font-size:9px;background:#405775;color:#fff;border-radius:4px;padding:1px 4px;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .iv-cal-more{font-size:9px;color:var(--text3);cursor:pointer;text-decoration:underline;flex-shrink:0}
 
 /* 캘린더 날짜별 명단 팝오버 */
@@ -180,8 +180,8 @@ body{font-family:'Pretendard',-apple-system,sans-serif;background:var(--bg);colo
 .iv-day-popover-title{font-size:12px;font-weight:700;color:var(--text);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)}
 .iv-day-popover-list{display:flex;flex-direction:column;gap:4px}
 .iv-day-popover-item{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:var(--rxs);cursor:pointer;transition:background .12s}
-.iv-day-popover-item:hover{background:#EEEDFE}
-.iv-day-popover-time{font-size:11px;font-weight:600;color:#534AB7;flex-shrink:0;min-width:50px}
+.iv-day-popover-item:hover{background:#E0E8F2}
+.iv-day-popover-time{font-size:11px;font-weight:600;color:#405775;flex-shrink:0;min-width:50px}
 .iv-day-popover-name{font-size:12px;font-weight:600;color:var(--text);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .iv-day-popover-round{font-size:9px;color:var(--text3);flex-shrink:0}
 /* 면접 세션 */
@@ -197,17 +197,17 @@ body{font-family:'Pretendard',-apple-system,sans-serif;background:var(--bg);colo
 .iv-chat-panel{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
 .iv-job-info{flex:1 1 50%;min-height:0;overflow-y:auto;border-bottom:1px solid var(--border)}
 .iv-job-info-header{padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px;font-weight:700;background:var(--surface2);position:sticky;top:0}
-.iv-job-info-body{padding:14px 16px;font-size:13px;line-height:1.7;color:#333}
-.iv-job-info-title{font-size:15px;font-weight:700;color:#1a1a1a;margin-bottom:4px}
+.iv-job-info-body{padding:14px 16px;font-size:13px;line-height:1.7;color:#262522}
+.iv-job-info-title{font-size:15px;font-weight:700;color:#262522;margin-bottom:4px}
 .iv-job-info-meta{font-size:12px;color:var(--text3);margin-bottom:10px}
-.iv-job-info-sec-label{font-size:11px;font-weight:700;color:#534AB7;margin:12px 0 4px}
-.iv-job-info-sec-body{font-size:12.5px;color:#333;line-height:1.7;white-space:pre-wrap}
+.iv-job-info-sec-label{font-size:11px;font-weight:700;color:#405775;margin:12px 0 4px}
+.iv-job-info-sec-body{font-size:12.5px;color:#262522;line-height:1.7;white-space:pre-wrap}
 .iv-chat-section{flex:1 1 50%;min-height:0;display:flex;flex-direction:column}
 .iv-chat-header{padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px;font-weight:700;background:var(--surface2)}
 .iv-chat-messages{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
 .iv-chat-msg{max-width:85%;padding:8px 12px;border-radius:12px;font-size:13px;line-height:1.5}
 .iv-chat-msg.mine{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
-.iv-chat-msg.others{align-self:flex-start;background:var(--surface2);color:#1a1a1a;border-bottom-left-radius:4px}
+.iv-chat-msg.others{align-self:flex-start;background:var(--surface2);color:#262522;border-bottom-left-radius:4px}
 .iv-chat-msg-name{font-size:10px;opacity:0.7;margin-bottom:3px}
 .iv-chat-msg-time{font-size:10px;opacity:0.6;margin-top:3px;text-align:right}
 .iv-chat-input-wrap{padding:10px;border-top:1px solid var(--border);display:flex;gap:8px}
@@ -219,37 +219,37 @@ body{font-family:'Pretendard',-apple-system,sans-serif;background:var(--bg);colo
 .iv-pass-btn{padding:20px;font-size:18px;font-weight:700;border:none;border-radius:var(--radius);cursor:pointer;transition:all .15s;flex:1}
 .iv-pass-btn:hover{transform:scale(1.02)}
 .eval-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
-.eval-title{font-size:14px;font-weight:700;color:#1a1a1a;margin-bottom:12px}
+.eval-title{font-size:14px;font-weight:700;color:#262522;margin-bottom:12px}
 .eval-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.eval-label{font-size:13px;color:#333;font-weight:500}
+.eval-label{font-size:13px;color:#262522;font-weight:500}
 .eval-stars{display:flex;gap:4px}
 .eval-star{font-size:22px;cursor:pointer;transition:transform .1s;user-select:none}
 .eval-star:hover{transform:scale(1.2)}
 /* 공고 대시보드 */
 .job-dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:4px 0}
 .job-dash-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:28px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
-.job-dash-card:hover{border-color:var(--accent);box-shadow:0 4px 20px rgba(83,74,183,.14);transform:translateY(-2px)}
-.job-dash-card-title{font-size:18px;font-weight:700;margin-bottom:6px;color:#1a1a1a;padding-right:70px}
-.job-dash-card-dept{font-size:13px;color:#444;margin-bottom:20px}
+.job-dash-card:hover{border-color:var(--accent);box-shadow:0 4px 20px rgba(64,87,117,.14);transform:translateY(-2px)}
+.job-dash-card-title{font-size:18px;font-weight:700;margin-bottom:6px;color:#262522;padding-right:70px}
+.job-dash-card-dept{font-size:13px;color:#262522;margin-bottom:20px}
 .job-dash-card-stats{display:flex;gap:12px;flex-wrap:wrap}
 .job-dash-stat{display:flex;flex-direction:column;align-items:center;padding:12px 18px;border-radius:var(--rxs);min-width:72px}
-.job-dash-stat-val{font-size:26px;font-weight:700;line-height:1;color:#1a1a1a}
-.job-dash-stat-label{font-size:12px;color:#444;margin-top:4px;white-space:nowrap;font-weight:500}
+.job-dash-stat-val{font-size:26px;font-weight:700;line-height:1;color:#262522}
+.job-dash-stat-label{font-size:12px;color:#262522;margin-top:4px;white-space:nowrap;font-weight:500}
 .job-dash-status{position:absolute;top:18px;right:18px;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:600}
 /* 면접관 승인 배지 */
 .interviewer-badges{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px}
 .iv-badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:3px 10px;border-radius:20px;font-weight:600}
-.iv-badge.ok{background:#EAF3DE;color:#27500A}
-.iv-badge.pending{background:#F1EFE8;color:#555}
-.iv-badge.mine-pending{background:#FEF3E2;color:#7A3D00;border:1px solid #F5CFA0}
-.iv-badge.ng{background:#FCEBEB;color:#A32D2D}
-.iv-badge.decide{background:#3C3489;color:#fff}
+.iv-badge.ok{background:#E3F1E8;color:#1F6B42}
+.iv-badge.pending{background:#EFEDE8;color:#5C5954}
+.iv-badge.mine-pending{background:#FCEBDA;color:#A34A0C;border:1px solid #EFCBA6}
+.iv-badge.ng{background:#F7E7E4;color:#8A2C22}
+.iv-badge.decide{background:#2F435C;color:#fff}
 .rn-tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:600;margin-top:6px;white-space:nowrap}
-.rn-wait{background:#FEF3E2;color:#7A3D00}.rn-sent{background:#E6F1FB;color:#0C447C}.rn-ok{background:#EAF3DE;color:#27500A}.rn-fail{background:#FCEBEB;color:#A32D2D}.rn-manual{background:#F1EFE8;color:#5F5E5A}
+.rn-wait{background:#FCEBDA;color:#A34A0C}.rn-sent{background:#E0E8F2;color:#405775}.rn-ok{background:#E3F1E8;color:#1F6B42}.rn-fail{background:#F7E7E4;color:#8A2C22}.rn-manual{background:#EFEDE8;color:#5C5954}
 .ic-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;margin-bottom:12px;background:#EEF4FB;border:1px solid #C7DBF0;border-radius:var(--rsm);font-size:14px;color:#0C3A66}
 .ic-tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:600;margin-top:6px;margin-right:4px;white-space:nowrap}
-.ic-wait{background:#E6F1FB;color:#0C447C}.ic-ok{background:#EAF3DE;color:#27500A}.ic-moved{background:#FCEBEB;color:#A32D2D}.ic-none{background:#F1EFE8;color:#5F5E5A}.ic-fail{background:#FEF3E2;color:#7A3D00}
-.rn-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;margin-bottom:12px;background:#FEF3E2;border:1px solid #F5CFA0;border-radius:var(--rsm);font-size:14px;color:#5A2D00}
+.ic-wait{background:#E0E8F2;color:#405775}.ic-ok{background:#E3F1E8;color:#1F6B42}.ic-moved{background:#F7E7E4;color:#8A2C22}.ic-none{background:#EFEDE8;color:#5C5954}.ic-fail{background:#FCEBDA;color:#A34A0C}
+.rn-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;margin-bottom:12px;background:#FCEBDA;border:1px solid #EFCBA6;border-radius:var(--rsm);font-size:14px;color:#5A2D00}
 /* 통계 */
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
 .stat-card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);padding:18px}
@@ -326,15 +326,15 @@ body{font-family:'Pretendard',-apple-system,sans-serif;background:var(--bg);colo
 /* 면접일정 패널 */
 .schedule-panel{width:400px;height:100vh;background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;animation:slideInLeft .2s ease;display:flex;flex-direction:column;flex-shrink:0}
 .schedule-panel-header{padding:20px;border-bottom:1px solid var(--border);background:var(--surface)}
-.schedule-panel-title{font-size:15px;font-weight:700;color:#1a1a1a;margin-bottom:2px}
+.schedule-panel-title{font-size:15px;font-weight:700;color:#262522;margin-bottom:2px}
 .schedule-panel-sub{font-size:12px;color:var(--text3)}
 .schedule-panel-body{padding:16px;flex:1;overflow-y:auto}
 .slot-card{border:1.5px solid var(--border);border-radius:var(--rsm);padding:12px;margin-bottom:8px;cursor:pointer;transition:all .15s;background:var(--surface)}
-.slot-card:hover{border-color:var(--accent);background:#FAFAFE}
-.slot-card.confirmed{border-color:#3B6D11;background:#EAF3DE}
-.slot-card.selected{border-color:var(--accent);background:#EEEDFE}
-.slot-time{font-size:14px;font-weight:600;color:#1a1a1a}
-.slot-location{font-size:12px;color:#444;margin-top:3px}
+.slot-card:hover{border-color:var(--accent);background:#FAF9F7}
+.slot-card.confirmed{border-color:#1F6B42;background:#E3F1E8}
+.slot-card.selected{border-color:var(--accent);background:#E0E8F2}
+.slot-time{font-size:14px;font-weight:600;color:#262522}
+.slot-location{font-size:12px;color:#262522;margin-top:3px}
 .slot-avail{font-size:11px;color:var(--text3);margin-top:5px;display:flex;gap:6px;flex-wrap:wrap}
 .avail-badge{display:inline-flex;align-items:center;gap:3px;font-size:10px;padding:2px 7px;border-radius:20px}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:8px}
@@ -342,7 +342,7 @@ body{font-family:'Pretendard',-apple-system,sans-serif;background:var(--bg);colo
 .cal-cell:hover{background:var(--surface2)}
 .cal-cell.today{font-weight:700;color:var(--accent)}
 .cal-cell.selected{background:var(--accent);color:#fff}
-.cal-cell.has-slot{background:#EEEDFE;color:#3C3489;font-weight:600}
+.cal-cell.has-slot{background:#E0E8F2;color:#2F435C;font-weight:600}
 .cal-cell.disabled{color:var(--border);cursor:default}
 .cal-day-header{font-size:10px;font-weight:600;color:var(--text3);text-align:center;padding:4px 0}
 @keyframes slideInLeft{from{transform:translateX(-100%)}to{transform:translateX(0)}}
@@ -361,11 +361,11 @@ body{font-family:'Pretendard',-apple-system,sans-serif;background:var(--bg);colo
 .info-item .val{font-size:13px;font-weight:500}
 .full-width{grid-column:1/-1}
 .exp-card{border:0.5px solid var(--border);border-radius:var(--rsm);padding:12px;margin-bottom:8px}
-.exp-title{font-size:13px;font-weight:600;color:#1a1a1a}
-.exp-sub{font-size:12px;color:#333;margin-top:2px}
+.exp-title{font-size:13px;font-weight:600;color:#262522}
+.exp-sub{font-size:12px;color:#262522;margin-top:2px}
 .exp-period{font-size:12px;color:#222;margin-top:4px;font-weight:500}
-.exp-salary{font-size:12px;color:#1a1a1a;font-weight:600;margin-top:2px}
-.exp-desc{font-size:13px;color:#333;margin-top:6px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.exp-salary{font-size:12px;color:#262522;font-weight:600;margin-top:2px}
+.exp-desc{font-size:13px;color:#262522;margin-top:6px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
 .essay-card{border:0.5px solid var(--border);border-radius:var(--rsm);padding:14px;margin-bottom:10px}
 .essay-q{font-size:12px;font-weight:600;color:var(--p800);margin-bottom:6px}
 .essay-a{font-size:13px;color:var(--text2);line-height:1.7;white-space:pre-wrap;word-break:break-word}
@@ -385,23 +385,23 @@ body{font-family:'Pretendard',-apple-system,sans-serif;background:var(--bg);colo
 .note-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
 .note-head .note-author{margin-bottom:0}
 .note-badge{font-size:10px;font-weight:600;padding:2px 7px;border-radius:20px;white-space:nowrap}
-.note-badge.pub{background:#EEEDFE;color:#3C3489}
-.note-badge.priv{background:#EDEDEA;color:#5F5E5A}
-.note-toggle{font-size:11px;color:#534AB7;background:none;border:none;cursor:pointer;padding:0;margin-top:6px;text-decoration:underline}
+.note-badge.pub{background:#E0E8F2;color:#2F435C}
+.note-badge.priv{background:#EDEDEA;color:#5C5954}
+.note-toggle{font-size:11px;color:#405775;background:none;border:none;cursor:pointer;padding:0;margin-top:6px;text-decoration:underline}
 .note-actions{display:flex;gap:12px;flex-wrap:wrap}
 .note-edit-area{font-family:'Pretendard',sans-serif;font-size:13px;color:var(--text);background:var(--surface);border:1px solid var(--accent);border-radius:var(--rxs);padding:8px 10px;outline:none;width:100%;resize:vertical;line-height:1.6;margin-top:2px}
 .note-compose-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .note-public-chk{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2);cursor:pointer;user-select:none}
-.note-public-chk input{width:15px;height:15px;accent-color:#534AB7;cursor:pointer}
+.note-public-chk input{width:15px;height:15px;accent-color:#405775;cursor:pointer}
 .note-compose textarea{font-family:'Pretendard',sans-serif;font-size:13px;color:var(--text);background:var(--surface2);border:0.5px solid var(--border2);border-radius:var(--rxs);padding:10px 12px;outline:none;width:100%;resize:none;line-height:1.6;margin-bottom:8px}
 .note-compose textarea:focus{border-color:var(--accent);background:var(--surface)}
 
 /* 합격/불합격 버튼 */
 .decision-bar{display:flex;gap:8px;padding:14px 0;border-top:0.5px solid var(--border);margin-top:10px}
 .btn-pass{background:var(--g50);color:var(--g800);border-color:rgba(59,109,17,.2);font-weight:600;flex:1;padding:10px}
-.btn-pass:hover{background:#d8edc8}
+.btn-pass:hover{background:#D3E8DB}
 .btn-fail{background:var(--r50);color:var(--r600);border-color:rgba(163,45,45,.3);flex:1;padding:10px}
-.btn-fail:hover{background:#f5d5d5}
+.btn-fail:hover{background:#F0D8D3}
 
 /* 공고 카드 */
 .job-card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:12px;display:flex;align-items:flex-start;gap:14px}
@@ -565,6 +565,348 @@ body{font-family:'Pretendard',-apple-system,sans-serif;background:var(--bg);colo
 .mobile-menu-btn{display:none}
 .mobile-backdrop{display:none}
 .iv-mobile-tabs{display:none}
+
+/* ===== 2026-12-28 디자인 개편: 슬레이트 블루 · 큰 글씨 ===== */
+.sidebar{background:#EFEDE8;border-right:1px solid var(--border2)}
+.sb-logo{font-family:'Pretendard',sans-serif;font-size:17px;font-weight:700;padding:18px 20px 14px;border-bottom:none}
+.sb-nav{padding:4px 10px 12px}
+.sb-label{font-size:13px;font-weight:700;color:var(--text2);letter-spacing:0;text-transform:none;padding:14px 12px 6px}
+.sb-link{font-size:16px;color:var(--text);min-height:44px;padding:0 12px;border-radius:6px;gap:8px}
+.sb-link:hover{background:rgba(255,255,255,.65)}
+.sb-link.active{background:#fff;color:var(--accent);font-weight:700;box-shadow:inset 3px 0 0 var(--accent)}
+.sb-badge,.sb-link.active .sb-badge{font-size:13px;font-weight:700;background:var(--accent);color:#fff;border-radius:4px;padding:1px 7px;min-width:26px;text-align:center}
+.sb-footer{border-top:1px solid var(--border2)}
+.sb-footer:hover{background:rgba(255,255,255,.65)}
+.topbar{height:60px;border-bottom:1px solid var(--border2)}
+.topbar-title{font-size:20px;font-weight:700}
+.btn{border-width:1px}
+.btn:not(.btn-primary):not(.btn-danger):not(.btn-success){color:var(--text)}
+.table th{font-weight:700;color:var(--text2);text-transform:none;letter-spacing:0}
+.field input,.field select,.field textarea{border-width:1px;background:var(--surface)}
+.filter-select,.search-input{border-width:1px;color:var(--text)}
+.tab.active{font-weight:700;border-bottom-width:3px}
+.stats-section-label{font-size:18px;font-weight:700;color:var(--text);letter-spacing:0;text-transform:none}
+/* 홈 */
+.home-card{background:var(--surface);border:1px solid var(--border2);border-radius:8px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;text-align:left}
+.home-card-t{font-size:16px;font-weight:700}
+.home-card-n{font-size:36px;font-weight:700;line-height:1.15;color:var(--accent)}
+.home-card-n span{font-size:17px;font-weight:500;color:var(--text);margin-left:4px}
+.home-card-d{font-size:14px;color:var(--text2)}
+.home-card.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.home-card.on .home-card-n,.home-card.on .home-card-n span,.home-card.on .home-card-d{color:#fff}
+.home-job-list{display:block;background:var(--surface);border:1px solid var(--border2);border-radius:8px;overflow:hidden;margin-bottom:22px}
+.home-job-head,.home-job-row{display:grid;grid-template-columns:minmax(220px,2.4fr) repeat(4,minmax(84px,1fr));align-items:center;gap:8px;padding:0 16px}
+.home-job-head{height:40px;background:var(--bg);font-size:14px;font-weight:700;color:var(--text2);border-bottom:1px solid var(--border2)}
+.home-job-head div:not(:first-child){text-align:center}
+.home-job-row{min-height:52px;padding:6px 16px;border:none;border-bottom:1px solid var(--border);border-radius:0;background:none}
+.home-job-row:last-child{border-bottom:none}
+.home-job-row-title{flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap}
+.home-job-row-name{font-size:16px;font-weight:700}
+.home-job-row-dept{font-size:14px}
+.home-job-row-stats{display:contents}
+.home-ministat{height:auto;padding:0;background:none!important;justify-content:center}
+.home-ministat-label{display:none}
+.home-ministat-val{min-width:44px;min-height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;font-size:17px;font-weight:700;color:var(--text3)!important}
+.home-ministat.clickable .home-ministat-val{background:var(--accent-bg);color:var(--accent)!important}
+.home-ministat.clickable:hover{transform:none;box-shadow:none}
+.home-ministat.clickable:hover .home-ministat-val{background:var(--accent);color:#fff!important}
+.home-tag{font-size:13px;font-weight:700;color:var(--text2);background:var(--bg);border:1px solid var(--border2);border-radius:4px;padding:1px 6px;margin-right:6px;vertical-align:middle}
+/* 공고 현황 */
+.job-dash-grid{gap:14px;padding:0}
+.job-dash-card{border:1px solid var(--gray200);padding:16px 18px;transition:border-color .12s}
+.job-dash-card:hover{border-color:var(--accent);box-shadow:none;transform:none}
+.job-dash-card-title{color:var(--text);margin-bottom:2px;line-height:1.4}
+.job-dash-card-dept{color:var(--text2);margin-bottom:12px}
+.job-dash-status{top:18px;right:18px;border-radius:4px;padding:2px 8px;background:var(--accent-bg);color:var(--accent)}
+.job-dash-card-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;width:100%;border:1px solid var(--gray200);border-radius:6px}
+.job-dash-stat{min-width:0;padding:10px 4px;border-radius:0}
+.job-dash-stat + .job-dash-stat{border-left:1px solid var(--gray200)}
+.job-dash-stat-val{color:var(--text)}
+.job-dash-stat-val.zero{color:var(--text3)}
+.job-dash-stat-val.pass{color:#1F6B42}
+.job-dash-stat-label{color:var(--text2)}
+.job-dash-mine{margin-top:10px;padding:7px 12px;border-radius:6px;font-size:14px;font-weight:700;background:#FCEBDA;color:#A34A0C}
+.job-dash-iv-label{margin:10px 0 5px;font-size:12px;font-weight:600;color:var(--text2)}
+#dashboardContent .interviewer-badges{margin-top:0}
+#dashboardContent .iv-badge{border:none;border-radius:4px;padding:3px 8px}
+#dashboardContent .iv-badge.ok{background:#E3F1E8;color:#1F6B42}
+#dashboardContent .iv-badge.pending{background:var(--bg);color:var(--text2)}
+#dashboardContent .iv-badge.mine-pending{background:#FCEBDA;color:#A34A0C}
+@media (max-width:768px){.job-dash-card{padding:14px}.job-dash-card-stats{gap:0 !important}.job-dash-stat{padding:8px 2px}}
+/* 지원자 파이프라인 (칸반) */
+#pagePipeline .content{padding-top:16px}
+#pagePipeline .stats-grid{gap:10px;margin-bottom:10px}
+#pagePipeline .stat-card{display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse;border:1px solid var(--gray200);padding:6px 14px}
+#pagePipeline .stat-val{line-height:1;margin:0;font-weight:700}
+#pagePipeline .stat-label{color:var(--text2)}
+#pagePipeline .filter-bar{margin-bottom:10px}
+.pl-bars{display:flex;gap:10px;flex-wrap:wrap}
+.pl-bars>.rn-bar,.pl-bars>.ic-bar{flex:1 1 380px;margin-bottom:10px;padding:5px 8px 5px 14px}
+.rn-bar{background:#FCEBDA;border-color:#EFCBA6;color:#A34A0C}
+.ic-bar{background:var(--accent-bg);border-color:#C3D0E0;color:var(--accent)}
+.pipeline-wrap{border:1px solid var(--gray200);overflow:clip}
+.pipeline-col{border-right:1px solid var(--gray200)}
+.pipeline-col:last-child{border-right:none}
+.col-header{height:40px;padding:0 10px;gap:6px;border-bottom:1px solid var(--gray200)}
+.col-name{white-space:nowrap}
+.col-count,.stage-badge,.app-card-tag{border-radius:4px}
+.col-header .btn{white-space:nowrap}
+.col-body{gap:6px;padding:8px;background:var(--bg)}
+.app-card{border:1px solid var(--gray200);border-radius:8px;padding:8px 10px;transition:border-color .12s}
+.app-card:hover{box-shadow:none}
+.app-card-top{justify-content:space-between;align-items:baseline;margin-bottom:0}
+.app-card-name{font-weight:700}
+.app-card-role,.app-card-date,.app-card-tag{color:var(--text2)}
+.app-card-date{margin-top:0;white-space:nowrap}
+.app-card-meta{gap:4px;margin-top:4px;align-items:center}
+.app-card-meta .rn-tag,.app-card-meta .ic-tag{margin:0}
+.app-card .interviewer-badges{margin-top:5px!important}
+.iv-badge{border-radius:4px;padding:2px 6px}
+.rn-tag,.ic-tag{border-radius:4px;padding:1px 6px}
+.iv-badge.ok,.rn-ok,.ic-ok{background:#E3F1E8;color:#1F6B42}
+.iv-badge.ng,.rn-fail,.ic-moved,.ic-fail{background:#F7E7E4;color:#8A2C22}
+.iv-badge.mine-pending,.rn-wait{background:#FCEBDA;color:#A34A0C;border:none}
+.iv-badge.pending,.rn-manual,.ic-none{background:var(--gray100);color:var(--text2)}
+.iv-badge.decide{background:var(--accent)}
+.rn-sent,.ic-wait{background:var(--accent-bg);color:var(--accent)}
+@media (max-width:768px){.pipeline-wrap{border:none}.pipeline-col,.pipeline-col:last-child{border:1px solid var(--gray200)}.pl-bars{display:block}}
+/* 면접 진행 목록 · 면접 세션 (위치·크기 유지, 색·배지만) */
+.iv-room-date,.ib-head{color:var(--text);border-bottom:1px solid var(--gray200)}
+.iv-room-card,.ib-card,.eval-card,.iv-resume-panel,.iv-chat-panel{border-color:var(--gray200)}
+.iv-room-card:hover,.ib-card:hover,.iv-cal-cell.clickable:hover{box-shadow:none;transform:none;border-color:var(--accent)}
+.iv-room-name,.eval-title,.iv-job-info-title,.exp-title,.exp-salary,.exp-sub,.exp-period,.exp-desc,.eval-label,.iv-job-info-body,.iv-job-info-sec-body,.ib-table{color:var(--text)}
+.iv-room-job,.ib-table th,.ib-tab,.iv-job-info-meta{color:var(--text2)}
+.ib-tab.on{color:#fff}
+.iv-room-status{border-radius:6px}
+.iv-cal-cell{border:1px solid var(--gray200)}
+.iv-cal-cell.today{border:1px solid var(--accent);box-shadow:inset 0 0 0 1px var(--accent)!important}
+.iv-day-popover{box-shadow:none;border:1px solid var(--border2)}
+.ib-ph{background:var(--accent-bg);color:var(--accent)}
+.ib-tag{border-radius:4px}
+.ib-row:hover td{background:var(--bg)}
+.ib-act button,.iv-pass-btn{border-radius:6px}
+.ib-p{background:#E3F1E8;color:#1F6B42}.ib-f{background:#F7E7E4;color:#8A2C22}
+.ib-act .ib-p.mine{border-color:#1F6B42}.ib-act .ib-f.mine{border-color:#8A2C22}
+.iv-pass-btn:hover{transform:none;filter:brightness(.97)}
+.iv-chat-msg{border-radius:8px}.iv-chat-msg.others{color:var(--text)}
+.iv-chat-input{border:1px solid var(--gray200);border-radius:6px}
+.exp-card{border:1px solid var(--gray200)}
+/* 면접 세션: 채용공고·채팅 칸 축소, 남는 폭은 이력서로 */
+.iv-session-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 220px;gap:12px}
+.iv-job-info-header,.iv-chat-header{padding:8px 12px}
+.iv-job-info-body{padding:10px 12px}
+.iv-chat-messages{padding:8px}
+.iv-chat-input-wrap{padding:8px;gap:6px}
+.iv-chat-input{min-width:0;padding:6px 10px}
+.iv-chat-input-wrap .btn{padding:5px 10px;white-space:nowrap}
+.iv-resume-panel>div:first-child>div{overflow-wrap:anywhere}
+/* 채용 공고 목록 · 등록/수정 폼 (위치·크기 유지, 색·배지만) */
+.job-card{border:1px solid var(--gray200)}
+.job-card-title,.form-modal-title{color:var(--text);font-weight:700}
+.job-card-meta{color:var(--text2);align-items:center}
+.job-state{font-weight:600;background:var(--accent-bg);color:var(--accent);border-radius:4px;padding:0 7px}
+.job-state.off{background:var(--gray100);color:var(--text2)}
+.job-card-actions .btn-danger{color:#8A2C22;border-color:#D9B5AF}
+.job-card-actions .btn-danger:hover{background:#F7E7E4}
+#jobFormModal .field input,#jobFormModal .field select,#jobFormModal .field textarea{border-color:var(--gray200)}
+#jobFormModal .field input:focus,#jobFormModal .field select:focus,#jobFormModal .field textarea:focus{border-color:var(--accent);box-shadow:none}
+#jReviewers label,#jInterviewers label,#jInterviewers2nd label{border:1px solid var(--gray200)!important;color:var(--text)}
+/* 면접 진행: 달력 축소, 명단 두 줄, 평가 상태 */
+.iv-cal-grid{grid-auto-rows:44px}
+.iv-cal-cell{height:44px;padding:3px 5px}
+.iv-cal-daynum{margin-bottom:0;line-height:1.4}
+.iv-cal-n{font-size:12px;font-weight:700;color:var(--accent);line-height:1.4}
+.iv-room-group{margin-bottom:16px}
+.iv-room-date{padding:6px 0;margin-bottom:8px}
+.iv-room-card{padding:8px 16px;margin-bottom:6px}
+.iv-eval-tag{font-size:12px;font-weight:600;border-radius:4px}
+.iv-eval-tag.done{background:#E3F1E8;color:#1F6B42;padding:1px 7px}
+.iv-eval-tag.wait{background:#FCEBDA;color:#A34A0C;padding:1px 7px}
+.iv-past-head{font-size:14px;font-weight:700;color:#A34A0C;background:#FCEBDA;border-radius:6px;padding:6px 12px;margin:4px 0 6px}
+.iv-none-today{font-size:14px;color:var(--text2);padding:6px 0 14px}
+/* ===== 2026-12-28 새 디자인: 남색 메뉴 · 중립 회색 · 상태만 색 ===== */
+.sidebar{background:#4C6179;border-right:none}
+.sb-logo,.sidebar #adminName{color:#fff}
+.sb-label{color:#CFD9E3;font-weight:500}
+.sb-link{color:#F3F6F9}
+.sb-link:hover,.sb-footer:hover{background:rgba(255,255,255,.12)}
+.sb-link.active{background:#fff;color:var(--text);box-shadow:none}
+.sb-badge{background:none;color:#DCE4EC;font-weight:500}
+.sb-link.active .sb-badge{background:none;color:var(--text)}
+.sb-footer{border-top-color:#6A7E95}
+.sidebar .avatar{background:#6A7E95}
+.sidebar .role-badge{background:none!important;color:#DCE4EC!important;padding:0;font-size:12px}
+.sb-toggle-btn{background:#4C6179;z-index:90}
+.topbar{background:var(--bg);border-bottom:none}
+.topbar-sub{font-size:14px;font-weight:400;color:var(--text2);margin-left:12px}
+@media (min-width:769px){
+.sb-logo{font-size:15px!important;padding:16px 20px 8px}
+.sb-nav{padding:2px 10px 8px}
+.sb-label{font-size:12px;padding:10px 10px 3px}
+.sb-link{font-size:14px;min-height:33px;padding:0 10px}
+.sb-badge,.sb-link.active .sb-badge{font-size:13px;padding:0;min-width:0}
+.sb-toggle-btn{left:220px;font-size:11px;padding:8px 4px}
+.topbar{height:58px;padding-top:6px}
+.content{padding-top:10px}
+}
+.table th{background:#F6F4F0}
+/* 홈 */
+.stats-section-label{font-size:15px}
+.home-card,.home-job-list{border-color:var(--gray200)}
+.home-card{padding:11px 16px;gap:1px}
+.home-card-t{font-size:14px;font-weight:600}
+.home-card-n{font-size:26px;color:var(--text)}
+.home-card-n span{font-size:14px}
+.home-card-d{font-size:13px}
+.home-card.on{background:var(--surface);border-color:var(--accent);color:var(--text);box-shadow:inset 0 2px 0 var(--accent)}
+.home-card.on .home-card-n{color:var(--accent)}
+.home-card.on .home-card-n span{color:var(--text)}
+.home-card.on .home-card-d{color:var(--text2)}
+.home-job-list{margin-bottom:16px}
+.home-job-head{height:34px;font-size:13px;font-weight:600;background:#F6F4F0;border-bottom-color:var(--gray200)}
+.home-job-row{min-height:40px;padding:3px 16px}
+.home-job-row-name{font-size:14px}
+.home-job-row-dept{font-size:13px}
+.home-ministat-val{min-width:36px;min-height:26px;font-size:14px;border-radius:4px}
+.home-ministat.clickable .home-ministat-val{background:#EFEDE8;color:var(--text)!important}
+@media (max-width:768px){
+.home-job-head,.home-job-row{grid-template-columns:minmax(0,1.7fr) repeat(4,minmax(0,1fr));gap:4px;padding-left:10px;padding-right:10px}
+.home-job-head{height:auto;min-height:34px;font-size:12px;line-height:1.3;padding-top:5px;padding-bottom:5px;word-break:keep-all}
+.home-job-row-title{flex-direction:column;gap:0;min-width:0}
+}
+/* 상태 배지 */
+.job-dash-status,.job-state{background:#E3F1E8;color:#1F6B42}
+.job-state.off{background:#EFEDE8;color:var(--text2)}
+.col-body{background:#F6F4F0}
+/* 면접 진행 */
+.iv-room-layout{grid-template-columns:minmax(0,35fr) minmax(0,65fr)}
+#ivCalendarWrap,.ib-box{background:var(--surface);border:1px solid var(--gray200);border-radius:8px;padding:12px 14px}
+.iv-cal-header .btn{border:none;padding:2px 10px;font-size:15px}
+.iv-cal-header{margin-bottom:4px}
+.iv-cal-title{font-size:15px;font-weight:600}
+.iv-cal-weeklabel{font-size:12px;padding:2px 0}
+.iv-cal-cell,.iv-cal-cell.today{border:none;box-shadow:none!important;align-items:center;padding:3px 0;background:none}
+.iv-cal-cell.has-items{background:#FBEFD9}
+.iv-cal-cell.today{background:#DCE6F0}
+.iv-cal-cell.clickable:hover{background:#F6E2BF}
+.iv-cal-cell.today.clickable:hover{background:#CBD9E7}
+.iv-cal-daynum{font-size:14px;font-weight:400;line-height:22px;color:var(--text)}
+.iv-cal-cell.has-items .iv-cal-daynum{font-weight:700}
+.iv-cal-cell.today .iv-cal-daynum{background:var(--accent);color:#fff!important;border-radius:11px;min-width:26px;text-align:center}
+.iv-cal-n{font-weight:600;color:var(--text2);line-height:15px}
+.ib-head{border:none;padding:0;margin-bottom:8px;font-weight:600}
+.ib-tab.on{background:#EFEDE8;border-color:var(--border2);color:var(--text)}
+.ib-box .ib-tab{font-size:13px;padding:4px 10px}
+.ib-box .ib-card{border:none;border-radius:0;padding:0;margin:0}
+.ib-box .ib-card+.ib-card{border-top:1px solid var(--gray200);margin-top:10px;padding-top:10px}
+.ib-faces{display:block;margin-top:6px}
+.ib-face{gap:10px;padding:4px 0;border-top:1px solid #E9E6E0}
+.ib-ph{background:#EFEDE8;color:var(--text2);border-radius:4px}
+.ib-score{margin-left:auto;font-size:14px;font-weight:700;white-space:nowrap}
+.ib-score.wait{color:#A34A0C;font-weight:600}
+.iv-room-group{background:var(--surface);border:1px solid var(--gray200);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.iv-room-date{background:#F6F4F0;border:none;padding:8px 18px;margin:0;font-size:15px;font-weight:600}
+.iv-room-card{border:none;border-top:1px solid #E9E6E0;border-radius:0;margin:0;padding:8px 18px;gap:14px}
+.iv-room-card:hover{background:#FAF9F7}
+.iv-room-time{color:var(--text);font-size:14px;font-weight:500;min-width:78px}
+.iv-room-time small{display:block;font-size:12px;font-weight:400;color:var(--text2)}
+.iv-room-name{font-size:15px;font-weight:600}
+.iv-room-round{font-size:13px;color:var(--text2);white-space:nowrap}
+.iv-room-job{font-size:13px;margin-top:0}
+.iv-unscheduled-grid{display:block}
+.iv-eval-tag:empty{display:none}
+.iv-eval-tag{font-size:13px;flex-shrink:0;max-width:250px}
+.iv-eval-tag.done,.iv-eval-tag.wait,.iv-eval-tag.plan{padding:2px 10px}
+.iv-eval-tag.plan{background:#EFEDE8;color:var(--text2);font-weight:500}
+.iv-invite{flex-shrink:0;border-color:transparent;background:none;padding:5px 8px;font-size:13px}
+.iv-room-status{margin-left:0;font-size:13px;padding:5px 14px;border:1px solid var(--border2);background:var(--surface);color:var(--text)}
+.iv-room-card.next .iv-room-status{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (max-width:768px){
+.iv-room-layout{grid-template-columns:minmax(0,1fr)}
+.iv-room-card{padding:10px 14px;gap:6px 10px}
+.iv-room-card>div:nth-child(2){flex:1 1 calc(100% - 100px)!important}
+.iv-room-status{margin-top:2px}
+.iv-cal-grid{grid-auto-rows:44px}.iv-cal-cell{height:44px}
+}
+/* 면접 한눈에 보기: 12명까지 스크롤 없이 */
+.ib-face{gap:8px;padding:0;height:27px;min-width:0;font-size:14px}
+.ib-face>b{font-weight:600;white-space:nowrap}
+.ib-rank{width:18px;text-align:center;font-size:13px;color:var(--text2);flex-shrink:0}
+.ib-sub{flex:1;min-width:0;font-size:12px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib-faces.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--r),27px);grid-auto-flow:column;gap:0 16px}
+.ib-faces.two .ib-face{gap:6px}
+.ib-table td{padding:2px 8px}
+.ib-table .ib-ph{margin:0 auto}
+.ib-act button{padding:4px 11px}
+.ib-body{padding-bottom:12px}
+/* 지원자 관리 표 · 통계 · 상세 창 */
+.table-wrap,.stat-card2,.chart-card{border:1px solid var(--gray200)}
+.table th{font-size:12px;padding:8px 14px;border-bottom:1px solid var(--gray200)}
+.table td{padding:6px 14px;border-bottom:1px solid #E9E6E0}
+.table .btn-danger{border-color:transparent;background:none}
+.table .btn-danger:hover{background:var(--r50)}
+.stat-card2{padding:12px 16px}
+.stat-card2 .stat-val2{font-size:26px;font-weight:700;margin-bottom:0}
+.stat-card2 .stat-label2,.chart-card-sub{font-size:12px;color:var(--text2)}
+.chart-card{padding:14px 18px}
+.chart-card-title{font-size:14px}
+.stats-section-label{margin:16px 0 8px}
+.modal-header{border-bottom:1px solid var(--gray200);padding:14px 24px}
+.modal-body{padding:18px 24px}
+.info-item{padding:8px 12px}
+.info-item .label{font-size:12px;color:var(--text2)}
+.schedule-panel .slot-card{border-width:1px}
+.btn-pass,.btn-fail{border-width:1px}
+.btn.btn-pass{color:#1F6B42!important}.btn.btn-fail{color:#8A2C22!important}
+/* 공고 현황: 낮은 카드, 할 일이 있는 숫자만 색 */
+.job-dash-grid{gap:12px}
+.job-dash-card{padding:14px 16px 0;display:flex;flex-direction:column}
+.job-dash-card-title{font-size:16px;padding-right:0;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.job-dash-card-dept{margin-bottom:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.job-dash-card-stats{border:none;gap:6px;margin-bottom:12px}
+.job-dash-stat,.job-dash-stat + .job-dash-stat{border:none}
+.job-dash-stat{flex-direction:row;justify-content:space-between;align-items:center;border-radius:6px;padding:0 12px;height:40px;background:#F6F4F0}
+.job-dash-stat-label{margin:0;font-size:13px;color:inherit}
+.job-dash-stat-val{font-size:22px;color:inherit}
+.job-dash-stat.zero{color:var(--text3)}
+.job-dash-stat.zero .job-dash-stat-val{font-weight:400}
+.job-dash-stat.new{background:#DCE6F0;color:#2F4F75}
+.job-dash-stat.rev{background:#FCEBDA;color:#A34A0C}
+.job-dash-stat.iv{background:#D9ECEC;color:#1B5E66}
+.job-dash-stat.pass{background:#E3F1E8;color:#1F6B42}
+.job-dash-card.mine{border-color:#E2A878}
+.job-dash-go{margin-left:auto;font-size:13px;color:var(--text2);white-space:nowrap}
+.job-dash-card:hover .job-dash-go{color:var(--accent);font-weight:600}
+.job-dash-foot{margin:auto -16px 0;padding:7px 16px;border-top:1px solid #E9E6E0;min-height:39px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text3)}
+.job-dash-iv-label{margin:0;white-space:nowrap}
+#dashboardContent .iv-badge.pending{background:#EFEDE8}
+@media (max-width:1400px){.job-dash-stat{flex-direction:column-reverse;justify-content:center;height:50px;padding:0 4px;gap:2px}.job-dash-stat-label{font-size:12px}}
+@media (max-width:768px){.job-dash-card{padding:12px 14px 0}.job-dash-card-stats{gap:6px!important}.job-dash-foot{margin:auto -14px 0;padding:7px 14px}}
+/* 홈: 할 일별 지점 목록 */
+.ht{display:grid;grid-template-columns:1.5fr;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px;align-items:start}
+.ht-col{background:var(--surface);border:1px solid #BAC4CE;border-radius:8px;overflow:hidden;padding-bottom:6px;min-width:0}
+.ht-head{border-bottom:2px solid var(--k,#4C6179);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 18px 12px;font-size:17px;font-weight:700;color:var(--text);word-break:keep-all}
+.ht-head small{display:block;font-size:13px;font-weight:400;color:var(--text2);margin-top:2px}
+.ht b{white-space:nowrap;line-height:1.1;color:#2F4F75}
+.ht i{font-style:normal;font-size:14px;font-weight:500;color:var(--text2);margin-left:3px}
+.ht-head b{font-size:34px;color:var(--k,#2F4F75)}
+.ht-col[data-k=n]{--k:#3F5F86}
+.ht-col[data-k=rv]{--k:#5F666D}
+.ht-col[data-k=w]{--k:#A0641F}
+.ht-col[data-k=u]{--k:#2B7272}
+.ht-col[data-k=f]{--k:#97483E}
+.ht-head b.zero{color:var(--text3);font-weight:400}
+.ht-row{font-family:inherit;width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:46px;padding:6px 18px;border:none;border-top:1px solid #E3E5E7;background:none;text-align:left;font-size:17px;font-weight:600;color:var(--text);cursor:pointer;word-break:keep-all}
+.ht-head+*{border-top:none!important}
+.ht-row:hover{background:#EEF2F6}
+.ht-row span{min-width:0}
+.ht-row small{font-size:13px;font-weight:400;color:var(--text2);margin-left:8px}
+.ht-col:not(:first-child) .ht-row small{display:none}
+.ht-row b{font-size:22px;color:var(--text)}
+.ht-none{border-top:1px solid #E9E6E0;padding:12px 18px;font-size:14px;color:var(--text3)}
+@media (min-width:1101px) and (max-width:1500px){.ht{gap:10px}.ht-head{padding:12px 14px;font-size:15px;white-space:nowrap}.ht-head small{display:none}.ht-head b{font-size:30px}.ht-row{padding:6px 14px;font-size:16px}.ht-none{padding:12px 14px}}
+@media (max-width:1100px){.ht{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.ht{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -640,32 +982,32 @@ function safeUrl(u) {
     <aside class="sidebar" id="sidebar">
       <div class="sb-logo" style="font-family:'Pretendard',sans-serif;font-weight:600;font-size:14px;letter-spacing:-0.3px;cursor:pointer" onclick="showPage('home', document.getElementById('sbHome'))">엘앤티렉서스(주)</div>
       <nav class="sb-nav">
-        <button class="sb-link active" id="sbHome" onclick="showPage('home',this)">⌂ 홈</button>
+        <button class="sb-link active" id="sbHome" onclick="showPage('home',this)">홈</button>
         <div class="sb-label" id="recruitMenuLabel">채용 관리</div>
         <div id="recruitMenu">
-          <button class="sb-link" id="sbDashboard" onclick="showPage('dashboard',this)">⊡ 공고 현황 <span class="sb-badge" id="sbTotal">0</span></button>
-          <button class="sb-link" id="sbInterviewroom" onclick="showPage('interviewroom',this)">🎤 면접 진행 <span class="sb-badge" id="sbInterview">0</span></button>
-          <button class="sb-link" onclick="showPage('jobs',this)">⊞ 채용 공고 <span class="sb-badge" id="sbJobs">0</span></button>
+          <button class="sb-link" id="sbDashboard" onclick="showPage('dashboard',this)">공고 현황 <span class="sb-badge" id="sbTotal">0</span></button>
+          <button class="sb-link" id="sbInterviewroom" onclick="showPage('interviewroom',this)">면접 진행 <span class="sb-badge" id="sbInterview">0</span></button>
+          <button class="sb-link" onclick="showPage('jobs',this)">채용 공고 <span class="sb-badge" id="sbJobs">0</span></button>
           <div id="superOnlyMenu" class="hidden">
-            <button class="sb-link" onclick="showPage('candidates',this)">☰ 지원자 관리</button>
-            <button class="sb-link" onclick="showPage('stats',this)">◉ 통계 대시보드</button>
+            <button class="sb-link" onclick="showPage('candidates',this)">지원자 관리</button>
+            <button class="sb-link" onclick="showPage('stats',this)">통계 대시보드</button>
           </div>
         </div>
         <div class="sb-label" style="margin-top:8px">파견직</div>
-        <button class="sb-link" id="dispatchMenu" onclick="showPage('dispatch',this)">🚌 파견직 채용공고 <span class="sb-badge" id="sbDispatch">0</span></button>
+        <button class="sb-link" id="dispatchMenu" onclick="showPage('dispatch',this)">파견직 채용공고 <span class="sb-badge" id="sbDispatch">0</span></button>
         <div id="dispatchMgmtMenu">
-          <button class="sb-link" id="dispatchAgenciesMenuBtn" onclick="showPage('dispatchagencies',this)">🏢 파견업체 관리</button>
-          <button class="sb-link" id="dispatchAdminsMenuBtn" onclick="showPage('dispatchadmins',this)">👤 파견 담당자 관리</button>
+          <button class="sb-link" id="dispatchAgenciesMenuBtn" onclick="showPage('dispatchagencies',this)">파견업체 관리</button>
+          <button class="sb-link" id="dispatchAdminsMenuBtn" onclick="showPage('dispatchadmins',this)">파견 담당자 관리</button>
         </div>
         <div id="superAdminMenu" class="hidden">
           <div class="sb-label" style="margin-top:8px">슈퍼어드민</div>
-          <button class="sb-link" onclick="showPage('admins',this)">⊙ 관리자 관리</button>
-          <button class="sb-link" onclick="showPage('companyinfo',this)">🏢 회사 소개 관리</button>
-          <button class="sb-link" onclick="showPage('auditlog',this)">🗂 접속·열람 기록</button>
+          <button class="sb-link" onclick="showPage('admins',this)">관리자 관리</button>
+          <button class="sb-link" onclick="showPage('companyinfo',this)">회사 소개 관리</button>
+          <button class="sb-link" onclick="showPage('auditlog',this)">접속·열람 기록</button>
         </div>
         <div class="sb-label" style="margin-top:8px">계정</div>
-        <button class="sb-link" onclick="openPwChange(false)">🔑 비밀번호 변경</button>
-        <button class="sb-link" onclick="doLogout()">← 로그아웃</button>
+        <button class="sb-link" onclick="openPwChange(false)">비밀번호 변경</button>
+        <button class="sb-link" onclick="doLogout()">로그아웃</button>
       </nav>
       <div class="sb-footer" onclick="openPwChange(false)" title="비밀번호 변경">
         <div class="avatar" id="adminAvatar">A</div>
@@ -673,7 +1015,7 @@ function safeUrl(u) {
           <div style="font-size:13px;font-weight:500" id="adminName">관리자</div>
           <span class="role-badge" id="roleBadge">-</span>
         </div>
-        <span class="sb-footer-hint">🔑</span>
+        
       </div>
     </aside>
 
@@ -693,7 +1035,7 @@ function safeUrl(u) {
       <!-- 공고 대시보드 (기본 홈) -->
       <div id="pageDashboard" class="hidden">
         <div class="topbar">
-          <div class="topbar-title">공고 현황</div>
+          <div class="topbar-title">공고 현황<span class="topbar-sub" id="dashSub"></span></div>
           <button class="btn btn-sm" id="refreshDashBtn" onclick="loadDashboard()">↻ 새로고침</button>
         </div>
         <div class="content">
@@ -704,7 +1046,7 @@ function safeUrl(u) {
       <!-- 면접 진행 -->
       <div id="pageInterviewroom" class="hidden">
         <div class="topbar">
-          <div class="topbar-title">🎤 면접 진행</div>
+          <div class="topbar-title">면접 진행<span class="topbar-sub" id="ivRoomSub"></span></div>
           <button class="btn btn-sm" id="refreshIvBtn" onclick="loadInterviewRoom()">↻ 새로고침</button>
         </div>
         <div class="content" id="interviewRoomContent">
@@ -741,9 +1083,11 @@ function safeUrl(u) {
             <select class="filter-select" id="jobFilter" onchange="renderPipeline()"><option value="">전체 공고</option></select>
           </div>
           <!-- 면접 불합격 통보 대기 (슈퍼어드민) -->
+          <div class="pl-bars">
           <div id="rejectNotifyBar" class="hidden"></div>
           <!-- 면접 참석 의향 확인 (슈퍼어드민) -->
           <div id="intentBar" class="hidden"></div>
+          </div>
           <!-- 칸반 파이프라인 -->
           <div class="pipeline-wrap" id="pipelineWrap"></div>
         </div>
@@ -920,7 +1264,7 @@ function safeUrl(u) {
     <div class="schedule-panel-header">
       <div style="display:flex;align-items:center;justify-content:space-between">
         <div>
-          <div class="schedule-panel-title">📅 면접 일정 관리</div>
+          <div class="schedule-panel-title">면접 일정 관리</div>
           <div class="schedule-panel-sub" id="schedulePanelSub">-</div>
         </div>
         <button class="modal-close" onclick="closeSchedulePanel()" style="font-size:16px">✕</button>
@@ -942,8 +1286,8 @@ function safeUrl(u) {
         <div style="font-size:12px;color:var(--text3)" id="mJobTitle">-</div>
       </div>
       <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
-        <button class="btn btn-sm" id="btnOfferMail" style="display:none;background:#EAF3DE;color:#27500A;border-color:#C5DFA8;font-weight:600" onclick="openOfferMailForm()">✉️ 입사 안내 메일</button>
-        <button class="btn btn-sm pc-only" id="btnDownloadResume" onclick="downloadResume()">📄 지원서</button>
+        <button class="btn btn-sm" id="btnOfferMail" style="display:none;background:#E3F1E8;color:#1F6B42;border-color:#BFDDCB;font-weight:600" onclick="openOfferMailForm()">입사 안내 메일</button>
+        <button class="btn btn-sm pc-only" id="btnDownloadResume" onclick="downloadResume()">지원서</button>
         <button class="modal-close" onclick="closeModal()">✕</button>
       </div>
     </div>
@@ -1301,15 +1645,15 @@ function safeUrl(u) {
 <script>
 // ── 파이프라인 설정 ───────────────────────────────────────
 const PIPELINE = [
-  { key: '지원완료',    label: '지원자',      color: '#888780', bg: '#F1EFE8', textColor: '#5F5E5A' },
-  { key: '관리자검토',  label: '관리자 검토', color: '#B25C00', bg: '#FEF3E2', textColor: '#7A3D00' },
-  { key: '1차면접',     label: '1차면접',     color: '#534AB7', bg: '#EEEDFE', textColor: '#3C3489' },
-  { key: '2차면접',     label: '2차면접',     color: '#185FA5', bg: '#E6F1FB', textColor: '#0C447C' },
-  { key: '최종합격',    label: '최종합격',    color: '#3B6D11', bg: '#EAF3DE', textColor: '#27500A' },
-  { key: '불합격',      label: '불합격',      color: '#A32D2D', bg: '#FCEBEB', textColor: '#A32D2D' },
+  { key: '지원완료',    label: '지원자',      color: '#5C5954', bg: '#EFEDE8', textColor: '#5C5954' },
+  { key: '관리자검토',  label: '관리자 검토', color: '#A34A0C', bg: '#FCEBDA', textColor: '#A34A0C' },
+  { key: '1차면접',     label: '1차면접',     color: '#405775', bg: '#E0E8F2', textColor: '#405775' },
+  { key: '2차면접',     label: '2차면접',     color: '#405775', bg: '#E0E8F2', textColor: '#405775' },
+  { key: '최종합격',    label: '최종합격',    color: '#1F6B42', bg: '#E3F1E8', textColor: '#1F6B42' },
+  { key: '불합격',      label: '불합격',      color: '#8A2C22', bg: '#F7E7E4', textColor: '#8A2C22' },
 ];
 
-const AV_COLORS=[{bg:'#EEEDFE',color:'#3C3489'},{bg:'#E1F5EE',color:'#085041'},{bg:'#FAEEDA',color:'#633806'},{bg:'#E6F1FB',color:'#0C447C'},{bg:'#EAF3DE',color:'#27500A'},{bg:'#FCEBEB',color:'#A32D2D'}];
+const AV_COLORS=[{bg:'#EFEDE8',color:'#5C5954'}];
 
 // ── 상태 ─────────────────────────────────────────────────
 let currentAdmin = null, adminProfile = null;
@@ -1716,77 +2060,6 @@ function computeDispatchTodos(postingIds) {
   return { reviewNeeded, waitingSchedule, upcomingInterviews, decisionNeeded, totalApps: cands.length };
 }
 
-function tagDispatch(arr, flag) { return arr.map(x => Object.assign({}, x, { _isDispatch: flag })); }
-
-function mergeTodos(t1, t2) {
-  return {
-    reviewNeeded: [...tagDispatch(t1.reviewNeeded,false), ...tagDispatch(t2.reviewNeeded,true)],
-    waitingSchedule: [...tagDispatch(t1.waitingSchedule,false), ...tagDispatch(t2.waitingSchedule,true)],
-    upcomingInterviews: [...tagDispatch(t1.upcomingInterviews,false), ...tagDispatch(t2.upcomingInterviews,true)],
-    decisionNeeded: [...tagDispatch(t1.decisionNeeded,false), ...tagDispatch(t2.decisionNeeded,true)],
-    totalApps: t1.totalApps + t2.totalApps
-  };
-}
-
-// 전체 합산용 큰 카드 (클릭 시 첫 번째 해당 공고로 이동 — 단일 공고가 아니므로 안내만)
-function summaryCardHtml(icon, count, label, color) {
-  return `<div class="stat-card2" style="text-align:left;display:flex;align-items:center;gap:14px">
-    <div style="font-size:26px;line-height:1;flex-shrink:0">${icon}</div>
-    <div style="flex:1">
-      <div style="font-size:24px;font-weight:600;color:${color};line-height:1.1">${count}<span style="font-size:13px;font-weight:400;color:var(--text2)">건</span></div>
-      <div style="font-size:12px;color:var(--text2);margin-top:2px">${label}</div>
-    </div>
-  </div>`;
-}
-
-// 공고별 미니 통계 — 클릭 가능한 작은 숫자 4개를 한 줄에 배치
-function jobTodoRowHtml(jobMeta, todos, isDispatch) {
-  const { reviewNeeded, waitingSchedule, upcomingInterviews, decisionNeeded } = todos;
-  const id = jobMeta.id;
-  const goPipeline = isDispatch
-    ? `openDispatchDetail('${id}')`
-    : `openJobPipeline('${id}')`;
-  const goInterviewRoom = `showPage('interviewroom', document.getElementById('sbInterviewroom'))`;
-
-  function miniStat(count, label, color, bg, action) {
-    const clickable = count > 0;
-    return `<div class="${clickable?'home-ministat clickable':'home-ministat'}" ${clickable ? `onclick="${action}"` : ''} style="background:${bg}">
-      <div class="home-ministat-label">${label}</div>
-      <div class="home-ministat-val" style="color:${color}">${count}</div>
-    </div>`;
-  }
-
-  return `<div class="home-job-row">
-    <div class="home-job-row-title">
-      <span class="home-job-row-name">${isDispatch ? '🚌 ' : ''}${esc(jobMeta.title)}${jobMeta.is_active === false ? ' <span style="font-size:11px;font-weight:600;color:#7A3D00;background:#FEF3E2;padding:2px 8px;border-radius:10px;vertical-align:middle">마감 · 처리 남음</span>' : ''}</span>
-      <span class="home-job-row-dept">${esc(jobMeta.department) || ''}</span>
-    </div>
-    <div class="home-job-row-stats">
-      ${miniStat(reviewNeeded.length, '검토 필요', '#B25C00', '#FEF3E2', goPipeline)}
-      ${miniStat(waitingSchedule.length, '면접 일정<br>입력 대기', '#534AB7', '#EEEDFE', goPipeline)}
-      ${miniStat(upcomingInterviews.length, '면접 예정', '#185FA5', '#E6F1FB', goInterviewRoom)}
-      ${miniStat(decisionNeeded.length, '합/불 대기', '#A32D2D', '#FCEBEB', goPipeline)}
-    </div>
-  </div>`;
-}
-
-// 공고 목록(jobs)과 postings(파견) 각각을 순회해서 할일이 있는(또는 전체) 공고 행 렌더
-// asReviewer=true: 일반 관리자 홈 — 서류검토 담당 공고는 '관리자검토' 단계를 검토 필요로 표시
-function jobByJobListHtml(jobs, postings, asReviewer = false) {
-  const permIds = new Set(window._myPermJobIds || []);
-  const reviewStageOf = j => !asReviewer ? '지원완료' : (permIds.has(j.id) ? '관리자검토' : null);
-  // 마감 공고는 숨김 — 단, 처리할 일이 남아 있으면 '마감' 표시와 함께 유지 (2026-11-16)
-  const _closed = x => x.is_active === false;
-  const _hasTodo = t => (t.reviewNeeded.length + t.waitingSchedule.length + t.upcomingInterviews.length + t.decisionNeeded.length) > 0;
-  const jobRows = jobs.map(j => ({ m: j, t: computeTodos([j.id], reviewStageOf(j)), d: false }));
-  const postingRows = postings.map(p => ({ m: p, t: computeDispatchTodos([p.id]), d: true }));
-  const allRows = [...jobRows, ...postingRows]
-    .filter(r => !_closed(r.m) || _hasTodo(r.t))
-    .map(r => jobTodoRowHtml(r.m, r.t, r.d));
-  if (!allRows.length) return '<div class="empty-stats">표시할 공고가 없습니다.</div>';
-  return `<div class="home-job-list">${allRows.join('')}</div>`;
-}
-
 function myAssignedJobIds() {
   const ids1 = allJobInterviewers1.filter(ji => ji.admin_id === currentAdmin.id).map(ji => ji.job_id);
   const ids2 = allJobInterviewers2.filter(ji => ji.admin_id === currentAdmin.id).map(ji => ji.job_id);
@@ -1797,59 +2070,61 @@ function myAssignedDispatchPostingIds() {
   return [...new Set(allDispatchJobInterviewers.filter(ji => ji.admin_id === currentAdmin.id).map(ji => ji.dispatch_posting_id))];
 }
 
+// 공고 제목에서 지점 이름만: '안양전시장 …' → 안양전시장, '… 모집(양재)' → 양재, 없으면 부서명
+function homeBranchName(m) {
+  const t = String(m.title || '');
+  const a = t.match(/([^\s\-()\[\]]+(?:전시장|서비스센터|센터|지점))/), b = t.match(/\(([^()]{1,12})\)\s*$/);
+  return a ? a[1] : b ? b[1].trim() : (m.department || t || '-');
+}
+
+// 홈: 할 일별로 묶고, 해당되는 지점만 인원 많은 순서로 나열 (0명은 숨김)
+// asReviewer=true(일반 관리자): 서류검토 담당 공고는 '관리자검토' 단계 인원도 표시
+function homeBranchHtml(jobs, postings, asReviewer = false) {
+  const permIds = new Set(window._myPermJobIds || []);
+  const mine = new Set(asReviewer ? [] : [...myAssignedJobIds(), ...myAssignedDispatchPostingIds()]);
+  const list = [
+    ...jobs.map(m => ({ m, t: computeTodos([m.id]), rv: asReviewer && permIds.has(m.id) ? computeTodos([m.id], '관리자검토').reviewNeeded.length : null, go: `openJobPipeline('${m.id}')` })),
+    ...postings.map(m => ({ m, t: computeDispatchTodos([m.id]), rv: null, go: `openDispatchDetail('${m.id}')`, d: true }))
+  ].map(x => ({ ...x, n: x.t.reviewNeeded.length, w: x.t.waitingSchedule.length, u: x.t.upcomingInterviews.length, f: x.t.decisionNeeded.length }))
+    .map(x => ({ ...x, todo: (x.rv || 0) + x.w + x.u + x.f }))
+    .filter(x => x.m.is_active !== false || x.n + x.todo > 0) // 마감 공고는 할 일이 남은 경우만
+    .sort((x, y) => y.n - x.n || y.todo - x.todo);
+  if (!list.length) return '<div class="empty-stats">표시할 공고가 없습니다.</div>';
+  const room = "showPage('interviewroom', document.getElementById('sbInterviewroom'))";
+  const col = (label, desc, k, go) => {
+    const rows = list.filter(x => x[k] > 0).sort((a, b) => b[k] - a[k]);
+    return `<div class="ht-col" data-k="${k}">
+      <div class="ht-head"><span>${label}<small>${desc}</small></span><b class="${rows.length ? '' : 'zero'}">${rows.reduce((n, x) => n + x[k], 0)}<i>명</i></b></div>
+      ${rows.map(x => `<button type="button" class="ht-row" title="${esc(x.m.title)}" onclick="${go || x.go}"><span>${esc(homeBranchName(x.m))}<small>${[x.d ? '파견' : '', x.m.is_active === false ? '마감' : '', mine.has(x.m.id) ? '내 담당' : '', esc(x.m.department) || ''].filter(Boolean).join(' · ')}</small></span><b>${x[k]}<i>명</i></b></button>`).join('') || '<div class="ht-none">없습니다</div>'}
+    </div>`;
+  };
+  return `<div class="ht">
+    ${col('신규지원자', '새로 들어온 지원서', 'n')}
+    ${list.some(x => x.rv != null) ? col('서류 검토', '내가 검토할 지원서', 'rv') : ''}
+    ${col('일정 선택 대기', '지원자가 시간을 고르는 중', 'w')}
+    ${col('예정된 면접', '날짜가 정해진 면접', 'u', room)}
+    ${col('합/불 결정', '면접 평가가 아직 없는 지원자', 'f')}
+  </div>`;
+}
+
 function renderHome() {
   const c = document.getElementById('homeContent');
   const isSuper = adminProfile?.role === 'superadmin';
   const myName = adminProfile?.name || currentAdmin?.email?.split('@')[0] || '관리자';
 
-  let html = `<div style="font-size:18px;font-weight:300;color:var(--text);margin-bottom:4px">안녕하세요, ${myName}님 👋</div>
-    <div style="font-size:13px;color:var(--text2);margin-bottom:20px">오늘 처리해야 할 일들을 한눈에 확인하세요.</div>`;
+  let html = `<div style="font-size:20px;font-weight:700;color:var(--text);margin-bottom:2px">안녕하세요, ${myName}님</div>
+    <div style="font-size:14px;color:var(--text2);margin-bottom:12px">지점을 누르면 해당 화면이 열립니다.</div>`;
 
   if (isSuper) {
-    // 전체 공고 기준 합산 카드
-    const allJobIds = allJobs.map(j => j.id);
-    const allPostingIds = allDispatchPostingsHome.map(p => p.id);
-    const t1 = computeTodos(allJobIds);
-    const t2 = computeDispatchTodos(allPostingIds);
-    const merged = mergeTodos(t1, t2);
-
-    html += `<div class="stats-section-label">전체 공고 기준 (일반 + 파견직)</div>
-      <div style="font-size:12px;color:var(--text2);margin-bottom:10px">모집 중: 일반 ${allJobs.filter(j => j.is_active !== false).length}개 · 파견 ${allDispatchPostingsHome.filter(p => p.is_active !== false).length}개 공고</div>
-      <div class="stats-grid">
-        ${summaryCardHtml('📋', merged.reviewNeeded.length, '이력서 검토 필요', '#B25C00')}
-        ${summaryCardHtml('🗓️', merged.waitingSchedule.length, '면접 일정 선택 대기', '#534AB7')}
-        ${summaryCardHtml('✅', merged.upcomingInterviews.length, '예정된 면접', '#185FA5')}
-        ${summaryCardHtml('⚖️', merged.decisionNeeded.length, '합/불 결정 필요', '#A32D2D')}
-      </div>
-
-      <div class="stats-section-label">공고별 현황</div>
-      <div style="font-size:12px;color:var(--text2);margin-bottom:10px">숫자를 클릭하면 해당 공고의 처리 화면으로 이동합니다</div>
-      ${jobByJobListHtml(allJobs, allDispatchPostingsHome)}
-    `;
-
-    // 본인이 면접관으로 배정된 공고
-    const myJobIds = myAssignedJobIds();
-    const myPostingIds = myAssignedDispatchPostingIds();
-    const myJobs = allJobs.filter(j => myJobIds.includes(j.id));
-    const myPostings = allDispatchPostingsHome.filter(p => myPostingIds.includes(p.id));
-    html += `<div class="stats-section-label">내가 면접관으로 배정된 공고</div>`;
-    if (myJobs.length || myPostings.length) {
-      html += jobByJobListHtml(myJobs, myPostings);
-    } else {
-      html += `<div class="empty-stats">현재 면접관으로 배정된 공고가 없습니다.</div>`;
-    }
+    html += homeBranchHtml(allJobs, allDispatchPostingsHome);
   } else {
     const myJobIds = myAssignedJobIds();
     const myPostingIds = myAssignedDispatchPostingIds();
     const myJobs = allJobs.filter(j => myJobIds.includes(j.id));
     const myPostings = allDispatchPostingsHome.filter(p => myPostingIds.includes(p.id));
-    html += `<div class="stats-section-label">내가 담당하는 공고 (서류검토·면접)</div>`;
-    if (myJobs.length || myPostings.length) {
-      html += `<div style="font-size:12px;color:var(--text2);margin-bottom:10px">숫자를 클릭하면 해당 공고의 처리 화면으로 이동합니다</div>`;
-      html += jobByJobListHtml(myJobs, myPostings, true);
-    } else {
-      html += `<div class="empty-stats">현재 면접관으로 배정된 공고가 없습니다. 관리자에게 문의해주세요.</div>`;
-    }
+    html += (myJobs.length || myPostings.length)
+      ? homeBranchHtml(myJobs, myPostings, true)
+      : '<div class="empty-stats">현재 면접관으로 배정된 공고가 없습니다. 관리자에게 문의해주세요.</div>';
   }
 
   c.innerHTML = html;
@@ -1901,7 +2176,7 @@ async function loadJobs() {
 
 function renderJobs() {
   const c = document.getElementById('jobsContent');
-  if (!allJobs.length) { c.innerHTML = '<div class="empty-state"><div class="icon">📋</div><p>등록된 공고가 없습니다</p></div>'; return; }
+  if (!allJobs.length) { c.innerHTML = '<div class="empty-state"><p>등록된 공고가 없습니다</p></div>'; return; }
   const isSuperAdmin = adminProfile?.role === 'superadmin';
   const iv1All = window._jobInterviewers1st || [];
   const iv2All = window._jobInterviewers2nd || [];
@@ -1914,27 +2189,27 @@ function renderJobs() {
     const ivHtml = (iv1.length || iv2.length || rv.length) ? `
       <div style="display:flex;gap:16px;margin-top:8px;flex-wrap:wrap">
         ${rv.length ? `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-          <span style="font-size:11px;font-weight:600;color:#7A3D00;background:#FEF3E2;padding:2px 8px;border-radius:20px;white-space:nowrap">서류검토</span>
+          <span style="font-size:11px;font-weight:600;color:#5C5954;background:#EFEDE8;padding:2px 8px;border-radius:4px;white-space:nowrap">서류검토</span>
           ${rv.map(n => `<span style="font-size:12px;color:var(--text2)">${esc(n)}</span>`).join('<span style="color:var(--border)">·</span>')}
-        </div>` : `<span style="font-size:11px;color:#A32D2D">⚠ 서류검토 담당자 미지정</span>`}
+        </div>` : `<span style="font-size:11px;font-weight:600;color:#8A2C22;background:#F7E7E4;border:1px solid #8A2C22;padding:1px 7px;border-radius:4px">서류검토 담당자 미지정</span>`}
         ${iv1.length ? `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-          <span style="font-size:11px;font-weight:600;color:#3C3489;background:#EEEDFE;padding:2px 8px;border-radius:20px;white-space:nowrap">1차면접관</span>
+          <span style="font-size:11px;font-weight:600;color:#5C5954;background:#EFEDE8;padding:2px 8px;border-radius:4px;white-space:nowrap">1차면접관</span>
           ${iv1.map(n => `<span style="font-size:12px;color:var(--text2)">${esc(n)}</span>`).join('<span style="color:var(--border)">·</span>')}
         </div>` : ''}
         ${iv2.length ? `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-          <span style="font-size:11px;font-weight:600;color:#0C447C;background:#E6F1FB;padding:2px 8px;border-radius:20px;white-space:nowrap">2차면접관</span>
+          <span style="font-size:11px;font-weight:600;color:#5C5954;background:#EFEDE8;padding:2px 8px;border-radius:4px;white-space:nowrap">2차면접관</span>
           ${iv2.map(n => `<span style="font-size:12px;color:var(--text2)">${esc(n)}</span>`).join('<span style="color:var(--border)">·</span>')}
         </div>` : ''}
       </div>` : '';
     return `
     <div class="job-card">
-      <div style="width:8px;height:8px;border-radius:50%;background:${j.is_active?'#3B6D11':'#9E9C97'};margin-top:6px;flex-shrink:0"></div>
+      <div style="width:8px;height:8px;border-radius:50%;background:${j.is_active?'#2F9460':'#9A968E'};margin-top:6px;flex-shrink:0"></div>
       <div class="job-card-info">
         <div class="job-card-title">${esc(j.title)}</div>
         <div class="job-card-meta">
           <span>${esc(j.department)||'-'}</span><span>·</span><span>${esc(j.location)||'-'}</span>
           <span>·</span><span>${esc(j.employment_type)||'-'}</span>
-          <span>·</span><span style="color:${j.is_active?'var(--g600)':'var(--text3)'};font-weight:500">${j.is_active?'모집중':'마감'}</span>
+          <span>·</span><span class="job-state${j.is_active?'':' off'}">${j.is_active?'모집중':'마감'}</span>
         </div>
         ${j.requirements?`<div style="font-size:12px;color:var(--text3);margin-top:4px">${esc(j.requirements)}</div>`:''}
         ${ivHtml}
@@ -1942,7 +2217,7 @@ function renderJobs() {
       ${isSuperAdmin ? `
       <div class="job-card-actions">
         <button class="btn btn-sm" onclick="openJobForm('${j.id}')">수정</button>
-        <button class="btn btn-sm btn-danger" onclick="toggleJobActive('${j.id}',${j.is_active})">${j.is_active?'마감':'재개'}</button>
+        <button class="btn btn-sm" onclick="toggleJobActive('${j.id}',${j.is_active})">${j.is_active?'마감':'재개'}</button>
         <button class="btn btn-sm btn-danger" onclick="deleteJob('${j.id}')">삭제</button>
       </div>` : ''}
     </div>`;
@@ -2154,7 +2429,7 @@ async function loadDashboard() {
   }
 
   if (!jobs.length) {
-    c.innerHTML = '<div class="empty-state"><div class="icon">📋</div><p>진행 중인 공고가 없습니다</p></div>';
+    c.innerHTML = '<div class="empty-state"><p>진행 중인 공고가 없습니다</p></div>';
     return;
   }
 
@@ -2177,34 +2452,21 @@ async function loadDashboard() {
         }).length
       : 0;
 
-    return `<div class="job-dash-card" onclick="openJobPipeline('${j.id}')">
-      <span class="job-dash-status" style="background:#EAF3DE;color:#27500A">모집중</span>
+    return `<div class="job-dash-card${myPendingCount > 0 ? ' mine' : ''}" onclick="openJobPipeline('${j.id}')">
       <div class="job-dash-card-title">${esc(j.title)}</div>
       <div class="job-dash-card-dept">${esc(j.department)||''} ${j.location?'· '+esc(j.location):''}</div>
-      <div class="job-dash-card-stats" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%">
-        <div class="job-dash-stat" style="background:#F1EFE8">
-          <div class="job-dash-stat-val" style="color:#5F5E5A">${newApps}</div>
-          <div class="job-dash-stat-label">신규지원</div>
-        </div>
-        <div class="job-dash-stat" style="background:#FEF3E2">
-          <div class="job-dash-stat-val" style="color:#7A3D00">${reviewing}</div>
-          <div class="job-dash-stat-label">검토중</div>
-        </div>
-        <div class="job-dash-stat" style="background:#EEEDFE">
-          <div class="job-dash-stat-val" style="color:#3C3489">${interview}</div>
-          <div class="job-dash-stat-label">면접중</div>
-        </div>
-        <div class="job-dash-stat" style="background:#EAF3DE">
-          <div class="job-dash-stat-val" style="color:#27500A">${passed}</div>
-          <div class="job-dash-stat-label">최종합격</div>
-        </div>
+      <div class="job-dash-card-stats">
+        ${[['신규지원', newApps, 'new'], ['검토중', reviewing, 'rev'], ['면접중', interview, 'iv'], ['최종합격', passed, 'pass']].map(([t, n, k]) => `<div class="job-dash-stat ${n ? k : 'zero'}">
+          <span class="job-dash-stat-label">${t}</span><b class="job-dash-stat-val">${n}</b>
+        </div>`).join('')}
       </div>
-      ${myPendingCount > 0 ? `<div style="margin-top:14px;padding:10px 14px;background:#FEF3E2;border-radius:var(--rxs);font-size:14px;color:#5A2D00;font-weight:700;border:1.5px solid #F5CFA0">⚠ 내 면접 의견 대기: ${myPendingCount}명</div>` : ''}
-      ${jInterviewers.length > 0 ? renderInterviewerBadgesSummary(j.id, jobApps, jInterviewers, allApprovals||[]) : ''}
+      <div class="job-dash-foot">${!interview ? '' : jInterviewers.length ? renderInterviewerBadgesSummary(j.id, jobApps, jInterviewers, allApprovals||[]) : '1차 면접관 미지정'}<span class="job-dash-go">지원자 보기 →</span></div>
     </div>`;
   }).join('');
 
   c.innerHTML = `<div class="job-dash-grid">${html}</div>`;
+  const sub = document.getElementById('dashSub');
+  if (sub) sub.textContent = `모집 중 ${jobs.length}개`;
 }
 
 function renderInterviewerBadgesSummary(jobId, jobApps, interviewers, allApprovals) {
@@ -2220,11 +2482,11 @@ function renderInterviewerBadgesSummary(jobId, jobApps, interviewers, allApprova
     const isMe = iv.admin_id === currentAdmin.id;
     const allDone = approvedCount >= interviewApps.length;
     return `<span class="iv-badge ${allDone ? 'ok' : isMe ? 'mine-pending' : 'pending'}">
-      ${allDone ? '✅' : isMe ? '⚠' : '⬜'} ${esc(iv.admin_profiles?.name)||'-'} ${approvedCount}/${interviewApps.length}
+      ${esc(iv.admin_profiles?.name)||'-'} ${allDone ? '완료' : isMe ? '내 의견 필요' : '대기'} ${approvedCount}/${interviewApps.length}
     </span>`;
   }).join('');
 
-  return `<div style="margin-top:12px;font-size:12px;color:#444;font-weight:600;margin-bottom:5px">면접관 의견 현황</div>
+  return `<span class="job-dash-iv-label">면접관 의견</span>
     <div class="interviewer-badges">${summary}</div>`;
 }
 
@@ -2246,7 +2508,7 @@ function renderPipeline() {
   wrap.innerHTML = PIPELINE.map(stage => {
     const stageApps = apps.filter(a => (a.stage || '지원완료') === stage.key);
     const bulkBtn = (stage.key === '1차면접' && adminProfile?.role === 'superadmin')
-      ? `<button class="btn btn-sm" style="margin-left:auto;padding:3px 8px;font-size:12px" onclick="event.stopPropagation();openBulkSched()">📅 일괄 일정</button>` : '';
+      ? `<button class="btn btn-sm" style="margin-left:auto;padding:3px 8px;font-size:12px" onclick="event.stopPropagation();openBulkSched()">일괄 일정</button>` : '';
     return `
       <div class="pipeline-col">
         <div class="col-header" style="background:${stage.bg}35">
@@ -2274,17 +2536,14 @@ function renderPipeline() {
             const rnTag = ((stage.key === '불합격' && _isIvReject(a)) ? _rnTagHtml(a) : '') + _icTagHtml(a.id);
             return `<div class="app-card" onclick="openModal('${a.id}')">
               <div class="app-card-top">
-                <div class="app-card-avatar" style="background:${ac.bg};color:${ac.color}">${esc((a.name||'?').slice(0,2))}</div>
-                <div>
-                  <div class="app-card-name">${esc(a.name)||'이름없음'}</div>
-                  <div class="app-card-role">${esc(a.job_postings?.title)||'-'}</div>
-                </div>
+                <div class="app-card-name">${esc(a.name)||'이름없음'}</div>
+                <div class="app-card-date">${date}</div>
               </div>
+              <div class="app-card-role">${esc(a.job_postings?.title)||'-'}</div>
               <div class="app-card-meta">
-                ${(a.apply_source||[]).map(s=>`<span class="app-card-tag">${esc(s)}</span>`).join('')}
+                ${(a.apply_source||[]).map(s=>`<span class="app-card-tag">${esc(s)}</span>`).join('')}${rnTag}
               </div>
-              ${ivBadges}${rnTag}
-              <div class="app-card-date">${date}</div>
+              ${ivBadges}
             </div>`;
           }).join('') : `<div style="text-align:center;padding:20px;font-size:12px;color:var(--text3)">지원자 없음</div>`}
         </div>
@@ -2392,8 +2651,8 @@ function _opinionBadges(ivs, ops) {
     if (o) done++;
     const d = o ? _opDecision(o) : null;
     const cls = d === 'fail' ? 'ng' : d === 'pass' ? 'ok' : (isMe ? 'mine-pending' : 'pending');
-    const ic  = d === 'fail' ? '❌' : d === 'pass' ? '✅' : (isMe ? '⚠' : '⬜');
-    return `<span class="iv-badge ${cls}">${ic} ${esc(iv.admin_profiles?.name) || '-'}</span>`;
+    const ic  = d === 'fail' ? '불합격' : d === 'pass' ? '합격' : (isMe ? '내 의견 필요' : '대기');
+    return `<span class="iv-badge ${cls}">${esc(iv.admin_profiles?.name) || '-'} ${ic}</span>`;
   }).join('');
   return { html, done };
 }
@@ -2447,9 +2706,9 @@ function _ivOpinionLines(interviewers, ops) {
   return interviewers.map(i => {
     const o = ops.find(x => x.admin_id === i.admin_id);
     const d = o ? _opDecision(o) : null;
-    const tag = d === 'pass' ? '<span class="iv-badge ok">✅ 합격</span>'
-              : d === 'fail' ? '<span class="iv-badge ng">❌ 불합격</span>'
-              : '<span class="iv-badge pending">⬜ 대기</span>';
+    const tag = d === 'pass' ? '<span class="iv-badge ok">합격</span>'
+              : d === 'fail' ? '<span class="iv-badge ng">불합격</span>'
+              : '<span class="iv-badge pending">대기</span>';
     return `<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:0.5px solid var(--border)">
       <span style="font-size:14px;color:var(--text)">${esc(i.admin_profiles?.name) || '-'}${i.admin_id === currentAdmin?.id ? ' (나)' : ''}</span>
       <span style="margin-left:auto">${tag}</span></div>`;
@@ -2651,7 +2910,7 @@ function renderRejectNotifyBar(apps) {
   if (failed) parts.push(`발송 실패 <b>${failed}명</b>`);
   if (sent) parts.push(`수신 확인 전 <b>${sent}명</b>`);
   bar.className = 'rn-bar';
-  bar.innerHTML = `<span>📨 ${parts.join(' · ')}</span>
+  bar.innerHTML = `<span>${parts.join(' · ')}</span>
     <button class="btn btn-sm" style="margin-left:auto" onclick="openRejectNotify()">통보 관리</button>`;
 }
 
@@ -2945,7 +3204,7 @@ function _bsRenderSlots() {
   if (!slots.length) { box.innerHTML = '<div style="font-size:12px;color:var(--text3)">날짜와 시간을 입력하면 후보 시간이 여기에 표시됩니다</div>'; _bsSyncBtn(); return; }
   box.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:4px">${slots.map(s => s.blocked
       ? `<span title="면접관 일정 중복: ${esc(s.blocked)}" style="font-size:12px;padding:3px 7px;border-radius:6px;background:#F1EFE8;color:#999;text-decoration:line-through">${s.date.slice(5).replace('-', '/')} ${s.time}</span>`
-      : `<span style="font-size:12px;padding:3px 7px;border-radius:6px;background:#EEEDFE;color:#3C3489">${s.date.slice(5).replace('-', '/')} ${s.time}</span>`).join('')}</div>
+      : `<span style="font-size:12px;padding:3px 7px;border-radius:6px;background:#E0E8F2;color:#2F435C">${s.date.slice(5).replace('-', '/')} ${s.time}</span>`).join('')}</div>
     <div style="font-size:12px;color:var(--text2);margin-top:6px">후보 시간 <b>${ok.length}개</b>${slots.length > ok.length ? ` (면접관 일정 중복 ${slots.length - ok.length}개 자동 제외)` : ''} · 선택 대상 <b>${n}명</b>
       ${ok.length && n > ok.length ? `<span style="color:#B25C00"> — 시간이 인원보다 적어 늦게 들어온 지원자는 고를 시간이 없습니다</span>` : ''}</div>`;
   _bsSyncBtn();
@@ -3139,11 +3398,11 @@ function _icTagHtml(appId) {
   if (adminProfile?.role !== 'superadmin') return '';
   const r = window._intentChecks[appId];
   const m = {
-    attend:  ['ic-ok',    '✅ 참석 의사 있음'],
-    moved:   ['ic-moved', '🏢 이직 완료'],
-    expired: ['ic-none',  '⌛ 의향 무응답'],
+    attend:  ['ic-ok',    '참석 의사 있음'],
+    moved:   ['ic-moved', '이직 완료'],
+    expired: ['ic-none',  '의향 무응답'],
     failed:  ['ic-fail',  '의향 확인 발송 실패'],
-    waiting: ['ic-wait',  '⏳ 의향 응답 대기'],
+    waiting: ['ic-wait',  '의향 응답 대기'],
   };
   const st = _icState(r);
   if (!st) return '';
@@ -3168,7 +3427,7 @@ function renderIntentBar(apps) {
   if (cnt.attend) parts.push(`참석 의사 <b>${cnt.attend}명</b>`);
   if (cnt.moved) parts.push(`이직 완료 <b>${cnt.moved}명</b>`);
   bar.className = 'ic-bar';
-  bar.innerHTML = `<span>📮 면접 참석 의향 확인${parts.length ? ' — ' + parts.join(' · ') : ''}</span>
+  bar.innerHTML = `<span>면접 참석 의향 확인${parts.length ? ' — ' + parts.join(' · ') : ''}</span>
     <button class="btn btn-sm" style="margin-left:auto" onclick="openIntent()">의향 확인 관리</button>`;
 }
 
@@ -3801,21 +4060,21 @@ async function openModal(id) {
   if (app.portfolio_file_url) fileLinks.push(['포트폴리오 파일', await afUrl(app.portfolio_file_url)]);
   if (app.resume_file_url) fileLinks.push(['이력서 파일', await afUrl(app.resume_file_url)]);
   const allLinks = [...links, ...fileLinks];
-  document.getElementById('mLinks').innerHTML=allLinks.map(([l,v])=>`<div class="info-item"><div class="label">${l}</div><div class="val"><a href="${safeUrl(v)}" target="_blank" rel="noopener noreferrer" style="color:var(--b600)">🔗 보기</a></div></div>`).join('')||'<div style="font-size:13px;color:var(--text3)">없음</div>';
+  document.getElementById('mLinks').innerHTML=allLinks.map(([l,v])=>`<div class="info-item"><div class="label">${l}</div><div class="val"><a href="${safeUrl(v)}" target="_blank" rel="noopener noreferrer" style="color:var(--b600)">보기</a></div></div>`).join('')||'<div style="font-size:13px;color:var(--text3)">없음</div>';
   const [{data:edus},{data:careers}]=await Promise.all([sb.from('education').select('*').eq('application_id',id).order('sort_order'),sb.from('work_experience').select('*').eq('application_id',id).order('sort_order')]);
   document.getElementById('mEdu').innerHTML=(edus||[]).length?(edus||[]).map(e=>`
     <div class="exp-card">
       <div class="exp-title">${esc(e.school)}</div>
       <div class="exp-sub">${esc([e.major, e.degree].filter(Boolean).join(' · '))}</div>
-      <div class="exp-period">📅 ${esc(e.start_month)||''} ~ ${esc(e.end_month)||''}${e.status?' · '+esc(e.status):''}</div>
-      ${e.gpa ? `<div class="exp-salary">📊 학점 ${esc(e.gpa)}</div>` : ''}
+      <div class="exp-period">${esc(e.start_month)||''} ~ ${esc(e.end_month)||''}${e.status?' · '+esc(e.status):''}</div>
+      ${e.gpa ? `<div class="exp-salary">학점 ${esc(e.gpa)}</div>` : ''}
     </div>`).join(''):'<div style="font-size:13px;color:var(--text3)">없음</div>';
   // 총 경력 계산 (지원자마다 항상 새로 표시 — 이전 지원자 값 잔존 방지)
   const totalCareer = calcTotalCareerText(careers);
   const careerSectionTitle = document.getElementById('mCareerTitle');
   if (careerSectionTitle) {
     careerSectionTitle.innerHTML = totalCareer
-      ? `경력 <span style="font-size:12px;font-weight:500;color:#3C3489;background:#EEEDFE;padding:2px 8px;border-radius:20px;margin-left:6px">총 ${totalCareer}</span>`
+      ? `경력 <span style="font-size:12px;font-weight:500;color:#2F435C;background:#E0E8F2;padding:2px 8px;border-radius:20px;margin-left:6px">총 ${totalCareer}</span>`
       : '경력';
   }
   // 경력 카드 렌더링
@@ -3832,9 +4091,9 @@ async function openModal(id) {
       : `<div class="exp-card">
           <div class="exp-title">${esc(c.company)||'-'}</div>
           <div class="exp-sub">${esc([c.department, c.position, c.employment_type].filter(Boolean).join(' · '))}</div>
-          <div class="exp-period">📅 ${esc(renderCareerPeriod(c))}</div>
-          ${c.final_salary ? `<div class="exp-salary">💰 최종연봉 ${c.final_salary.toLocaleString()}만원</div>` : ''}
-          ${c.leave_reason ? `<div class="exp-salary">🚪 ${c.is_current ? '이직 사유' : '퇴직 사유'}: ${esc(c.leave_reason)}</div>` : ''}
+          <div class="exp-period">${esc(renderCareerPeriod(c))}</div>
+          ${c.final_salary ? `<div class="exp-salary">최종연봉 ${c.final_salary.toLocaleString()}만원</div>` : ''}
+          ${c.leave_reason ? `<div class="exp-salary">${c.is_current ? '이직 사유' : '퇴직 사유'}: ${esc(c.leave_reason)}</div>` : ''}
           ${c.description ? `<div class="exp-desc">${esc(c.description)}</div>` : ''}
         </div>`
   ).join(''):'<div style="font-size:13px;color:var(--text3)">없음</div>';
@@ -3873,13 +4132,13 @@ async function loadNotes(id) {
     return `<div class="note-card${pub ? '' : ' private'}">
       <div class="note-head">
         <div class="note-author">${esc(n.author_name)}${mine ? ' <span style="font-size:11px;color:var(--text3);font-weight:400">(나)</span>' : ''}</div>
-        <span class="note-badge ${pub ? 'pub' : 'priv'}">${pub ? '👥 전체공개' : '🔒 나만 보기'}</span>
+        <span class="note-badge ${pub ? 'pub' : 'priv'}">${pub ? '전체공개' : '나만 보기'}</span>
       </div>
       <div class="note-text" id="noteText-${n.id}" style="white-space:pre-wrap">${esc(n.content)}</div>
-      <div class="note-date">${_fmtNoteDate(n.created_at)}${n.updated_at && new Date(n.updated_at) - new Date(n.created_at) > 1000 ? ` · ✏️ 수정됨 ${_fmtNoteDate(n.updated_at)}` : ''}</div>
+      <div class="note-date">${_fmtNoteDate(n.created_at)}${n.updated_at && new Date(n.updated_at) - new Date(n.created_at) > 1000 ? ` · 수정됨 ${_fmtNoteDate(n.updated_at)}` : ''}</div>
       ${mine ? `<div class="note-actions" id="noteActions-${n.id}">
-        <button class="note-toggle" onclick="startEditNote('${n.id}')">✏️ 수정</button>
-        <button class="note-toggle" onclick="toggleNotePublic('${n.id}', ${pub ? 'false' : 'true'})">${pub ? '🔒 나만 보기로 바꾸기' : '👥 전체공개로 바꾸기'}</button>
+        <button class="note-toggle" onclick="startEditNote('${n.id}')">수정</button>
+        <button class="note-toggle" onclick="toggleNotePublic('${n.id}', ${pub ? 'false' : 'true'})">${pub ? '나만 보기로 바꾸기' : '전체공개로 바꾸기'}</button>
       </div>` : ''}
     </div>`;
   }).join(''):'<div style="font-size:13px;color:var(--text3);margin-bottom:12px">메모 없음</div>';
@@ -3944,7 +4203,7 @@ async function toggleNotePublic(noteId, makePublic) {
   const { data, error } = await sb.from('admin_notes').update({ is_public: makePublic }).eq('id', noteId).eq('author_id', currentAdmin.id).select('id');
   if (error || !data?.length) { showToast('변경 실패' + (error ? ': ' + error.message : '')); return; }
   await loadNotes(currentAppId);
-  showToast(makePublic ? '👥 전체공개로 변경' : '🔒 나만 보기로 변경');
+  showToast(makePublic ? '전체공개로 변경' : '나만 보기로 변경');
 }
 
 function closeModal() {
@@ -4125,7 +4384,7 @@ async function loadAdmins() {
         <div class="admin-email">${esc(a.email)} ${a.department?'· '+esc(a.department):''}</div>
         ${a.role!=='superadmin'?(()=>{const ivJobs=ivJobsOf(a.id);return `<div class="admin-perms">
           ${permJobs.map(j=>`<span class="perm-tag" title="서류검토 담당">📋 ${esc(j.title)}</span>`).join('')}
-          ${ivJobs.map(j=>`<span class="perm-tag" style="background:#EEEDFE;color:#3C3489" title="면접관">🎤 ${esc(j.title)}${j.r1&&j.r2?' (1·2차)':j.r2?' (2차)':' (1차)'}</span>`).join('')}
+          ${ivJobs.map(j=>`<span class="perm-tag" style="background:#E0E8F2;color:#2F435C" title="면접관">🎤 ${esc(j.title)}${j.r1&&j.r2?' (1·2차)':j.r2?' (2차)':' (1차)'}</span>`).join('')}
           ${!permJobs.length&&!ivJobs.length?'<span style="font-size:11px;color:var(--text3)">배정된 공고 없음</span>':''}
         </div>`;})():'<div style="font-size:11px;color:var(--a600);margin-top:4px">모든 공고 접근 가능</div>'}
       </div>
@@ -4344,7 +4603,7 @@ function renderCandidates() {
 
   const tbody = document.getElementById('candTableBody');
   if (!apps.length) {
-    tbody.innerHTML = '<tr><td colspan="8"><div class="empty-state"><div class="icon">👥</div><p>지원자가 없습니다</p></div></td></tr>';
+    tbody.innerHTML = '<tr><td colspan="8"><div class="empty-state"><div class="icon"></div><p>지원자가 없습니다</p></div></td></tr>';
     return;
   }
 
@@ -4540,7 +4799,7 @@ function renderStats() {
   const total = apps.length;
 
   if (!total) {
-    c.innerHTML = '<div class="empty-stats">📊 조건에 맞는 지원자 데이터가 없습니다. 필터를 조정해보세요.</div>';
+    c.innerHTML = '<div class="empty-stats">조건에 맞는 지원자 데이터가 없습니다. 필터를 조정해보세요.</div>';
     return;
   }
 
@@ -4655,8 +4914,8 @@ function renderStats() {
   const historyDays = allStageHistory.length ? Math.round((Date.now() - new Date(allStageHistory[0].changed_at).getTime()) / 86400000) : 0;
 
   // ── 색상 토큰 ──
-  const palette = ['#A8C5E8','#B5D5C5','#F5C6A0','#C5B8E8','#F0B8C8','#B8D8E8','#D4C5A9','#9E9C97'];
-  const stageColorMap = { '지원완료':'#888780','관리자검토':'#B25C00','1차면접':'#534AB7','2차면접':'#185FA5','최종합격':'#3B6D11','불합격':'#A32D2D' };
+  const palette = ['#3A74B0','#CF7820','#2F9468','#8C3650','#B0901F','#1F93A8','#9A968E','#5C5954'];
+  const stageColorMap = { '지원완료':'#6E6B65','관리자검토':'#A34A0C','1차면접':'#405775','2차면접':'#405775','최종합격':'#1F6B42','불합격':'#8A2C22' };
 
   function statCard2(val, label, color) {
     return `<div class="stat-card2"><div class="stat-val2" style="color:${color}">${val}</div><div class="stat-label2">${label}</div></div>`;
@@ -4709,10 +4968,10 @@ function renderStats() {
   c.innerHTML = `
     <div class="stats-section-label">핵심 지표</div>
     <div class="stats-grid" style="margin-bottom:8px">
-      ${statCard2(total, '전체 지원자', '#7B8FA1')}
-      ${statCard2(finalPass, '최종 합격', '#7BAE8F')}
-      ${statCard2(interviewRate+'%', '면접 전환율', '#7B9EC4')}
-      ${statCard2(passRate+'%', '최종 합격률', '#7BAE8F')}
+      ${statCard2(total, '전체 지원자', '#262522')}
+      ${statCard2(finalPass, '최종 합격', '#1F6B42')}
+      ${statCard2(interviewRate+'%', '면접 전환율', '#262522')}
+      ${statCard2(passRate+'%', '최종 합격률', '#1F6B42')}
     </div>
 
     <div class="stats-section-label">채용 퍼널</div>
@@ -4756,17 +5015,17 @@ function renderStats() {
     <div class="stats-section-label">리드타임 (지원 → 최종합격)</div>
     ${avgFinalLead !== null ? `
       <div class="stats-grid" style="grid-template-columns:repeat(2,1fr)">
-        ${statCard2(avgFinalLead+'일', '평균 리드타임', '#7B9EC4')}
-        ${statCard2(finalLeadTimes.length+'명', '측정 가능 인원', '#9E9C97')}
+        ${statCard2(avgFinalLead+'일', '평균 리드타임', '#262522')}
+        ${statCard2(finalLeadTimes.length+'명', '측정 가능 인원', '#9A968E')}
       </div>
       <div style="font-size:11px;color:var(--text3);margin-top:8px">단계 이력 기록 시작 후 ${historyDays}일째 — 데이터가 쌓일수록 정확도가 높아집니다</div>
-    ` : `<div class="empty-stats">⏱ 리드타임 데이터를 모으고 있습니다. 단계 변경 이력이 충분히 쌓이면 (지원~최종합격까지 걸린 기간) 여기에 표시됩니다.</div>`}
+    ` : `<div class="empty-stats">리드타임 데이터를 모으고 있습니다. 단계 변경 이력이 충분히 쌓이면 (지원~최종합격까지 걸린 기간) 여기에 표시됩니다.</div>`}
   `;
 
   // ── Chart.js 렌더링 ──
   const fontFamily = "'Pretendard', sans-serif";
   Chart.defaults.font.family = fontFamily;
-  Chart.defaults.color = '#5F5E5A';
+  Chart.defaults.color = '#5C5954';
   const hasDatalabels = typeof ChartDataLabels !== 'undefined';
   if (hasDatalabels) Chart.register(ChartDataLabels);
 
@@ -4799,11 +5058,11 @@ function renderStats() {
   }
 
   donut('chartSource', bySource, palette);
-  donut('chartGender', byGender, ['#A8C5E8','#F0B8C8','#C8C8C8']);
+  donut('chartGender', byGender, ['#3A74B0','#CF7820','#B9B6AF']);
   donut('chartAge', byAge, palette);
-  donut('chartDegree', byDegree, palette.slice().reverse());
-  donut('chartPassedDegree', passedByDegree, palette.slice().reverse());
-  donut('chartPassedExp', passedByExp, ['#B5D5C5','#F5C6A0','#C5B8E8']);
+  donut('chartDegree', byDegree, palette);
+  donut('chartPassedDegree', passedByDegree, palette);
+  donut('chartPassedExp', passedByExp, ['#2F9468','#CF7820','#8C3650']);
 
   // 부서별 지원자 수 - 바차트
   const deptCtx = document.getElementById('chartDept');
@@ -4811,10 +5070,10 @@ function renderStats() {
     const sorted = Object.entries(byDept).sort((a,b)=>b[1]-a[1]);
     _statsCharts.chartDept = new Chart(deptCtx, {
       type: 'bar',
-      data: { labels: sorted.map(([k])=>k), datasets: [{ label: '지원자 수', data: sorted.map(([,v])=>v), backgroundColor: '#A8C5E8', borderRadius: 6 }] },
+      data: { labels: sorted.map(([k])=>k), datasets: [{ label: '지원자 수', data: sorted.map(([,v])=>v), backgroundColor: '#3A74B0', borderRadius: 6 }] },
       options: {
         indexAxis: 'y', maintainAspectRatio: false,
-        plugins: { legend: { display: false }, datalabels: hasDatalabels ? { anchor:'end', align:'right', color:'#5F5E5A', font:{size:11,weight:'600'} } : undefined },
+        plugins: { legend: { display: false }, datalabels: hasDatalabels ? { anchor:'end', align:'right', color:'#5C5954', font:{size:11,weight:'600'} } : undefined },
         scales: { x: { beginAtZero: true, ticks: { precision: 0 } } }
       },
       plugins: hasDatalabels ? [ChartDataLabels] : []
@@ -4826,10 +5085,10 @@ function renderStats() {
   if (deptPassCtx && Object.keys(deptPassRate).length) {
     _statsCharts.chartDeptPass = new Chart(deptPassCtx, {
       type: 'bar',
-      data: { labels: Object.keys(deptPassRate), datasets: [{ label: '최종 합격률(%)', data: Object.values(deptPassRate), backgroundColor: '#B5D5C5', borderRadius: 6 }] },
+      data: { labels: Object.keys(deptPassRate), datasets: [{ label: '최종 합격률(%)', data: Object.values(deptPassRate), backgroundColor: '#2F9468', borderRadius: 6 }] },
       options: {
         maintainAspectRatio: false,
-        plugins: { legend: { display: false }, datalabels: hasDatalabels ? { anchor:'end', align:'top', color:'#27500A', font:{size:11,weight:'700'}, formatter:v=>v+'%' } : undefined },
+        plugins: { legend: { display: false }, datalabels: hasDatalabels ? { anchor:'end', align:'top', color:'#1F6B42', font:{size:11,weight:'700'}, formatter:v=>v+'%' } : undefined },
         scales: { y: { beginAtZero: true, max: 100, ticks: { callback: v => v+'%' } } }
       },
       plugins: hasDatalabels ? [ChartDataLabels] : []
@@ -4839,7 +5098,7 @@ function renderStats() {
   // 성별 x 부서 누적 바차트
   const gdCtx = document.getElementById('chartGenderDept');
   if (gdCtx) {
-    const genderColors = { '남':'#A8C5E8', '여':'#F0B8C8', '미입력':'#C8C8C8' };
+    const genderColors = { '남':'#3A74B0', '여':'#CF7820', '미입력':'#B9B6AF' };
     _statsCharts.chartGenderDept = new Chart(gdCtx, {
       type: 'bar',
       data: {
@@ -4847,7 +5106,7 @@ function renderStats() {
         datasets: genders.map(g => ({
           label: g,
           data: deptList.map(d => genderDeptMatrix[d][g] || 0),
-          backgroundColor: genderColors[g] || '#9E9C97',
+          backgroundColor: genderColors[g] || '#9A968E',
           borderRadius: 4
         }))
       },
@@ -4869,8 +5128,8 @@ function renderStats() {
         labels: monthBuckets.map(m=>m.label),
         datasets: [{
           label: '지원자 수', data: monthBuckets.map(m=>m.count),
-          borderColor: '#534AB7', backgroundColor: 'rgba(83,74,183,0.08)',
-          fill: true, tension: 0.35, pointRadius: 3, pointBackgroundColor: '#534AB7'
+          borderColor: '#405775', backgroundColor: 'rgba(64,87,117,0.08)',
+          fill: true, tension: 0.35, pointRadius: 3, pointBackgroundColor: '#405775'
         }]
       },
       options: {
@@ -4887,10 +5146,10 @@ function renderStats() {
     const sorted = Object.entries(byJob).sort((a,b)=>b[1]-a[1]);
     _statsCharts.chartByJob = new Chart(byJobCtx, {
       type: 'bar',
-      data: { labels: sorted.map(([k])=>k), datasets: [{ label: '지원자 수', data: sorted.map(([,v])=>v), backgroundColor: '#A8C5E8', borderRadius: 6 }] },
+      data: { labels: sorted.map(([k])=>k), datasets: [{ label: '지원자 수', data: sorted.map(([,v])=>v), backgroundColor: '#3A74B0', borderRadius: 6 }] },
       options: {
         indexAxis: 'y', maintainAspectRatio: false,
-        plugins: { legend: { display: false }, datalabels: hasDatalabels ? { anchor:'end', align:'right', color:'#5F5E5A', font:{size:11,weight:'600'} } : undefined },
+        plugins: { legend: { display: false }, datalabels: hasDatalabels ? { anchor:'end', align:'right', color:'#5C5954', font:{size:11,weight:'600'} } : undefined },
         scales: { x: { beginAtZero: true, ticks: { precision: 0 } } }
       },
       plugins: hasDatalabels ? [ChartDataLabels] : []
@@ -4925,7 +5184,7 @@ let allDispatchCandidates = [];
 const DISPATCH_PIPELINE = [
   { key: '지원',       label: '지원자',      color: '#888780', bg: '#F1EFE8', textColor: '#5F5E5A' },
   { key: '관리자검토', label: '관리자 검토', color: '#B25C00', bg: '#FEF3E2', textColor: '#7A3D00' },
-  { key: '1차면접',    label: '1차면접',     color: '#534AB7', bg: '#EEEDFE', textColor: '#3C3489' },
+  { key: '1차면접',    label: '1차면접',     color: '#405775', bg: '#E0E8F2', textColor: '#2F435C' },
   { key: '합격',       label: '합격',        color: '#3B6D11', bg: '#EAF3DE', textColor: '#27500A' },
   { key: '불합격',     label: '불합격',      color: '#A32D2D', bg: '#FCEBEB', textColor: '#A32D2D' },
 ];
@@ -5591,7 +5850,7 @@ async function sendJandi(emails, body, info) {
     await fetch(SEND_JANDI_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY, 'apikey': SUPABASE_ANON_KEY, 'x-caller-token': callerToken },
-      body: JSON.stringify({ emails, body, connectColor: '#534AB7', info: info || [] })
+      body: JSON.stringify({ emails, body, connectColor: '#405775', info: info || [] })
     });
   } catch(e) { console.log('잔디 발송 실패:', e); }
 }
@@ -6192,12 +6451,12 @@ async function loadInterviewRoom() {
   if (role !== 'superadmin') {
     // 서류검토 담당 + 1차/2차 면접관 배정 공고 (loadJobs에서 이미 합산됨)
     const ids = (allJobs || []).map(j => j.id);
-    if (!ids.length) { c.innerHTML = '<div class="empty-state"><div class="icon">🎤</div><p>배정된 면접이 없습니다</p></div>'; return; }
+    if (!ids.length) { c.innerHTML = '<div class="empty-state"><p>배정된 면접이 없습니다</p></div>'; return; }
     appsQuery = appsQuery.in('job_posting_id', ids);
   }
 
   const { data: apps } = await appsQuery;
-  if (!apps?.length) { c.innerHTML = '<div class="empty-state"><div class="icon">🎤</div><p>현재 면접 진행 중인 지원자가 없습니다</p></div><div id="ivBoardWrap"></div>'; ibLoad(); return; }
+  if (!apps?.length) { c.innerHTML = '<div class="empty-state"><p>현재 면접 진행 중인 지원자가 없습니다</p></div><div id="ivBoardWrap"></div>'; ibLoad(); return; }
 
   // 각 지원자의 확정 면접 일정 로드
   // 주의: "확정"은 지원자가 실제로 슬롯을 선택(interview_selections.slot_id)한 경우만 해당.
@@ -6250,9 +6509,11 @@ async function loadInterviewRoom() {
         <div id="ivCalendarWrap"></div>
         <div id="ivBoardWrap"></div>
       </div>
-      <div class="iv-room-right" id="ivListWrap"></div>
+      <div class="iv-room-right">
+        <div id="ivListWrap"></div>
+        <div id="ivUnscheduledWrap"></div>
+      </div>
     </div>
-    <div id="ivUnscheduledWrap"></div>
   `;
 
   renderIvCalendar();
@@ -6290,10 +6551,9 @@ function renderIvCalendar() {
     const isToday = dateStr === todayStr;
     const dow = new Date(year, month, d).getDay();
     cells += `<div class="iv-cal-cell ${items.length ? 'has-items clickable' : ''} ${isToday ? 'today' : ''}" id="ivcell-${dateStr}" ${items.length ? `onclick="ivScrollToDate('${dateStr}')"` : ''}>
-      <div class="iv-cal-daynum" style="color:${dow===0?'#A32D2D':dow===6?'#185FA5':'inherit'}">${d}</div>
+      <div class="iv-cal-daynum" style="color:${dow===0?'#8A2C22':'inherit'}">${d}</div>
       <div class="iv-cal-chips">
-        ${items.slice(0, items.length > 2 ? 1 : 2).map(({app, slot}) => `<div class="iv-cal-chip">${slot ? formatSlotTime(slot.slot_time).replace('오전','오전 ').replace('오후','오후 ') : ''} ${esc(app.name)}</div>`).join('')}
-        ${items.length > 2 ? `<div class="iv-cal-more" style="font-size:11px" onclick="event.stopPropagation(); ivShowDayPopover('${dateStr}', this)">+${items.length-1}명 더</div>` : ''}
+        ${items.length ? `<div class="iv-cal-n">${items.length}명</div>` : ''}
       </div>
     </div>`;
   }
@@ -6375,8 +6635,8 @@ function renderIvUnscheduled(unscheduled) {
   if (!wrap) return;
   if (!unscheduled.length) { wrap.innerHTML = ''; return; }
   wrap.innerHTML = `
-    <div class="iv-room-group" style="margin-top:28px">
-      <div class="iv-room-date">📋 일정 미지정 <span style="font-size:12px;font-weight:400;color:var(--text3)">${unscheduled.length}명</span></div>
+    <div class="iv-room-group">
+      <div class="iv-room-date">일정 미지정 <span style="font-size:12px;font-weight:400;color:var(--text3)">${unscheduled.length}명</span></div>
       <div class="iv-unscheduled-grid">
         ${unscheduled.map(({app}) => ivCardHtml(app, null)).join('')}
       </div>
@@ -6384,23 +6644,23 @@ function renderIvUnscheduled(unscheduled) {
   `;
 }
 
-function ivCardHtml(app, slot) {
-  const timeStr = slot ? formatSlotTime(slot.slot_time) : '시간 미정';
+function ivCardHtml(app, slot, past) {
+  let timeStr = slot ? formatSlotTime(slot.slot_time) : '시간 미정';
+  if (past) { const p = slot.slot_date.split('-'); timeStr = `${+p[1]}월 ${+p[2]}일<small>${timeStr}</small>`; }
   const roundLabel = app.stage === '2차면접' ? '2차' : '1차';
-  const roundColor = app.stage === '2차면접' ? '#185FA5' : '#534AB7';
   if (slot) { (window._ivSlotByApp = window._ivSlotByApp || {})[app.id] = slot; } // Outlook 추가용 슬롯 캐시
   return `<div class="iv-room-card" onclick="openInterviewSession('${app.id}',false)">
     <div class="iv-room-time">${timeStr}</div>
     <div style="flex:1">
       <div style="display:flex;align-items:center;gap:8px">
         <div class="iv-room-name">${esc(app.name)}</div>
-        <span style="font-size:11px;background:${roundColor}20;color:${roundColor};padding:2px 8px;border-radius:20px;font-weight:600">${roundLabel}면접</span>
+        <span class="iv-room-round">${roundLabel}면접</span>
       </div>
-      <div class="iv-room-job">${esc(app.job_postings?.title)||'-'} ${app.job_postings?.department?'· '+esc(app.job_postings.department):''}</div>
-      ${slot?.slot_location?`<div style="font-size:11px;color:#666;margin-top:2px">📍 ${esc(slot.slot_location)}</div>`:''}
+      <div class="iv-room-job">${esc(app.job_postings?.title)||'-'} ${app.job_postings?.department?'· '+esc(app.job_postings.department):''}${slot?.slot_location?' · '+esc(slot.slot_location):''}</div>
     </div>
-    ${slot?`<button class="btn btn-sm" style="flex-shrink:0;margin-right:8px" onclick="event.stopPropagation();icsAddToCalendar('${app.id}')" title="면접관 전원 참석자로 포함된 Outlook 회의초대 파일 생성">📅 회의초대 만들기</button>`:''}
-    <div class="iv-room-status" style="background:#EEEDFE;color:#534AB7">면접 시작 →</div>
+    <span class="iv-eval-tag" data-app="${app.id}" data-round="${app.stage === '2차면접' ? 2 : 1}" data-date="${slot?.slot_date || ''}"></span>
+    ${slot?`<button class="btn btn-sm iv-invite" onclick="event.stopPropagation();icsAddToCalendar('${app.id}')" title="면접관 전원 참석자로 포함된 Outlook 회의초대 파일 생성">회의초대 만들기</button>`:''}
+    <div class="iv-room-status">면접 시작</div>
   </div>`;
 }
 
@@ -6454,24 +6714,32 @@ async function icsAddToCalendar(appId) {
   if (attendees.length) params.set('to', attendees.map(at => at.email).join(','));
   window.open('https://outlook.office.com/calendar/deeplink/compose?' + params.toString(), '_blank', 'noopener');
   showToast(attendees.length
-    ? `📅 Outlook 웹에 회의 폼을 열었습니다 (참석자 ${attendees.length}명 포함) — 일시 확인 후 [보내기]를 눌러주세요`
-    : '📅 Outlook 웹에 회의 폼을 열었습니다 — 참석자 추가 후 [보내기]를 눌러주세요');
+    ? `Outlook 웹에 회의 폼을 열었습니다 (참석자 ${attendees.length}명 포함) — 일시 확인 후 [보내기]를 눌러주세요`
+    : 'Outlook 웹에 회의 폼을 열었습니다 — 참석자 추가 후 [보내기]를 눌러주세요');
 }
 
 function renderIvList(sortedDates, byDate, todayStr) {
   const wrap = document.getElementById('ivListWrap');
   if (!wrap) return;
-  if (!sortedDates.length) { wrap.innerHTML = '<div class="empty-state"><div class="icon">📅</div><p>예정된 면접 일정이 없습니다</p></div>'; return; }
+  if (!sortedDates.length) { wrap.innerHTML = '<div class="empty-state"><p>예정된 면접 일정이 없습니다</p></div>'; return; }
 
   let html = '';
-  sortedDates.forEach(date => {
+  // 오늘 → 예정 → 지난 면접(결과 미정) 순서
+  const past = sortedDates.filter(d => d < todayStr), ahead = sortedDates.filter(d => d >= todayStr);
+  if (!ahead.includes(todayStr)) html += '<div class="iv-none-today">오늘 예정된 면접이 없습니다</div>';
+  const group = date => {
     const items = byDate[date];
-    const dateLabel = date === todayStr ? `📅 오늘 ${formatSlotDate(date)}` : `📅 ${formatSlotDate(date)}`;
-    html += `<div class="iv-room-group" id="ivdate-${date}">
+    const dateLabel = date === todayStr ? `오늘 ${formatSlotDate(date)}` : formatSlotDate(date);
+    return `<div class="iv-room-group" id="ivdate-${date}">
       <div class="iv-room-date">${dateLabel} <span style="font-size:12px;font-weight:400;color:var(--text3)">${items.length}명</span></div>
       ${items.map(({app, slot}) => ivCardHtml(app, slot)).join('')}
     </div>`;
-  });
+  };
+  html += ahead.map(group).join('');
+  if (past.length) html += `<div class="iv-room-group">
+      <div class="iv-room-date">지난 면접 · 결과 미정 <span style="font-size:12px;font-weight:400;color:var(--text3)">${past.reduce((n, d) => n + byDate[d].length, 0)}명</span></div>
+      ${past.slice().reverse().map(d => `<div id="ivdate-${d}">${byDate[d].map(({app, slot}) => ivCardHtml(app, slot, true)).join('')}</div>`).join('')}
+    </div>`;
   wrap.innerHTML = html;
 }
 
@@ -6549,7 +6817,7 @@ function _ibFixDate() {
 }
 function _ibResult(a, r) {
   const st = _ibStatus(a, r);
-  return st === 'pass' ? { t: r === 1 && a.stage !== '최종합격' ? '1차 합격' : '최종합격', bg: '#EAF3DE', fg: '#27500A' } : st === 'fail' ? { t: '불합격', bg: '#FCEBEB', fg: '#A32D2D' } : null;
+  return st === 'pass' ? { t: r === 1 && a.stage !== '최종합격' ? '1차 합격' : '최종합격', bg: '#E3F1E8', fg: '#1F6B42' } : st === 'fail' ? { t: '불합격', bg: '#F7E7E4', fg: '#8A2C22' } : null;
 }
 function _ibPhoto(a, w, h, fs) {
   const u = _ib.photos[a.photo_url];
@@ -6616,7 +6884,32 @@ async function _ibLoadPhotos(apps) {
     } catch (e) { console.warn('사진 불러오기 실패', e); }
   }
 }
+// 명단의 평가 상태 표시 (평가 여부는 오늘까지의 면접만, 볼 권한이 있는 공고만)
+function _ivFillEvalTags() {
+  _ivFillEvalText();
+  const today = [...document.querySelectorAll(`[id="ivdate-${_localYmd()}"] .iv-room-card`)];
+  const left = today.filter(c => c.querySelector('.iv-eval-tag.wait'));
+  document.querySelectorAll('.iv-room-card.next').forEach(c => c.classList.remove('next'));
+  left[0]?.classList.add('next'); // 오늘 평가가 남은 첫 면접만 진한 버튼
+  const sub = document.getElementById('ivRoomSub');
+  if (sub) sub.textContent = `오늘 ${today.length}명${left.length ? ` · 평가 전 ${left.length}명` : ''}`;
+}
+function _ivFillEvalText() {
+  document.querySelectorAll('.iv-eval-tag').forEach(el => {
+    const a = allApps.find(x => x.id === el.dataset.app), r = Number(el.dataset.round);
+    el.textContent = ''; el.className = 'iv-eval-tag';
+    if (!el.dataset.date) { el.textContent = '일정 없음'; el.classList.add('plan'); return; }
+    if (el.dataset.date > _localYmd()) { el.textContent = '예정'; el.classList.add('plan'); return; }
+    if (!_ib.ready || _ib.err || !a || !_ibCanSee(a.job_posting_id)) return;
+    const ivs = _ibIvs(a.job_posting_id, r), ev = _ibEvals(a.id, r);
+    if (!ivs.length) { el.textContent = '면접관 미지정'; el.classList.add('wait'); return; }
+    const left = ivs.filter(i => !ev.some(e => e.admin_id === i.admin_id)).map(i => i.admin_profiles?.name || '-');
+    el.textContent = left.length ? '평가 전: ' + left.join(', ') : '평가 완료';
+    el.classList.add(left.length ? 'wait' : 'done');
+  });
+}
 function _ibRender() {
+  _ivFillEvalTags();
   _ibRenderMini();
   if (!document.getElementById('ibWin').classList.contains('hidden')) _ibRenderWin();
 }
@@ -6631,13 +6924,12 @@ function _ibSort(rows, sort) {
 // 달력 아래 간략 보기
 function _ibFacesHtml(rows, showBranch) {
   const avgs = rows.map(({ a, r }) => _ibAvg(a.id, r)).filter(v => v != null);
-  return `<div class="ib-faces">${_ibSort(rows, 'avg').map(({ a, r }) => { const v = _ibAvg(a.id, r), rs = _ibResult(a, r); return `<div class="ib-face">
-    <span style="width:16px;text-align:center;font-size:13px;font-weight:700;color:#555;flex-shrink:0">${v == null ? '-' : avgs.filter(x => x > v + 1e-9).length + 1}</span>
-    ${_ibPhoto(a, 32, 40, 11)}
-    <div style="min-width:0;line-height:1.35">
-      <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b style="font-size:14px;color:#222">${esc(a.name) || '-'}</b> <span style="font-size:14px;color:${v == null ? '#777' : '#534AB7'};font-weight:${v == null ? 400 : 700}">${v == null ? '평가 전' : _ibN(v)}</span></div>
-      <div style="font-size:12px;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${rs ? `<b style="color:${rs.fg}">${rs.t}</b>${showBranch ? ' · ' : ''}` : ''}${showBranch ? esc(_ibBranch(a)) : ''}</div>
-    </div></div>`; }).join('')}</div>`;
+  const two = rows.length > 4;
+  return `<div class="ib-faces${two ? ' two' : ''}" style="--r:${Math.ceil(rows.length / 2)}">${_ibSort(rows, 'avg').map(({ a, r }) => { const v = _ibAvg(a.id, r), rs = _ibResult(a, r), br = showBranch ? _ibBranch(a) : ''; return `<div class="ib-face" title="${esc([a.name, br].filter(Boolean).join(' · '))}">
+    <span class="ib-rank">${v == null ? '-' : avgs.filter(x => x > v + 1e-9).length + 1}</span>
+    <b>${esc(a.name) || '-'}</b>
+    <span class="ib-sub">${rs ? `<b style="color:${rs.fg}">${rs.t}</b> ` : ''}${esc(br)}</span>
+    <span class="ib-score${v == null ? ' wait' : ''}">${v == null ? '평가 전' : _ibN(v)}</span></div>`; }).join('')}</div>`;
 }
 function _ibModeTabs(fn) {
   return `<span style="display:inline-flex"><button class="ib-tab ${_ib.mode === 'date' ? 'on' : ''}" style="border-radius:8px 0 0 8px" onclick="${fn}('date')">날짜별</button><button class="ib-tab ${_ib.mode === 'job' ? 'on' : ''}" style="border-radius:0 8px 8px 0;border-left:none" onclick="${fn}('job')">공고별</button></span>`;
@@ -6648,15 +6940,15 @@ function _ibDateSelect(ds) {
 function _ibRenderMini() {
   const wrap = document.getElementById('ivBoardWrap');
   if (!wrap) return;
-  if (_ib.err) { wrap.innerHTML = `<div class="ib-box"><div class="ib-head">📊 면접 한눈에 보기</div><div style="font-size:14px;color:#A32D2D">점수를 불러오지 못했습니다: ${esc(_ib.err)}</div></div>`; return; }
+  if (_ib.err) { wrap.innerHTML = `<div class="ib-box"><div class="ib-head">면접 한눈에 보기</div><div style="font-size:14px;color:#8A2C22">점수를 불러오지 못했습니다: ${esc(_ib.err)}</div></div>`; return; }
   const apps = _ibShown();
   if (!apps.length) { wrap.innerHTML = ''; return; }
   let html = '';
   if (_ib.mode === 'date') {
     const ds = _ibFixDate(), rows = _ib.date ? _ibDayRows(_ib.date) : [];
-    html = !rows.length ? '<div style="font-size:14px;color:#555;padding:6px 0">면접 날짜가 정해진 지원자가 없습니다</div>' : `<div class="ib-card" onclick="ibOpen('date')">
+    html = !rows.length ? '<div style="font-size:14px;color:#5C5954;padding:6px 0">면접 날짜가 정해진 지원자가 없습니다</div>' : `<div class="ib-card" onclick="ibOpen('date')">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">${_ibDateSelect(ds)}
-        <span style="margin-left:auto;font-size:13px;color:#555;white-space:nowrap">평가 완료 ${rows.filter(x => _ibEvalDone(x.a, x.r)).length}/${rows.length}</span></div>
+        <span style="margin-left:auto;font-size:13px;color:#5C5954;white-space:nowrap">평가 완료 ${rows.filter(x => _ibEvalDone(x.a, x.r)).length}/${rows.length}</span></div>
       ${_ibFacesHtml(rows, true)}</div>`;
   } else {
     const groups = [];
@@ -6667,16 +6959,16 @@ function _ibRenderMini() {
     groups.sort((x, y) => y.list.length - x.list.length);
     html = groups.length ? groups.map(g => `<div class="ib-card" onclick="ibOpen('job','${g.job}',${g.r})">
       <div style="display:flex;align-items:center;gap:8px">
-        <span style="font-size:15px;font-weight:700;color:#222;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(g.list[0].job_postings?.title) || '-'}</span>
-        <span style="font-size:13px;font-weight:600;color:#534AB7;white-space:nowrap">${esc(_ibBranch(g.list[0]))}</span>
-        <span class="ib-tag" style="background:#EEEDFE;color:#3C3489">${g.r}차 ${g.list.length}명</span>
-        <span style="margin-left:auto;font-size:13px;color:#555;white-space:nowrap">평가 완료 ${g.list.filter(a => _ibEvalDone(a, g.r)).length}/${g.list.length}</span>
+        <span style="font-size:15px;font-weight:700;color:#262522;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(g.list[0].job_postings?.title) || '-'}</span>
+        <span style="font-size:13px;font-weight:600;color:#405775;white-space:nowrap">${esc(_ibBranch(g.list[0]))}</span>
+        <span class="ib-tag" style="background:#E0E8F2;color:#405775">${g.r}차 ${g.list.length}명</span>
+        <span style="margin-left:auto;font-size:13px;color:#5C5954;white-space:nowrap">평가 완료 ${g.list.filter(a => _ibEvalDone(a, g.r)).length}/${g.list.length}</span>
       </div>
       ${_ibFacesHtml(g.list.map(a => ({ a, r: g.r })), false)}
-    </div>`).join('') : '<div style="font-size:14px;color:#555;padding:6px 0">진행 중인 면접이 없습니다. 지난 결과는 [크게 보기]에서 볼 수 있습니다.</div>';
+    </div>`).join('') : '<div style="font-size:14px;color:#5C5954;padding:6px 0">진행 중인 면접이 없습니다. 지난 결과는 [크게 보기]에서 볼 수 있습니다.</div>';
   }
   wrap.innerHTML = `<div class="ib-box">
-    <div class="ib-head">📊 면접 한눈에 보기<span style="margin-left:auto;display:flex;gap:6px;align-items:center">${_ibModeTabs('ibMode')}<button class="btn btn-sm" onclick="ibOpen()">크게 보기</button></span></div>${html}</div>`;
+    <div class="ib-head">면접 한눈에 보기<span style="margin-left:auto;display:flex;gap:6px;align-items:center">${_ibModeTabs('ibMode')}<button class="btn btn-sm" onclick="ibOpen()">크게 보기</button></span></div>${html}</div>`;
 }
 function ibMode(m) { _ib.mode = m; _ib.open = null; if (m === 'job') _ibFixJob(); _ibRender(); }
 function _ibFixJob() {
@@ -6732,13 +7024,13 @@ function _ibRenderWin() {
   }
   const list = _ibSort(rows0, _ib.sort);
   document.getElementById('ibBar').innerHTML = `
-    <span style="font-size:17px;font-weight:700;color:#1a1a1a">면접 한눈에 보기</span>${_ibModeTabs('ibMode')}${pick}
+    <span style="font-size:17px;font-weight:700;color:#262522">면접 한눈에 보기</span>${_ibModeTabs('ibMode')}${pick}
     <select class="filter-select" style="font-size:14px" onchange="ibSet('sort',this.value)">${[['avg', '평균 점수 높은 순'], ['time', '면접 시간 순'], ['name', '이름 순']].map(([v, t]) => `<option value="${v}" ${_ib.sort === v ? 'selected' : ''}>${t}</option>`).join('')}</select>
-    <span style="margin-left:auto;display:flex;gap:6px"><button class="btn btn-sm" onclick="ibRefresh()">↻ 새로고침</button><button class="btn btn-sm" onclick="ibClose()">✕ 닫기</button></span>`;
+    <span style="margin-left:auto;display:flex;gap:6px"><button class="btn btn-sm" onclick="ibRefresh()">↻ 새로고침</button><button class="btn btn-sm" onclick="ibClose()">닫기</button></span>`;
 
   const body = document.getElementById('ibBody');
-  if (_ib.err) { body.innerHTML = `<div style="padding:40px;text-align:center;color:#A32D2D">점수를 불러오지 못했습니다: ${esc(_ib.err)}</div>`; return; }
-  if (!list.length) { body.innerHTML = `<div style="padding:60px;text-align:center;color:#555;font-size:15px">${byDate ? '면접 날짜가 정해진 지원자가 없습니다' : `${_ib.round}차 면접 대상자가 없습니다`}</div>`; return; }
+  if (_ib.err) { body.innerHTML = `<div style="padding:40px;text-align:center;color:#8A2C22">점수를 불러오지 못했습니다: ${esc(_ib.err)}</div>`; return; }
+  if (!list.length) { body.innerHTML = `<div style="padding:60px;text-align:center;color:#5C5954;font-size:15px">${byDate ? '면접 날짜가 정해진 지원자가 없습니다' : `${_ib.round}차 면접 대상자가 없습니다`}</div>`; return; }
 
   // 면접관 칸 = 목록에 있는 공고의 면접관 전원 + (배정은 빠졌지만) 평가를 남긴 사람
   const ivs = [];
@@ -6754,39 +7046,39 @@ function _ibRenderWin() {
     let need = 0;
     const cells = ivs.map(i => {
       const e = evs.find(x => x.admin_id === i.id), o = ops.find(x => x.admin_id === i.id), v = _ibScore(e);
-      if (!e && !o && !mineIvs.some(x => x.admin_id === i.id)) return '<td style="color:#999" title="이 공고의 면접관이 아닙니다">–</td>';
+      if (!e && !o && !mineIvs.some(x => x.admin_id === i.id)) return '<td style="color:#5C5954" title="이 공고의 면접관이 아닙니다">–</td>';
       need++;
-      const op = o ? (_opDecision(o) === 'fail' ? ' <span style="font-size:12px;font-weight:600;color:#A32D2D">불합격</span>' : ' <span style="font-size:12px;font-weight:600;color:#27500A">합격</span>') : '';
-      return `<td style="white-space:nowrap">${e ? `<b style="font-weight:600">${v == null ? '예전 양식' : _ibN(v)}</b>` : '<span style="font-size:13px;color:#B25C00">미작성</span>'}${op}</td>`;
+      const op = o ? (_opDecision(o) === 'fail' ? ' <span style="font-size:12px;font-weight:600;color:#8A2C22">불합격</span>' : ' <span style="font-size:12px;font-weight:600;color:#1F6B42">합격</span>') : '';
+      return `<td style="white-space:nowrap">${e ? `<b style="font-weight:600">${v == null ? '예전 양식' : _ibN(v)}</b>` : '<span style="font-size:13px;color:#A34A0C">미작성</span>'}${op}</td>`;
     }).join('');
     const mine = ops.find(o => o.admin_id === me), md = mine ? _opDecision(mine) : null;
     let act;
     if (rs) act = `<span class="ib-tag" style="background:${rs.bg};color:${rs.fg}">${rs.t}${st === 'fail' ? ' 확정' : ''}</span>`;
-    else if (!isSuper && iAmIv && !evs.some(e => e.admin_id === me)) act = `<button style="background:#EEEDFE;color:#3C3489" onclick="ibSession('${a.id}')">평가표 작성</button>`;
+    else if (!isSuper && iAmIv && !evs.some(e => e.admin_id === me)) act = `<button style="background:#E0E8F2;color:#405775" onclick="ibSession('${a.id}')">평가표 작성</button>`;
     else if (isSuper || iAmIv) act = `<button class="ib-p ${md === 'pass' ? 'mine' : ''}" onclick="ibDecide('${a.id}','pass',${r})">합격${isSuper ? ' 확정' : ''}</button> <button class="ib-f ${md === 'fail' ? 'mine' : ''}" onclick="ibDecide('${a.id}','fail',${r})">불합격${isSuper ? ' 확정' : ''}</button>`;
-    else act = '<span style="font-size:13px;color:#555">진행 중</span>';
+    else act = '<span style="font-size:13px;color:#5C5954">진행 중</span>';
     const nScore = evs.filter(e => _ibScore(e) != null).length;
     const when = tm ? `${byDate ? '' : formatSlotDate(tm.slot_date) + ' '}${formatSlotTime(tm.slot_time)}` : '';
     return `<tr class="ib-row" onclick="ibToggle('${key}')">
       <td style="font-weight:700">${rank}</td>
-      <td>${_ibPhoto(a, 34, 42, 12)}</td>
-      <td class="l" style="font-size:16px;font-weight:700;color:#1a1a1a;white-space:nowrap">${esc(a.name) || '-'} <span style="font-size:11px;color:#666">${_ib.open === key ? '▲' : '▼'}</span></td>
-      <td class="l" title="${esc(a.job_postings?.title)}" style="font-size:14px;font-weight:600;color:#534AB7;white-space:nowrap">${esc(_ibBranch(a))}</td>
-      <td style="font-size:14px;color:#444;white-space:nowrap">${when}${byDate && r === 2 ? ' <span class="ib-tag" style="background:#E6F1FB;color:#0C447C">2차</span>' : ''}</td>
+      <td>${_ibPhoto(a, 29, 36, 11)}</td>
+      <td class="l" style="font-size:16px;font-weight:700;color:#262522;white-space:nowrap">${esc(a.name) || '-'} <span style="font-size:11px;color:#5C5954">${_ib.open === key ? '▲' : '▼'}</span></td>
+      <td class="l" title="${esc(a.job_postings?.title)}" style="font-size:14px;font-weight:600;color:#405775;white-space:nowrap">${esc(_ibBranch(a))}</td>
+      <td style="font-size:14px;color:#5C5954;white-space:nowrap">${when}${byDate && r === 2 ? ' <span class="ib-tag" style="background:#E0E8F2;color:#405775">2차</span>' : ''}</td>
       ${cells}
-      <td style="white-space:nowrap"><span style="font-size:17px;font-weight:700;color:#534AB7">${_ibN(avg)}</span>${need > nScore && nScore ? ` <span style="font-size:12px;color:#555">${nScore}/${need}명</span>` : ''}</td>
+      <td style="white-space:nowrap"><span style="font-size:17px;font-weight:700;color:#405775">${_ibN(avg)}</span>${need > nScore && nScore ? ` <span style="font-size:12px;color:#5C5954">${nScore}/${need}명</span>` : ''}</td>
       <td class="ib-act" onclick="event.stopPropagation()">${act}</td></tr>`
-      + (_ib.open === key ? `<tr><td class="l" colspan="${7 + ivs.length}" style="background:#FAFAFE;padding:16px">${_ibDetail(a, evs, ops, st)}</td></tr>` : '');
+      + (_ib.open === key ? `<tr><td class="l" colspan="${7 + ivs.length}" style="background:#F6F4F0;padding:16px">${_ibDetail(a, evs, ops, st)}</td></tr>` : '');
   }).join('');
 
   const cnt = k => list.filter(x => _ibStatus(x.a, x.r) === k).length;
   body.innerHTML = `
     <div style="display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 2px">
-      <span class="ib-tag" style="background:#F1EFE8;color:#444">전체 ${list.length}명</span>
-      <span class="ib-tag" style="background:#E6F1FB;color:#0C447C">평가 완료 ${list.filter(x => _ibEvalDone(x.a, x.r)).length}/${list.length}</span>
-      <span class="ib-tag" style="background:#EAF3DE;color:#27500A">합격 ${cnt('pass')}</span>
-      <span class="ib-tag" style="background:#FCEBEB;color:#A32D2D">불합격 ${cnt('fail')}</span>
-      <span style="font-size:13px;color:#555;margin-left:4px">60점 만점 · 이름을 누르면 항목별 점수와 코멘트가 보입니다</span>
+      <span class="ib-tag" style="background:#EFEDE8;color:#5C5954">전체 ${list.length}명</span>
+      <span class="ib-tag" style="background:#E0E8F2;color:#405775">평가 완료 ${list.filter(x => _ibEvalDone(x.a, x.r)).length}/${list.length}</span>
+      <span class="ib-tag" style="background:#E3F1E8;color:#1F6B42">합격 ${cnt('pass')}</span>
+      <span class="ib-tag" style="background:#F7E7E4;color:#8A2C22">불합격 ${cnt('fail')}</span>
+      <span style="font-size:13px;color:#5C5954;margin-left:4px">60점 만점 · 이름을 누르면 항목별 점수와 코멘트가 보입니다</span>
     </div>
     <table class="ib-table"><thead><tr><th>순위</th><th>사진</th><th class="l">이름</th><th class="l">지점</th><th>면접 시간</th>${ivs.map(i => `<th>${esc(i.name)}${i.id === me ? ' (나)' : ''}</th>`).join('')}<th>평균</th><th>합격 여부</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
@@ -6794,13 +7086,13 @@ function _ibDetail(a, evs, ops, st) {
   // 항목별 평균 (현재 양식으로 작성된 평가만)
   const items = {};
   evs.forEach(e => (e.question_scores?.form === 'v2' ? e.question_scores.items || [] : []).forEach(it => { if (it.score != null) (items[it.label] = items[it.label] || []).push(Number(it.score)); }));
-  const chips = Object.keys(items).map(k => `<div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px 12px;text-align:center"><div style="font-size:13px;color:#555">${esc(k)}</div><div style="font-size:16px;font-weight:700;color:#333">${_ibN(items[k].reduce((x, y) => x + y, 0) / items[k].length)}<span style="font-size:12px;font-weight:400;color:#777"> / 10</span></div></div>`).join('');
-  const comments = evs.map(e => `<div style="padding:8px 0;border-top:1px solid var(--border)"><b style="color:#222">${esc(e.admin_profiles?.name) || '-'}</b> <span style="color:#444;white-space:pre-line">${esc(e.comment) || '<span style="color:#888">코멘트 없음</span>'}</span></div>`).join('');
+  const chips = Object.keys(items).map(k => `<div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px 12px;text-align:center"><div style="font-size:13px;color:#5C5954">${esc(k)}</div><div style="font-size:16px;font-weight:700;color:#262522">${_ibN(items[k].reduce((x, y) => x + y, 0) / items[k].length)}<span style="font-size:12px;font-weight:400;color:#5C5954"> / 10</span></div></div>`).join('');
+  const comments = evs.map(e => `<div style="padding:8px 0;border-top:1px solid var(--border)"><b style="color:#262522">${esc(e.admin_profiles?.name) || '-'}</b> <span style="color:#5C5954;white-space:pre-line">${esc(e.comment) || '<span style="color:#5C5954">코멘트 없음</span>'}</span></div>`).join('');
   return `<div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap">
     ${_ibPhoto(a, 120, 152, 28)}
     <div style="flex:1;min-width:260px;font-size:15px;line-height:1.6">
       ${chips ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">${chips}</div>` : ''}
-      ${comments || '<div style="color:#666">아직 작성된 평가표가 없습니다</div>'}
+      ${comments || '<div style="color:#5C5954">아직 작성된 평가표가 없습니다</div>'}
       <div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-sm" onclick="openModal('${a.id}')">지원서 보기</button>${st === 'pending' ? `<button class="btn btn-sm" onclick="ibSession('${a.id}')">면접 화면으로 이동</button>` : ''}</div>
     </div></div>`;
 }
@@ -6853,35 +7145,35 @@ async function openIvMemoWindow() {
   d.title = '면접 메모';
   d.head.innerHTML = `<meta charset="utf-8"><title>면접 메모</title><style>
     *{box-sizing:border-box}
-    body{margin:0;font-family:'Pretendard',-apple-system,'Malgun Gothic',sans-serif;background:#FFFDF2;color:#222}
-    .bar{position:sticky;top:0;display:flex;align-items:center;gap:6px;padding:10px 12px;background:#FFF1B8;border-bottom:1px solid #FFD666;z-index:1}
+    body{margin:0;font-family:'Pretendard',-apple-system,'Malgun Gothic',sans-serif;background:#FFFDF2;color:#262522}
+    .bar{position:sticky;top:0;display:flex;align-items:center;gap:6px;padding:10px 12px;background:#FFFFFF;border-bottom:1px solid #D9D6CF;z-index:1}
     .bar .t{flex:1;min-width:0;font-weight:700;font-size:14px;color:#614700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .bar button{font-size:13px;font-weight:600;border:1px solid #FFD666;background:#fff;color:#614700;border-radius:8px;padding:4px 9px;cursor:pointer}
+    .bar button{font-size:13px;font-weight:600;border:1px solid #D9D6CF;background:#fff;color:#614700;border-radius:8px;padding:4px 9px;cursor:pointer}
     .hint{font-size:11px;color:#8C6D1F;padding:6px 12px 0}
     .list{padding:10px 12px 24px}
-    .n{background:#fff;border:1px solid #FFE58F;border-radius:10px;padding:12px 14px;margin-bottom:10px}
+    .n{background:#fff;border:1px solid #D9D6CF;border-radius:10px;padding:12px 14px;margin-bottom:10px}
     .n.priv{border-style:dashed;background:#FAFAF7}
-    .a{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:#876800;margin-bottom:6px;font-weight:600}
-    .eb{font-size:12px;font-weight:600;border:1px solid #FFD666;background:#FFFBE6;color:#614700;border-radius:20px;padding:2px 10px;cursor:pointer;white-space:nowrap}
+    .a{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:#A34A0C;margin-bottom:6px;font-weight:600}
+    .eb{font-size:12px;font-weight:600;border:1px solid #D9D6CF;background:#FCEBDA;color:#614700;border-radius:4px;padding:2px 10px;cursor:pointer;white-space:nowrap}
     .ta{width:100%;font:inherit;line-height:1.6;border:1.5px solid #D4A72C;border-radius:8px;padding:8px 10px;resize:vertical;outline:none;background:#fff}
     .ea{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:6px}
     .ea .kh{flex:1;font-size:11px;color:#A08A4A}
     .ea button{font-size:13px;font-weight:600;border-radius:8px;padding:5px 14px;cursor:pointer}
-    .ea .cb{border:1px solid #ddd;background:#fff;color:#555}
-    .ea .sb{border:1px solid #534AB7;background:#534AB7;color:#fff}
+    .ea .cb{border:1px solid #ddd;background:#fff;color:#5C5954}
+    .ea .sb{border:1px solid #405775;background:#405775;color:#fff}
     .ea .sb:disabled{opacity:.6;cursor:default}
     .c{white-space:pre-wrap;word-break:break-word;line-height:1.7}
-    .d{font-size:11px;color:#999;margin-top:6px}
-    .empty{color:#999;text-align:center;padding:40px 0}
+    .d{font-size:11px;color:#5C5954;margin-top:6px}
+    .empty{color:#5C5954;text-align:center;padding:40px 0}
   </style>`;
   d.body.innerHTML = `
     <div class="bar">
-      <span class="t" id="mwTitle">📌 메모</span>
+      <span class="t" id="mwTitle">메모</span>
       <button id="mwMinus" title="글자 작게">A−</button>
       <button id="mwPlus" title="글자 크게">A+</button>
-      <button id="mwReload" title="최신 메모 다시 불러오기">🔄</button>
+      <button id="mwReload" title="최신 메모 다시 불러오기">새로고침</button>
     </div>
-    <div class="hint">${pinned ? '📌 이 창은 다른 창 위에 항상 떠 있습니다. 모서리를 끌어 크기를 조절하세요.' : 'ℹ️ 이 브라우저는 "항상 위"를 지원하지 않습니다. Chrome·Edge에서 열면 항상 위에 떠 있습니다.'}</div>
+    <div class="hint">${pinned ? '이 창은 다른 창 위에 항상 떠 있습니다. 모서리를 끌어 크기를 조절하세요.' : '이 브라우저는 "항상 위"를 지원하지 않습니다. Chrome·Edge에서 열면 항상 위에 떠 있습니다.'}</div>
     <div class="list" id="mwList"></div>`;
   d.getElementById('mwMinus').addEventListener('click', () => _setIvMemoFont(-2));
   d.getElementById('mwPlus').addEventListener('click', () => _setIvMemoFont(2));
@@ -6911,13 +7203,13 @@ async function reloadIvMemoWindow() {
 function _ivMemoBoxHtml(notes) {
   notes = notes || [];
   if (!notes.length) return '';
-  return `<div id="ivMemoBox" style="min-width:180px;max-width:220px;background:#FFFBE6;border:1px solid #FFE58F;border-radius:var(--rxs);padding:10px;flex-shrink:0;overflow-y:auto;max-height:150px">
+  return `<div id="ivMemoBox" style="width:132px;align-self:flex-start;background:#FCEBDA;border:1px solid #D9D6CF;border-radius:var(--rxs);padding:7px 8px;flex-shrink:0;overflow-y:auto;overflow-wrap:anywhere;max-height:96px">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px">
-      <span style="font-size:10px;font-weight:700;color:#876800">📌 관리자 메모 (${notes.length})</span>
-      <button onclick="openIvMemoWindow()" title="메모를 별도 창으로 크게 띄웁니다 (Chrome·Edge: 항상 위)" style="font-size:10px;font-weight:600;color:#876800;background:#FFF1B8;border:1px solid #FFD666;border-radius:20px;padding:2px 8px;cursor:pointer;white-space:nowrap">🗗 크게 보기</button>
+      <span style="font-size:10px;font-weight:700;color:#A34A0C">메모 (${notes.length})</span>
+      <button onclick="openIvMemoWindow()" title="메모를 별도 창으로 크게 띄웁니다 (Chrome·Edge: 항상 위)" style="font-size:10px;font-weight:600;color:#A34A0C;background:#FFFFFF;border:1px solid #D9D6CF;border-radius:4px;padding:2px 8px;cursor:pointer;white-space:nowrap">크게 보기</button>
     </div>
-    ${notes.map(n=>`<div style="font-size:12px;color:#333;line-height:1.5;margin-bottom:6px;padding-bottom:6px;border-bottom:0.5px solid #FFE58F">
-      <div style="font-size:10px;color:#876800;margin-bottom:2px">${esc(n.author_name)||'-'}${n.is_public === false ? ' · 🔒 나만 보기' : ''}</div>
+    ${notes.map(n=>`<div style="font-size:12px;color:#262522;line-height:1.5;margin-bottom:6px;padding-bottom:6px;border-bottom:0.5px solid #D9D6CF">
+      <div style="font-size:10px;color:#A34A0C;margin-bottom:2px">${esc(n.author_name)||'-'}${n.is_public === false ? ' · 나만 보기' : ''}</div>
       <div style="white-space:pre-wrap">${esc(n.content)||''}</div>
     </div>`).join('')}
   </div>`;
@@ -6936,15 +7228,15 @@ function renderIvMemoWindow() {
   const notes = _ivMemoState.notes || [];
   const myId = currentAdmin?.id;
   if (_ivMemoState.editingId && !notes.some(n => n.id === _ivMemoState.editingId)) _ivMemoState.editingId = null;
-  d.getElementById('mwTitle').textContent = `📌 ${_ivMemoState.name} 메모 (${notes.length})`;
+  d.getElementById('mwTitle').textContent = `${_ivMemoState.name} 메모 (${notes.length})`;
   list.style.fontSize = _ivMemoState.font + 'px';
   list.innerHTML = notes.length ? notes.map(n => {
     const mine = n.author_id && n.author_id === myId;
     const editing = mine && _ivMemoState.editingId === n.id;
     return `
     <div class="n${n.is_public === false ? ' priv' : ''}">
-      <div class="a"><span>${esc(n.author_name) || '-'}${mine ? ' (나)' : ''}${n.is_public === false ? ' · 🔒 나만 보기' : ''}</span>
-        ${mine && !editing ? `<button class="eb" data-act="edit" data-id="${esc(n.id)}">✏️ 수정</button>` : ''}</div>
+      <div class="a"><span>${esc(n.author_name) || '-'}${mine ? ' (나)' : ''}${n.is_public === false ? ' · 나만 보기' : ''}</span>
+        ${mine && !editing ? `<button class="eb" data-act="edit" data-id="${esc(n.id)}">수정</button>` : ''}</div>
       ${editing ? `
         <textarea class="ta" id="mwEdit" rows="5"></textarea>
         <div class="ea">
@@ -6953,7 +7245,7 @@ function renderIvMemoWindow() {
           <button class="sb" data-act="save" data-id="${esc(n.id)}">저장</button>
         </div>`
       : `<div class="c">${esc(n.content) || ''}</div>`}
-      <div class="d">${new Date(n.created_at).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}${n.updated_at && new Date(n.updated_at) - new Date(n.created_at) > 1000 ? ' · ✏️ 수정됨' : ''}</div>
+      <div class="d">${new Date(n.created_at).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}${n.updated_at && new Date(n.updated_at) - new Date(n.created_at) > 1000 ? ' · 수정됨' : ''}</div>
     </div>`;
   }).join('') : '<div class="empty">메모 없음</div>';
   const ta = d.getElementById('mwEdit');
@@ -7024,7 +7316,7 @@ async function openInterviewSession(appId, isDispatch) {
     : allApps.find(a => a.id === appId);
   _ivSessionRound = app?.stage === '2차면접' ? 2 : 1;
   logAudit('면접 세션 열람', isDispatch ? 'dispatch_candidate' : 'application', appId, app?.name);
-  document.getElementById('ivSessionTitle').textContent = `🎤 ${app?.name||'-'} 면접 진행 중 (${_ivSessionRound}차)`;
+  document.getElementById('ivSessionTitle').textContent = `${app?.name||'-'} 면접 진행 중 (${_ivSessionRound}차)`;
   await renderInterviewSession(app);
   // 모바일: 기본 탭을 이력서로
   document.body.classList.remove('iv-tab-eval');
@@ -7066,8 +7358,8 @@ async function renderInterviewSession(app) {
   const jobInfoHtml = _ji.title ? `
     <div class="iv-job-info-title">${esc(_ji.title)}</div>
     ${_jiMeta ? `<div class="iv-job-info-meta">${esc(_jiMeta)}</div>` : ''}
-    ${_ji.description ? `<div class="iv-job-info-sec-label">📋 직무 내용</div><div class="iv-job-info-sec-body">${esc(_ji.description)}</div>` : ''}
-    ${_ji.requirements ? `<div class="iv-job-info-sec-label">✅ 자격 요건</div><div class="iv-job-info-sec-body">${esc(_ji.requirements)}</div>` : ''}
+    ${_ji.description ? `<div class="iv-job-info-sec-label">직무 내용</div><div class="iv-job-info-sec-body">${esc(_ji.description)}</div>` : ''}
+    ${_ji.requirements ? `<div class="iv-job-info-sec-label">자격 요건</div><div class="iv-job-info-sec-body">${esc(_ji.requirements)}</div>` : ''}
   ` : '<div style="font-size:12px;color:var(--text3)">등록된 공고 정보가 없습니다</div>';
 
   // 메모 크게 보기 창용 데이터 (열려 있으면 이 지원자로 갱신)
@@ -7082,8 +7374,8 @@ async function renderInterviewSession(app) {
 
   // 합격/불합격 버튼
   const _dSfx = adminProfile?.role === 'superadmin' ? ' 확정' : ' 의견';
-  const passBtn = `<button class="iv-pass-btn" style="background:#EAF3DE;color:#27500A" onclick="ivDecision('pass')">✅ 합격${_dSfx}</button>`;
-  const failBtn = `<button class="iv-pass-btn" style="background:#FCEBEB;color:#A32D2D" onclick="ivDecision('fail')">❌ 불합격${_dSfx}</button>`;
+  const passBtn = `<button class="iv-pass-btn" style="background:#E3F1E8;color:#1F6B42" onclick="ivDecision('pass')">합격${_dSfx}</button>`;
+  const failBtn = `<button class="iv-pass-btn" style="background:#F7E7E4;color:#8A2C22" onclick="ivDecision('fail')">불합격${_dSfx}</button>`;
 
   const ev = myEval || {};
 
@@ -7123,15 +7415,15 @@ async function renderInterviewSession(app) {
   const _ivPhotoUrl = app.photo_url ? await afUrl(app.photo_url) : null;
   const photoHtml = _ivPhotoUrl
     ? `<img src="${esc(_ivPhotoUrl)}" style="width:80px;height:100px;object-fit:cover;border-radius:6px;border:1px solid var(--border);flex-shrink:0">`
-    : `<div style="width:80px;height:100px;background:var(--surface2);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--text3);flex-shrink:0">👤</div>`;
+    : `<div style="width:80px;height:100px;background:var(--surface2);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--text2);flex-shrink:0">사진 없음</div>`;
 
   c.innerHTML = `
     <div class="iv-decision-row" style="display:flex;gap:8px;margin-bottom:16px">
       ${passBtn}${failBtn}
     </div>
     <div class="iv-mobile-tabs">
-      <button class="iv-mobile-tab active" id="ivTabResume" onclick="switchIvMobileTab('resume')">📄 이력서</button>
-      <button class="iv-mobile-tab" id="ivTabEval" onclick="switchIvMobileTab('eval')">📝 면접평가표</button>
+      <button class="iv-mobile-tab active" id="ivTabResume" onclick="switchIvMobileTab('resume')">이력서</button>
+      <button class="iv-mobile-tab" id="ivTabEval" onclick="switchIvMobileTab('eval')">면접평가표</button>
     </div>
     <div class="iv-session-grid">
       <!-- 왼쪽: 이력서 -->
@@ -7141,10 +7433,10 @@ async function renderInterviewSession(app) {
           ${photoHtml}
           <div style="flex:1;min-width:0">
             <div style="font-size:20px;font-weight:700;margin-bottom:6px">${esc(app.name)}</div>
-            <div style="font-size:13px;color:#444;margin-bottom:3px">${esc(app.email)||''}</div>
-            <div style="font-size:13px;color:#444;margin-bottom:3px">${esc(app.phone)||''}</div>
-            <div style="font-size:12px;color:#666">${esc(app.birth_date)||''} ${app.gender?'· '+esc(app.gender):''} ${app.nationality?'· '+esc(app.nationality):''}</div>
-            ${app.address?`<div style="font-size:12px;color:#666;margin-top:2px">📍 ${esc(app.address)}</div>`:''}
+            <div style="font-size:13px;color:#5C5954;margin-bottom:3px">${esc(app.email)||''}</div>
+            <div style="font-size:13px;color:#5C5954;margin-bottom:3px">${esc(app.phone)||''}</div>
+            <div style="font-size:12px;color:#5C5954">${esc(app.birth_date)||''} ${app.gender?'· '+esc(app.gender):''} ${app.nationality?'· '+esc(app.nationality):''}</div>
+            ${app.address?`<div style="font-size:12px;color:#5C5954;margin-top:2px">${esc(app.address)}</div>`:''}
           </div>
           ${memoHtml}
         </div>
@@ -7164,55 +7456,55 @@ async function renderInterviewSession(app) {
              ['특기/취미', [app.specialty, app.hobby].filter(Boolean).join(' / ')||'-']
           ].map(([l,v])=>`<div style="background:var(--surface2);padding:8px 10px;border-radius:var(--rxs)">
             <div style="font-size:10px;color:var(--text3);font-weight:600;margin-bottom:2px">${l}</div>
-            <div style="font-size:12px;color:#1a1a1a;font-weight:500">${esc(v)}</div>
+            <div style="font-size:12px;color:#262522;font-weight:500">${esc(v)}</div>
           </div>`).join('')}
         </div>
 
         <!-- 보유스킬 -->
         ${(app.skills||[]).length ? `<div style="margin-bottom:14px">
-          <div style="font-size:13px;font-weight:700;margin-bottom:8px;color:#534AB7">보유 스킬</div>
+          <div style="font-size:13px;font-weight:700;margin-bottom:8px;color:#405775">보유 스킬</div>
           <div style="display:flex;flex-wrap:wrap;gap:6px">
-            ${(app.skills||[]).map(s=>`<span style="background:#EEEDFE;color:#534AB7;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:500">${esc(s)}</span>`).join('')}
+            ${(app.skills||[]).map(s=>`<span style="background:#E0E8F2;color:#405775;padding:3px 10px;border-radius:4px;font-size:12px;font-weight:500">${esc(s)}</span>`).join('')}
           </div>
         </div>` : ''}
 
         <!-- 학력 -->
-        ${edus?.length ? `<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:#534AB7">학력</div>
+        ${edus?.length ? `<div style="font-size:13px;font-weight:700;margin-bottom:8px;color:#405775">학력</div>
         ${edus.map(e=>`<div class="exp-card">
           <div class="exp-title">${esc(e.school)}</div>
           <div class="exp-sub">${esc([e.major,e.degree].filter(Boolean).join(' · '))}</div>
-          <div class="exp-period">📅 ${esc(e.start_month)||''} ~ ${esc(e.end_month)||''}${e.status?' · '+esc(e.status):''}</div>
-          ${e.gpa?`<div class="exp-salary">📊 학점 ${esc(e.gpa)}</div>`:''}
+          <div class="exp-period">${esc(e.start_month)||''} ~ ${esc(e.end_month)||''}${e.status?' · '+esc(e.status):''}</div>
+          ${e.gpa?`<div class="exp-salary">학점 ${esc(e.gpa)}</div>`:''}
         </div>`).join('')}` : ''}
 
         <!-- 경력 -->
-        ${careers?.length ? `<div style="font-size:13px;font-weight:700;margin-bottom:8px;margin-top:14px;color:#534AB7">경력 ${totalCareerIv?`<span style="font-size:11px;font-weight:500;color:#534AB7;background:#EEEDFE;padding:2px 8px;border-radius:20px;margin-left:6px">총 ${totalCareerIv}</span>`:''}</div>
+        ${careers?.length ? `<div style="font-size:13px;font-weight:700;margin-bottom:8px;margin-top:14px;color:#405775">경력 ${totalCareerIv?`<span style="font-size:11px;font-weight:500;color:#405775;background:#E0E8F2;padding:2px 8px;border-radius:4px;margin-left:6px">총 ${totalCareerIv}</span>`:''}</div>
         ${careers.map(c => c.is_no_experience ? '<div class="exp-card"><div class="exp-title">신입 / 경력 없음</div></div>'
           : `<div class="exp-card">
               <div class="exp-title">${esc(c.company)||'-'}</div>
               <div class="exp-sub">${esc([c.department,c.position,c.employment_type].filter(Boolean).join(' · '))}</div>
-              <div class="exp-period">📅 ${esc(c.start_month)||''} ~ ${c.is_current?'현재':esc(c.end_month)||''}</div>
-              ${c.final_salary?`<div class="exp-salary">💰 최종연봉 ${c.final_salary.toLocaleString()}만원</div>`:''}
-              ${c.leave_reason?`<div class="exp-salary">🚪 ${c.is_current?'이직 사유':'퇴직 사유'}: ${esc(c.leave_reason)}</div>`:''}
+              <div class="exp-period">${esc(c.start_month)||''} ~ ${c.is_current?'현재':esc(c.end_month)||''}</div>
+              ${c.final_salary?`<div class="exp-salary">최종연봉 ${c.final_salary.toLocaleString()}만원</div>`:''}
+              ${c.leave_reason?`<div class="exp-salary">${c.is_current?'이직 사유':'퇴직 사유'}: ${esc(c.leave_reason)}</div>`:''}
               ${c.description?`<div class="exp-desc">${esc(c.description)}</div>`:''}
             </div>`).join('')}` : ''}
 
         <!-- 자격증 -->
-        ${certs?.length ? `<div style="font-size:13px;font-weight:700;margin-bottom:8px;margin-top:14px;color:#534AB7">자격증</div>
+        ${certs?.length ? `<div style="font-size:13px;font-weight:700;margin-bottom:8px;margin-top:14px;color:#405775">자격증</div>
         ${certs.map(c=>`<div class="exp-card">
           <div class="exp-title">${esc(c.name)}</div>
           <div class="exp-sub">${esc([c.issuer,c.acquired_date].filter(Boolean).join(' · '))}</div>
         </div>`).join('')}` : ''}
 
         <!-- 수상 -->
-        ${awards?.length ? `<div style="font-size:13px;font-weight:700;margin-bottom:8px;margin-top:14px;color:#534AB7">수상</div>
+        ${awards?.length ? `<div style="font-size:13px;font-weight:700;margin-bottom:8px;margin-top:14px;color:#405775">수상</div>
         ${awards.map(a=>`<div class="exp-card">
           <div class="exp-title">${esc(a.title||a.name)||'-'}</div>
           <div class="exp-sub">${esc([a.organization,a.awarded_date].filter(Boolean).join(' · '))}</div>
         </div>`).join('')}` : ''}
 
         <!-- 어학 -->
-        ${langs?.length ? `<div style="font-size:13px;font-weight:700;margin-bottom:8px;margin-top:14px;color:#534AB7">어학</div>
+        ${langs?.length ? `<div style="font-size:13px;font-weight:700;margin-bottom:8px;margin-top:14px;color:#405775">어학</div>
         ${langs.map(l=>`<div class="exp-card">
           <div class="exp-title">${esc(l.language)} ${esc(l.test_name)||''}</div>
           <div class="exp-sub">${esc([l.score,l.level].filter(Boolean).join(' · '))}</div>
@@ -7220,7 +7512,7 @@ async function renderInterviewSession(app) {
 
         <!-- 자기소개서 -->
         ${app.essay_growth||app.essay_strength||app.essay_achievement||app.essay_effort||app.essay_motivation ? `
-        <div style="font-size:13px;font-weight:700;margin-bottom:8px;margin-top:14px;color:#534AB7">자기소개서</div>
+        <div style="font-size:13px;font-weight:700;margin-bottom:8px;margin-top:14px;color:#405775">자기소개서</div>
         ${[
           ['성장과정', app.essay_growth||app.essay_motivation],
           ['성격의 장단점', app.essay_strength],
@@ -7229,15 +7521,15 @@ async function renderInterviewSession(app) {
           ['지원동기/포부', app.essay_motivation],
         ].filter(([,v])=>v).map(([q,a])=>`
           <div class="exp-card" style="margin-bottom:10px">
-            <div style="font-size:12px;font-weight:600;color:#534AB7;margin-bottom:6px">${q}</div>
-            <div style="font-size:13px;color:#333;line-height:1.7;white-space:pre-wrap">${esc(a)}</div>
+            <div style="font-size:12px;font-weight:600;color:#405775;margin-bottom:6px">${q}</div>
+            <div style="font-size:13px;color:#262522;line-height:1.7;white-space:pre-wrap">${esc(a)}</div>
           </div>`).join('')}` : ''}
       </div>
 
       <!-- 가운데: 평가표 -->
       <div class="iv-eval-panel">
         <div class="eval-card">
-          <div class="eval-title">📝 면접 평가표 (${_ivSessionRound}차)${_jobCat?` <span style="font-size:11px;font-weight:600;background:#EEEDFE;color:#534AB7;padding:2px 10px;border-radius:20px;vertical-align:middle">${esc(_jobCat)}직군</span>`:''}</div>
+          <div class="eval-title">면접 평가표 (${_ivSessionRound}차)${_jobCat?` <span style="font-size:11px;font-weight:600;background:#E0E8F2;color:#405775;padding:2px 10px;border-radius:4px;vertical-align:middle">${esc(_jobCat)}직군</span>`:''}</div>
 
           <!-- 면접 순서 안내 -->
           <div style="font-size:11px;color:var(--text3);background:var(--surface2);border-radius:var(--rxs);padding:8px 10px;margin-bottom:10px;line-height:1.6">
@@ -7245,8 +7537,8 @@ async function renderInterviewSession(app) {
           </div>
 
           <!-- 금지질문 안내 (채용절차법 제4조의3) -->
-          <div style="font-size:11px;background:#FCEBEB;border:1px solid #E8B4B4;border-radius:var(--rxs);padding:8px 10px;margin-bottom:12px;line-height:1.6;color:#7A2222">
-            <b>⛔ 면접 금지질문 (채용절차법 제4조의3)</b><br>
+          <div style="font-size:11px;background:#F7E7E4;border:1px solid #D9D6CF;border-radius:var(--rxs);padding:8px 10px;margin-bottom:12px;line-height:1.6;color:#8A2C22">
+            <b>면접 금지질문 (채용절차법 제4조의3)</b><br>
             ① 용모·키·체중 등 신체에 관한 질문 ② 출신지역·혼인여부·재산, 직계존비속·형제자매의 학력·직업·재산에 관한 질문<br>
             <span style="font-size:10px">위반 시 과태료: 1회 300만원 / 2회 400만원 / 3회 이상 500만원 (동법 제17조)</span>
           </div>
@@ -7257,11 +7549,11 @@ async function renderInterviewSession(app) {
             EVAL_ITEMS.forEach((item, i) => {
               if (item.grp !== lastGrp) {
                 lastGrp = item.grp;
-                html += `<div style="font-size:12px;font-weight:700;color:#534AB7;margin:10px 0 5px;padding-left:8px;border-left:3px solid #534AB7">${item.grp}</div>`;
+                html += `<div style="font-size:12px;font-weight:700;color:#405775;margin:10px 0 5px;padding-left:8px;border-left:3px solid #405775">${item.grp}</div>`;
               }
               const cur = window._evalQ.scores[i];
               html += `<div style="margin-bottom:8px">
-                <div style="font-size:12px;line-height:1.5;margin-bottom:4px"><span style="font-weight:600;color:#333">${esc(item.label)}</span> <span style="font-size:11px;color:var(--text3)">: ${esc(item.hint)}</span></div>
+                <div style="font-size:12px;line-height:1.5;margin-bottom:4px"><span style="font-weight:600;color:#262522">${esc(item.label)}</span> <span style="font-size:11px;color:var(--text3)">: ${esc(item.hint)}</span></div>
                 <div style="display:flex;gap:4px">${_scoreBtns(i, cur)}</div>
               </div>`;
             });
@@ -7269,12 +7561,12 @@ async function renderInterviewSession(app) {
           })()}
 
           <!-- 합계 + 대분류별 평균 -->
-          <div style="background:#EEEDFE;border-radius:var(--rxs);padding:6px 12px;margin:8px 0">
+          <div style="background:#E0E8F2;border-radius:var(--rxs);padding:6px 12px;margin:8px 0">
             <div style="display:flex;justify-content:space-between;align-items:center">
-              <span style="font-size:12px;font-weight:700;color:#3C3489">합계</span>
-              <span style="font-size:15px;font-weight:800;color:#3C3489"><span id="evalTotalDisplay">0</span> <span style="font-size:11px;font-weight:500">/ ${EVAL_MAX_TOTAL}점</span></span>
+              <span style="font-size:12px;font-weight:700;color:#405775">합계</span>
+              <span style="font-size:15px;font-weight:800;color:#405775"><span id="evalTotalDisplay">0</span> <span style="font-size:11px;font-weight:500">/ ${EVAL_MAX_TOTAL}점</span></span>
             </div>
-            <div id="evalSecAvgDisplay" style="font-size:11px;color:#4540A0;margin-top:3px;line-height:1.5"></div>
+            <div id="evalSecAvgDisplay" style="font-size:11px;color:#405775;margin-top:3px;line-height:1.5"></div>
           </div>
 
           <div style="margin-top:10px">
@@ -7282,12 +7574,12 @@ async function renderInterviewSession(app) {
             <textarea id="evalComment" rows="2" placeholder="면접 중 특이사항, 인상적인 점 등을 기록하세요"
               style="width:100%;padding:8px;border:0.5px solid var(--border);border-radius:var(--rxs);font-size:13px;resize:vertical">${esc(ev.comment||'')}</textarea>
           </div>
-          <button class="btn btn-primary" style="width:100%;margin-top:10px" onclick="saveEvaluation()">💾 평가 저장</button>
+          <button class="btn btn-primary" style="width:100%;margin-top:10px" onclick="saveEvaluation()">평가 저장</button>
         </div>
 
         <!-- 다른 면접관 평가 현황 -->
         <div class="eval-card" id="otherEvalsCard">
-          <div class="eval-title">👥 면접관 평가 현황</div>
+          <div class="eval-title">면접관 평가 현황</div>
           <div id="otherEvals" style="font-size:12px;color:var(--text3)">불러오는 중...</div>
         </div>
       </div>
@@ -7295,11 +7587,11 @@ async function renderInterviewSession(app) {
       <!-- 오른쪽 패널: 위=채용공고 / 아래=면접관 채팅 -->
       <div class="iv-chat-panel">
         <div class="iv-job-info">
-          <div class="iv-job-info-header">📋 채용공고</div>
+          <div class="iv-job-info-header">채용공고</div>
           <div class="iv-job-info-body">${jobInfoHtml}</div>
         </div>
         <div class="iv-chat-section">
-          <div class="iv-chat-header">💬 면접관 채팅</div>
+          <div class="iv-chat-header">면접관 채팅</div>
           <div class="iv-chat-messages" id="ivChatMessages">
             <div style="text-align:center;padding:20px;font-size:12px;color:var(--text3)">채팅을 시작하세요</div>
           </div>
@@ -7370,7 +7662,7 @@ async function saveEvaluation() {
   // ── 저장 전 필수 검증 ──
   // ① 면접관 의견 필수
   if (!comment) {
-    showToast('⚠️ 면접관 의견을 작성해야 저장할 수 있습니다');
+    showToast('면접관 의견을 작성해야 저장할 수 있습니다');
     document.getElementById('evalComment')?.focus();
     return;
   }
@@ -7378,7 +7670,7 @@ async function saveEvaluation() {
   const evalItems = window._evalItemsCache || [];
   const unscored = evalItems.filter((_, i) => window._evalQ?.scores?.[i] == null).length;
   if (unscored) {
-    showToast(`⚠️ 채점하지 않은 평가항목이 ${unscored}개 있습니다`);
+    showToast(`채점하지 않은 평가항목이 ${unscored}개 있습니다`);
     return;
   }
   const total = calcEvalTotal();
@@ -7415,7 +7707,7 @@ async function saveEvaluation() {
   if (error) {
     // question_scores 컬럼이 아직 없는 DB 안내
     if (/question_scores/.test(error.message)) {
-      showToast('⚠️ DB에 question_scores 컬럼이 없습니다. 안내된 SQL을 먼저 실행해 주세요.');
+      showToast('DB에 question_scores 컬럼이 없습니다. 안내된 SQL을 먼저 실행해 주세요.');
     } else {
       showToast('오류: '+error.message);
     }
@@ -7435,16 +7727,16 @@ async function loadOtherEvals() {
     .eq('interview_round', _ivSessionRound);
 
   if (!evals?.length) { el.textContent = '아직 등록된 평가 없음'; return; }
-  const scoreLabel = s => s ? '⭐'.repeat(s) + '☆'.repeat(5-s) : '-';
+  const scoreLabel = s => s ? s + ' / 5점' : '-';
   el.innerHTML = evals.map(e => `
     <div style="border-bottom:0.5px solid var(--border);padding:8px 0">
       <div style="display:flex;justify-content:space-between;margin-bottom:4px">
         <span style="font-weight:600">${esc(e.admin_profiles?.name)||'-'}</span>
-        <span style="color:${e.recommendation==='합격'?'#27500A':e.recommendation==='불합격'?'#A32D2D':'#7A3D00'};font-weight:600">${esc(e.recommendation)||'-'}</span>
+        <span style="color:${e.recommendation==='합격'?'#1F6B42':e.recommendation==='불합격'?'#8A2C22':'#A34A0C'};font-weight:600">${esc(e.recommendation)||'-'}</span>
       </div>
-      <div style="font-size:11px;color:#444">${e.question_scores?.total != null ? `합계: <b>${e.question_scores.total}</b> / ${e.question_scores.maxTotal || 150}점` : `종합: ${scoreLabel(e.score_overall)}`}</div>
-      ${(e.question_scores?.sectionAvgs||[]).length?`<div style="font-size:10px;color:#666;margin-top:2px;line-height:1.5">${e.question_scores.sectionAvgs.map(a=>`${esc(a.sec)} ${a.avg}`).join(' · ')}</div>`:''}
-      ${e.comment?`<div style="font-size:11px;color:#666;margin-top:3px">${esc(e.comment)}</div>`:''}
+      <div style="font-size:11px;color:#5C5954">${e.question_scores?.total != null ? `합계: <b>${e.question_scores.total}</b> / ${e.question_scores.maxTotal || 150}점` : `종합: ${scoreLabel(e.score_overall)}`}</div>
+      ${(e.question_scores?.sectionAvgs||[]).length?`<div style="font-size:10px;color:#5C5954;margin-top:2px;line-height:1.5">${e.question_scores.sectionAvgs.map(a=>`${esc(a.sec)} ${a.avg}`).join(' · ')}</div>`:''}
+      ${e.comment?`<div style="font-size:11px;color:#5C5954;margin-top:3px">${esc(e.comment)}</div>`:''}
     </div>`).join('');
 }
 
@@ -7629,15 +7921,15 @@ async function loadSchedulePanel() {
   const _curRound = _schedIsDispatch ? 1 : ((allApps.find(a => a.id === _schedAppId)?.stage === '2차면접') ? 2 : 1);
   const _roundMismatch = _schedRound !== _curRound;
   const finalSection = _selDone ? `
-    <div style="padding:14px;background:#EEEDFE;border-radius:var(--rsm);margin-bottom:16px;text-align:center">
-      <div style="font-size:12px;color:#534AB7;font-weight:700;margin-bottom:4px">🎉 지원자 확정 완료</div>
-      <div style="font-size:15px;font-weight:700;color:#1a1a1a">${formatSlotDate(selectedSlot.interview_slots?.slot_date)}</div>
-      <div style="font-size:14px;color:#534AB7;font-weight:600">${formatSlotTime(selectedSlot.interview_slots?.slot_time)}</div>
-      ${selectedSlot.interview_slots?.slot_location?`<div style="font-size:12px;color:#444;margin-top:4px">📍 ${esc(selectedSlot.interview_slots.slot_location)}</div>`:''}
+    <div style="padding:14px;background:#E0E8F2;border-radius:var(--rsm);margin-bottom:16px;text-align:center">
+      <div style="font-size:12px;color:#405775;font-weight:700;margin-bottom:4px">지원자 확정 완료</div>
+      <div style="font-size:15px;font-weight:700;color:#262522">${formatSlotDate(selectedSlot.interview_slots?.slot_date)}</div>
+      <div style="font-size:14px;color:#405775;font-weight:600">${formatSlotTime(selectedSlot.interview_slots?.slot_time)}</div>
+      ${selectedSlot.interview_slots?.slot_location?`<div style="font-size:12px;color:#262522;margin-top:4px">${esc(selectedSlot.interview_slots.slot_location)}</div>`:''}
       ${isSuperAdmin && selectedSlot.interview_slots ? `
-      <button class="btn btn-sm" style="width:100%;margin-top:10px;padding:8px;background:#fff;border:1px solid #C9C4F2;color:#3C3489;font-weight:600" onclick="toggleChangeSlotForm()">✏️ 일정 직접 변경</button>
+      <button class="btn btn-sm" style="width:100%;margin-top:10px;padding:8px;background:#fff;border:1px solid #D9D6CF;color:#2F435C;font-weight:600" onclick="toggleChangeSlotForm()">일정 직접 변경</button>
       <div id="changeSlotForm" style="display:none;margin-top:10px;padding:12px;background:#fff;border-radius:var(--rxs);text-align:left">
-        <div style="font-size:11px;color:#7A3D00;background:#FFF6E5;border-radius:6px;padding:7px 9px;margin-bottom:10px;line-height:1.5">지원자와 <b>전화로 합의한 일정</b>으로 바로 바꿉니다. 지원자에게는 카톡이 가지 않고, 면접관들에게 잔디로 변경 알림이 갑니다.</div>
+        <div style="font-size:11px;color:#A34A0C;background:#FCEBDA;border-radius:6px;padding:7px 9px;margin-bottom:10px;line-height:1.5">지원자와 <b>전화로 합의한 일정</b>으로 바로 바꿉니다. 지원자에게는 카톡이 가지 않고, 면접관들에게 잔디로 변경 알림이 갑니다.</div>
         <label style="font-size:11px;color:var(--text2);font-weight:600">날짜</label>
         <input type="date" id="chgSlotDate" value="${esc(selectedSlot.interview_slots.slot_date||'')}" style="width:100%;margin:3px 0 8px;padding:7px;border:1px solid var(--border2);border-radius:6px;font-size:13px">
         <div style="display:flex;gap:8px">
@@ -7655,38 +7947,38 @@ async function loadSchedulePanel() {
       </div>` : ''}
     </div>`
   : (selectedSlot && selectedSlot.response_type === 'unavailable') ? `
-    <div style="padding:14px;background:#FEF3E2;border-radius:var(--rsm);margin-bottom:16px">
-      <div style="font-size:12px;color:#B25C00;font-weight:700;margin-bottom:6px">⚠️ 참석 불가 응답 — 제시된 일정에 참석할 수 없음</div>
-      <div style="font-size:13px;color:#1a1a1a;line-height:1.6;white-space:pre-line"><b>지원자가 남긴 가능 일정:</b>
+    <div style="padding:14px;background:#FCEBDA;border-radius:var(--rsm);margin-bottom:16px">
+      <div style="font-size:12px;color:#A34A0C;font-weight:700;margin-bottom:6px">참석 불가 응답 — 제시된 일정에 참석할 수 없음</div>
+      <div style="font-size:13px;color:#262522;line-height:1.6;white-space:pre-line"><b>지원자가 남긴 가능 일정:</b>
 ${esc(selectedSlot.available_dates || '-')}</div>
-      <div style="font-size:11px;color:#8A6A30;margin-top:8px">위 일정을 참고해 새 후보 시간을 확정하고 다시 발송해 주세요.</div>
+      <div style="font-size:11px;color:#A34A0C;margin-top:8px">위 일정을 참고해 새 후보 시간을 확정하고 다시 발송해 주세요.</div>
     </div>`
   : (selectedSlot && selectedSlot.response_type === 'declined') ? `
-    <div style="padding:14px;background:#FCEBEB;border-radius:var(--rsm);margin-bottom:16px">
-      <div style="font-size:12px;color:#A32D2D;font-weight:700;margin-bottom:6px">❌ 면접 포기 응답 — 면접에 참석하지 않음</div>
-      <div style="font-size:13px;color:#1a1a1a">사유: <b>${esc(selectedSlot.decline_reason) || '-'}</b>${selectedSlot.decline_detail ? ' — ' + esc(selectedSlot.decline_detail) : ''}</div>
-      <div style="font-size:11px;color:#A32D2D;margin-top:8px">필요 시 불합격 처리 또는 개별 연락을 진행해 주세요.</div>
+    <div style="padding:14px;background:#F7E7E4;border-radius:var(--rsm);margin-bottom:16px">
+      <div style="font-size:12px;color:#8A2C22;font-weight:700;margin-bottom:6px">면접 포기 응답 — 면접에 참석하지 않음</div>
+      <div style="font-size:13px;color:#262522">사유: <b>${esc(selectedSlot.decline_reason) || '-'}</b>${selectedSlot.decline_detail ? ' — ' + esc(selectedSlot.decline_detail) : ''}</div>
+      <div style="font-size:11px;color:#8A2C22;margin-top:8px">필요 시 불합격 처리 또는 개별 연락을 진행해 주세요.</div>
     </div>`
   : '';
 
   // ── B. 확정 후보 슬롯 표시 ───────────────────────────
   const confirmedSection = confirmed.length ? `
     <div style="margin-bottom:16px">
-      <div style="font-size:12px;font-weight:700;color:#3B6D11;margin-bottom:8px">✅ 지원자 발송 후보 (${confirmed.length}개)</div>
+      <div style="font-size:12px;font-weight:700;color:#1F6B42;margin-bottom:8px">지원자 발송 후보 (${confirmed.length}개)</div>
       ${confirmed.map(s => `
         <div class="slot-card ${selectedSlot?.slot_id===s.id?'selected':'confirmed'}" style="margin-bottom:6px">
           <div style="display:flex;align-items:center;justify-content:space-between">
             <div>
               <div class="slot-time">${formatSlotDate(s.slot_date)} ${formatSlotTime(s.slot_time)}</div>
-              ${s.slot_location?`<div class="slot-location">📍 ${esc(s.slot_location)}</div>`:''}
+              ${s.slot_location?`<div class="slot-location">${esc(s.slot_location)}</div>`:''}
               ${selectedSlot?.slot_id===s.id?'<div style="font-size:11px;color:var(--accent);font-weight:600;margin-top:2px">✓ 지원자 선택</div>':''}
             </div>
-            ${isSuperAdmin&&!_selDone?`<div style="display:flex;gap:4px;flex-shrink:0"><button class="btn btn-sm" onclick="editSlotLocation('${s.id}')">📍 장소</button><button class="btn btn-sm btn-danger" onclick="removeSlot('${s.id}')">삭제</button></div>`:''}
+            ${isSuperAdmin&&!_selDone?`<div style="display:flex;gap:4px;flex-shrink:0"><button class="btn btn-sm" onclick="editSlotLocation('${s.id}')">장소</button><button class="btn btn-sm btn-danger" onclick="removeSlot('${s.id}')">삭제</button></div>`:''}
           </div>
         </div>`).join('')}
       ${isSuperAdmin&&!_selDone&&!_pendingSel&&!_roundMismatch?`
         <button class="btn btn-primary btn-sm" style="width:100%;margin-top:6px;padding:10px" onclick="sendScheduleEmail()">
-          📧 지원자에게 발송 (선택 링크 전송)
+          지원자에게 발송 (선택 링크 전송)
         </button>`:''}
     </div>` : '';
 
@@ -7697,7 +7989,7 @@ ${esc(selectedSlot.available_dates || '-')}</div>
   // ── D. 슈퍼어드민: 직접 슬롯 추가 (날짜별 개별 시간 설정) ────────────
   const addSlotSection = isSuperAdmin ? `
     <div style="margin-bottom:16px">
-      <div style="font-size:12px;font-weight:700;color:#1a1a1a;margin-bottom:8px">📤 지원자에게 보낼 후보 시간 추가 <span style="font-size:11px;font-weight:400;color:var(--text3)">(발송 담당용 · 본인 면접 가능 시간은 아래 '내 면접 가능 시간'에 입력)</span></div>
+      <div style="font-size:12px;font-weight:700;color:#262522;margin-bottom:8px">지원자에게 보낼 후보 시간 추가 <span style="font-size:11px;font-weight:400;color:var(--text3)">(발송 담당용 · 본인 면접 가능 시간은 아래 '내 면접 가능 시간'에 입력)</span></div>
       <div style="font-size:11px;color:var(--text3);margin-bottom:8px">날짜 선택 후 각 날짜별로 시간을 설정하세요</div>
       ${renderMiniCalendar()}
       ${_schedSelectedDates.size > 0 ? `
@@ -7705,11 +7997,11 @@ ${esc(selectedSlot.available_dates || '-')}</div>
           <div style="font-size:12px;font-weight:600;margin-bottom:8px">날짜별 시간 설정</div>
           ${[..._schedSelectedDates].sort().map((d,i) => `
             <div style="padding:10px;background:var(--surface2);border-radius:var(--rxs);margin-bottom:8px">
-              <div style="font-size:12px;font-weight:600;color:#534AB7;margin-bottom:8px">${formatSlotDate(d)}</div>
+              <div style="font-size:12px;font-weight:600;color:#405775;margin-bottom:8px">${formatSlotDate(d)}</div>
               <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center">
-                <span style="font-size:11px;font-weight:500;white-space:nowrap;color:#333">시작</span>
+                <span style="font-size:11px;font-weight:500;white-space:nowrap;color:#262522">시작</span>
                 <input type="time" id="slotStart_${i}" value="10:00" style="flex:1;padding:6px;border:0.5px solid var(--border);border-radius:var(--rxs);font-size:12px">
-                <span style="font-size:11px;white-space:nowrap;color:#333">~ 종료</span>
+                <span style="font-size:11px;white-space:nowrap;color:#262522">~ 종료</span>
                 <input type="time" id="slotEnd_${i}" value="11:00" style="flex:1;padding:6px;border:0.5px solid var(--border);border-radius:var(--rxs);font-size:12px">
               </div>
               <input type="text" id="slotLoc_${i}" value="${esc(_schedDateLoc(d) || _schedDefaultLoc())}" placeholder="장소 (예: 본사 2층 회의실A)" style="width:100%;padding:6px;border:0.5px solid var(--border);border-radius:var(--rxs);font-size:12px;box-sizing:border-box">
@@ -7722,17 +8014,17 @@ ${esc(selectedSlot.available_dates || '-')}</div>
           ${_schedSlots.filter(s=>!s.is_confirmed && (!s.created_by || s.created_by === myId)).map(s=>{
             const conflictWith = _schedBlockedTimes.get(`${s.slot_date}|${s.slot_time}`);
             return `
-            <div class="slot-card" style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;margin-bottom:4px${conflictWith?';background:#FCEBEB;border-color:#A32D2D40':''}">
+            <div class="slot-card" style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;margin-bottom:4px${conflictWith?';background:#F7E7E4;border-color:#A32D2D40':''}">
               <div>
                 <div class="slot-time" style="font-size:13px">${formatSlotDate(s.slot_date)} ${formatSlotTime(s.slot_time)}${s.slot_time_end?' ~ '+formatSlotTime(s.slot_time_end):''}</div>
                 ${s.slot_location?`<div class="slot-location">${esc(s.slot_location)}</div>`:''}
-                ${conflictWith?`<div style="font-size:11px;color:#A32D2D;font-weight:600;margin-top:2px">⛔ 면접관 일정 중복 (${esc(conflictWith)})</div>`:''}
+                ${conflictWith?`<div style="font-size:11px;color:#8A2C22;font-weight:600;margin-top:2px">면접관 일정 중복 (${esc(conflictWith)})</div>`:''}
               </div>
               <div style="display:flex;gap:4px">
                 ${conflictWith
                   ? `<button class="btn btn-sm" disabled style="opacity:.4;cursor:not-allowed">확정 불가</button>`
                   : `<button class="btn btn-sm" onclick="confirmSlot('${s.id}')">확정</button>`}
-                <button class="btn btn-sm" onclick="editSlotLocation('${s.id}')">📍 장소</button>
+                <button class="btn btn-sm" onclick="editSlotLocation('${s.id}')">장소</button>
                 <button class="btn btn-sm btn-danger" onclick="removeSlot('${s.id}')">삭제</button>
               </div>
             </div>`;
@@ -7744,7 +8036,7 @@ ${esc(selectedSlot.available_dates || '-')}</div>
   // 이 라운드 면접관이면 슈퍼어드민도 본인 가능시간 입력 (면접에 직접 들어가는 경우)
   const myAvailSection = isInterviewer ? `
     <div style="margin-bottom:16px">
-      <div style="font-size:12px;font-weight:700;color:#1a1a1a;margin-bottom:8px">📅 내 면접 가능 시간</div>
+      <div style="font-size:12px;font-weight:700;color:#262522;margin-bottom:8px">내 면접 가능 시간</div>
       <div style="font-size:11px;color:var(--text3);margin-bottom:8px">날짜 여러 개 선택 후 한번에 추가 가능</div>
       ${renderMiniCalendar('avail')}
       ${_myAvailDates.size > 0 ? `
@@ -7752,14 +8044,14 @@ ${esc(selectedSlot.available_dates || '-')}</div>
           <div style="font-size:12px;font-weight:600;margin-bottom:8px">날짜별 가능시간 설정</div>
           ${[..._myAvailDates].sort().map((d,i) => `
             <div style="padding:10px;background:var(--surface2);border-radius:var(--rxs);margin-bottom:8px">
-              <div style="font-size:12px;font-weight:600;color:#534AB7;margin-bottom:8px">${formatSlotDate(d)}</div>
+              <div style="font-size:12px;font-weight:600;color:#405775;margin-bottom:8px">${formatSlotDate(d)}</div>
               <div style="display:flex;gap:6px;align-items:center">
-                <span style="font-size:11px;font-weight:500;white-space:nowrap;color:#333">가능시간</span>
+                <span style="font-size:11px;font-weight:500;white-space:nowrap;color:#262522">가능시간</span>
                 <input type="time" id="availStart_${i}" value="09:00" style="flex:1;padding:6px;border:0.5px solid var(--border);border-radius:var(--rxs);font-size:12px">
-                <span style="font-size:11px;white-space:nowrap;color:#333">~</span>
+                <span style="font-size:11px;white-space:nowrap;color:#262522">~</span>
                 <input type="time" id="availEnd_${i}" value="18:00" style="flex:1;padding:6px;border:0.5px solid var(--border);border-radius:var(--rxs);font-size:12px">
               </div>
-              <label style="display:flex;align-items:center;gap:6px;margin-top:8px;font-size:11px;color:#333;cursor:pointer">
+              <label style="display:flex;align-items:center;gap:6px;margin-top:8px;font-size:11px;color:#262522;cursor:pointer">
                 <input type="checkbox" id="availLocDefault_${i}" checked onchange="toggleAvailLoc(${i}, this.checked)" style="width:14px;height:14px;accent-color:var(--accent)">
                 공고 면접 장소에서 진행${_schedDefaultLoc() ? ` (${esc(_schedDefaultLoc())})` : ''}
               </label>
@@ -7770,7 +8062,7 @@ ${esc(selectedSlot.available_dates || '-')}</div>
       <div style="margin-top:8px">
         ${_schedAvailability.filter(a=>a.admin_id===myId).map(a=>`
           <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 10px;border:0.5px solid var(--border);border-radius:var(--rxs);margin-bottom:4px;font-size:12px">
-            <span>${formatSlotDate(a.slot_date)} ${formatSlotTime(a.slot_time)}${a.slot_time_end?' ~ '+formatSlotTime(a.slot_time_end):''}${a.location?` <span style="color:#B25C00">· 📍 ${esc(a.location)}</span>`:''}</span>
+            <span>${formatSlotDate(a.slot_date)} ${formatSlotTime(a.slot_time)}${a.slot_time_end?' ~ '+formatSlotTime(a.slot_time_end):''}${a.location?` <span style="color:#A34A0C">· ${esc(a.location)}</span>`:''}</span>
             <button class="btn btn-sm btn-danger" style="padding:2px 8px;font-size:11px" onclick="removeMyAvailability('${a.id}')">삭제</button>
           </div>`).join('')}
       </div>
@@ -7799,25 +8091,25 @@ ${esc(selectedSlot.available_dates || '-')}</div>
     }
     const _ktLeft = _ktCount == null ? null : Math.max(0, ALIMTALK_MAX_PER_LINK - _ktCount);
     linkSection = `
-    <div style="padding:12px 14px;background:${_expired ? '#FCEBEB' : 'var(--surface2)'};border:1px dashed ${_expired ? '#E0A0A0' : 'var(--border2)'};border-radius:var(--rsm);margin-bottom:16px">
+    <div style="padding:12px 14px;background:${_expired ? '#F7E7E4' : 'var(--surface2)'};border:1px dashed ${_expired ? '#D9B5AF' : 'var(--border2)'};border-radius:var(--rsm);margin-bottom:16px">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:8px;flex-wrap:wrap">
-        <span style="font-size:12px;font-weight:700;color:#534AB7">🔗 지원자에게 발송된 선택 링크</span>
-        <span id="schedLinkRemain" style="font-size:12px;font-weight:700;color:${_expired ? '#A32D2D' : '#7A3D00'}">${_expired ? '⛔ 만료됨' : '⏱ 계산 중...'}</span>
+        <span style="font-size:12px;font-weight:700;color:#405775">지원자에게 발송된 선택 링크</span>
+        <span id="schedLinkRemain" style="font-size:12px;font-weight:700;color:${_expired ? '#8A2C22' : '#A34A0C'}">${_expired ? '만료됨' : '계산 중...'}</span>
       </div>
       <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--text2);margin-bottom:8px">
-        <span>📤 발송: <b>${_sentAt ? _fmt(_sentAt) : '-'}</b></span>
-        <span>⏳ 만료: <b>${_exp ? _fmt(_exp) : '-'}</b></span>
-        ${_ktCount != null ? `<span>📱 카톡 발송: <b>${_ktCount}회</b> / 최대 ${ALIMTALK_MAX_PER_LINK}회</span>` : ''}
+        <span>발송: <b>${_sentAt ? _fmt(_sentAt) : '-'}</b></span>
+        <span>만료: <b>${_exp ? _fmt(_exp) : '-'}</b></span>
+        ${_ktCount != null ? `<span>카톡 발송: <b>${_ktCount}회</b> / 최대 ${ALIMTALK_MAX_PER_LINK}회</span>` : ''}
       </div>
-      <div style="font-size:11px;word-break:break-all;color:#534AB7;cursor:pointer" title="클릭하면 복사됩니다" onclick="navigator.clipboard.writeText('${_selUrl}');showToast('✓ 링크 복사됨')">${_selUrl}</div>
+      <div style="font-size:11px;word-break:break-all;color:#405775;cursor:pointer" title="클릭하면 복사됩니다" onclick="navigator.clipboard.writeText('${_selUrl}');showToast('✓ 링크 복사됨')">${_selUrl}</div>
       <div style="font-size:10px;color:var(--text3);margin-top:4px">클릭하면 복사됩니다</div>
       ${_expired ? `
-      <div style="font-size:11px;color:#A32D2D;margin-top:8px">시간 내 응답이 없었습니다. 재발송하면 새 링크(2시간)가 만들어지고 이전 링크는 무효화됩니다.</div>
-      <button class="btn btn-primary btn-sm" style="width:100%;margin-top:8px;padding:10px" onclick="resendScheduleLink()">🔁 재발송 (새 링크 생성)</button>` : `
+      <div style="font-size:11px;color:#8A2C22;margin-top:8px">시간 내 응답이 없었습니다. 재발송하면 새 링크(2시간)가 만들어지고 이전 링크는 무효화됩니다.</div>
+      <button class="btn btn-primary btn-sm" style="width:100%;margin-top:8px;padding:10px" onclick="resendScheduleLink()">재발송 (새 링크 생성)</button>` : `
       ${_ktLeft === 0
-        ? `<button class="btn btn-sm" disabled style="width:100%;margin-top:8px;padding:8px;opacity:.45;cursor:not-allowed">📱 카톡 재발송 한도 도달 (링크당 ${ALIMTALK_MAX_PER_LINK}회) — 링크를 직접 전달해 주세요</button>`
-        : `<button class="btn btn-primary btn-sm" id="btnResendAlimtalk" style="width:100%;margin-top:8px;padding:9px" onclick="resendAlimtalk('${selectedSlot.token}')">📱 카톡 재발송 (같은 링크 · 남은 시간 그대로)${_ktLeft != null ? ` · ${_ktLeft}회 남음` : ''}</button>`}
-      <button class="btn btn-sm" style="width:100%;margin-top:6px;padding:8px" onclick="resendScheduleLink()">🔁 새 링크로 재발송 (2시간 새로 시작 · 이전 링크 무효화)</button>`}
+        ? `<button class="btn btn-sm" disabled style="width:100%;margin-top:8px;padding:8px;opacity:.45;cursor:not-allowed">카톡 재발송 한도 도달 (링크당 ${ALIMTALK_MAX_PER_LINK}회) — 링크를 직접 전달해 주세요</button>`
+        : `<button class="btn btn-primary btn-sm" id="btnResendAlimtalk" style="width:100%;margin-top:8px;padding:9px" onclick="resendAlimtalk('${selectedSlot.token}')">카톡 재발송 (같은 링크 · 남은 시간 그대로)${_ktLeft != null ? ` · ${_ktLeft}회 남음` : ''}</button>`}
+      <button class="btn btn-sm" style="width:100%;margin-top:6px;padding:8px" onclick="resendScheduleLink()">새 링크로 재발송 (2시간 새로 시작 · 이전 링크 무효화)</button>`}
     </div>`;
   }
 
@@ -7825,8 +8117,8 @@ ${esc(selectedSlot.available_dates || '-')}</div>
   window._schedIvList = allInterviewers;
   const _ivInputCnt = new Set(_schedAvailability.map(a => a.admin_id)).size;
   const viewerBtn = (allInterviewers.length || _schedAvailability.length) ? `
-    <button class="btn btn-sm" style="width:100%;margin-bottom:14px;padding:9px;font-size:12px;font-weight:600;background:#EEEDFE;color:#3C3489;border:1px solid #D6D3F5" onclick="openIvAvailViewer()">
-      👥 면접관 가능시간 달력 ${window._ivViewerClosedByUser ? '다시 보기' : '숨기기/보기'} <span style="font-weight:400;color:#6B64B8">(${_ivInputCnt}/${Math.max(allInterviewers.length, _ivInputCnt)}명 입력)</span>
+    <button class="btn btn-sm" style="width:100%;margin-bottom:14px;padding:9px;font-size:12px;font-weight:600;background:#E0E8F2;color:#2F435C;border:1px solid #D9D6CF" onclick="openIvAvailViewer()">
+      면접관 가능시간 달력 ${window._ivViewerClosedByUser ? '다시 보기' : '숨기기/보기'} <span style="font-weight:400;color:#5C5954">(${_ivInputCnt}/${Math.max(allInterviewers.length, _ivInputCnt)}명 입력)</span>
     </button>` : '';
   body.innerHTML = viewerBtn + finalSection + linkSection + confirmedSection + overlapSection + addSlotSection + myAvailSection;
   // 면접관 가능시간 창: 일정 패널 왼쪽에 자동으로 표시 (사용자가 ✕로 닫으면 이 지원자 패널에서는 다시 안 띄움)
@@ -7846,16 +8138,16 @@ function startSchedLinkCountdown() {
     if (!el || !exp) { if (_schedLinkTimer) { clearInterval(_schedLinkTimer); _schedLinkTimer = null; } return; }
     const diff = exp - new Date();
     if (diff <= 0) {
-      el.textContent = '⛔ 만료됨';
-      el.style.color = '#A32D2D';
+      el.textContent = '만료됨';
+      el.style.color = '#8A2C22';
       clearInterval(_schedLinkTimer); _schedLinkTimer = null;
       // 만료 순간 패널을 다시 그려 재발송 안내로 전환
       if (typeof loadSchedulePanel === 'function') loadSchedulePanel();
       return;
     }
     const h = Math.floor(diff / 3600000), m = Math.floor((diff % 3600000) / 60000), sec = Math.floor((diff % 60000) / 1000);
-    el.textContent = `⏱ 남은 시간 ${h > 0 ? h + '시간 ' : ''}${m}분 ${String(sec).padStart(2,'0')}초`;
-    el.style.color = diff < 15 * 60000 ? '#A32D2D' : '#7A3D00';
+    el.textContent = `남은 시간 ${h > 0 ? h + '시간 ' : ''}${m}분 ${String(sec).padStart(2,'0')}초`;
+    el.style.color = diff < 15 * 60000 ? '#8A2C22' : '#A34A0C';
   };
   tick();
   _schedLinkTimer = setInterval(tick, 1000);
@@ -7913,7 +8205,7 @@ function buildOverlapSection(allInterviewers) {
 
   if (!overlapDates.length) {
     return `<div style="margin-bottom:16px">
-      <div style="font-size:12px;font-weight:700;color:#1a1a1a;margin-bottom:8px">👥 면접관 가능시간 현황</div>
+      <div style="font-size:12px;font-weight:700;color:#262522;margin-bottom:8px">면접관 가능시간 현황</div>
       ${allInterviewers.map(iv => {
         const myAvail = _schedAvailability.filter(a => a.admin_id === iv.admin_id);
         return `<div style="display:flex;justify-content:space-between;padding:8px;border:0.5px solid var(--border);border-radius:var(--rxs);margin-bottom:4px;font-size:12px">
@@ -7926,7 +8218,7 @@ function buildOverlapSection(allInterviewers) {
   }
 
   return `<div style="margin-bottom:16px">
-    <div style="font-size:12px;font-weight:700;color:#1a1a1a;margin-bottom:4px">👥 면접관 가능시간 현황</div>
+    <div style="font-size:12px;font-weight:700;color:#262522;margin-bottom:4px">면접관 가능시간 현황</div>
     ${allInterviewers.map(iv => {
       const cnt = _schedAvailability.filter(a => a.admin_id === iv.admin_id).length;
       return `<div style="display:flex;justify-content:space-between;padding:6px 8px;border:0.5px solid var(--border);border-radius:var(--rxs);margin-bottom:4px;font-size:12px">
@@ -7934,13 +8226,13 @@ function buildOverlapSection(allInterviewers) {
         <span style="color:${cnt?'var(--accent)':'var(--text3)'}">${cnt}개 입력</span>
       </div>`;
     }).join('')}
-    <div style="font-size:12px;font-weight:700;color:#B25C00;margin:10px 0 6px">📋 면접관 가능 날짜 (슬롯 추가 가능)</div>
+    <div style="font-size:12px;font-weight:700;color:#A34A0C;margin:10px 0 6px">면접관 가능 날짜 (슬롯 추가 가능)</div>
     ${overlapDates.map(([date, avails]) => {
       const uniqueAdmins = [...new Set(avails.map(a => a.admin_id))];
       const names = uniqueAdmins.map(aid => {
         const iv = allInterviewers.find(i => i.admin_id === aid);
         const customLoc = avails.find(a => a.admin_id === aid && a.location)?.location;
-        return (iv?.admin_profiles?.name || '-') + (customLoc ? ` (📍${customLoc})` : '');
+        return (iv?.admin_profiles?.name || '-') + (customLoc ? ` (${customLoc})` : '');
       });
       // 겹치는 시간대 계산 (교집합)
       const getMinutes = t => { if (!t) return null; const [h,m] = t.split(':').map(Number); return h*60+m; };
@@ -7973,17 +8265,17 @@ function buildOverlapSection(allInterviewers) {
         : '겹치는 시간 없음';
       const alreadyAdded = _schedSlots.some(s => s.slot_date === date);
       const allAvail = uniqueAdmins.length >= ivCount;
-      const _bd = allAvail ? '#F5CFA0' : 'var(--border)';
-      const _bg = allAvail ? '#FEF3E2' : 'var(--surface2)';
+      const _bd = allAvail ? '#EFCBA6' : 'var(--border)';
+      const _bg = allAvail ? '#FCEBDA' : 'var(--surface2)';
       const _badge = allAvail
-        ? `<span style="font-size:10px;font-weight:700;color:#3B6D11;background:#EAF3DE;padding:2px 6px;border-radius:10px;margin-left:6px">${ivCount > 1 ? '전원 가능' : '가능'}</span>`
-        : `<span style="font-size:10px;font-weight:700;color:#7A3D00;background:#FEF3E2;padding:2px 6px;border-radius:10px;margin-left:6px">${uniqueAdmins.length}/${ivCount}명 가능</span>`;
+        ? `<span style="font-size:10px;font-weight:700;color:#1F6B42;background:#E3F1E8;padding:2px 6px;border-radius:10px;margin-left:6px">${ivCount > 1 ? '전원 가능' : '가능'}</span>`
+        : `<span style="font-size:10px;font-weight:700;color:#A34A0C;background:#FCEBDA;padding:2px 6px;border-radius:10px;margin-left:6px">${uniqueAdmins.length}/${ivCount}명 가능</span>`;
       return `<div style="border:1.5px solid ${_bd};background:${_bg};border-radius:var(--rsm);padding:10px;margin-bottom:6px">
-        <div style="font-size:13px;font-weight:600;color:#1a1a1a;margin-bottom:4px">${formatSlotDate(date)}${_badge}</div>
-        <div style="font-size:11px;color:#7A3D00;margin-bottom:4px">${esc(names.join(', '))} 가능</div>
-        <div style="font-size:12px;font-weight:600;color:#534AB7;margin-bottom:6px">🔗 ${uniqueAdmins.length > 1 ? '겹치는 시간' : '가능 시간'}: ${overlapStr}</div>
+        <div style="font-size:13px;font-weight:600;color:#262522;margin-bottom:4px">${formatSlotDate(date)}${_badge}</div>
+        <div style="font-size:11px;color:#A34A0C;margin-bottom:4px">${esc(names.join(', '))} 가능</div>
+        <div style="font-size:12px;font-weight:600;color:#405775;margin-bottom:6px">${uniqueAdmins.length > 1 ? '겹치는 시간' : '가능 시간'}: ${overlapStr}</div>
         ${alreadyAdded
-          ? `<div style="font-size:11px;color:#3B6D11;font-weight:600">✓ 슬롯 추가됨</div>`
+          ? `<div style="font-size:11px;color:#1F6B42;font-weight:600">✓ 슬롯 추가됨</div>`
           : `<button class="btn btn-sm" style="font-size:11px;width:100%" onclick="quickAddSlot('${date}')">이 날짜로 슬롯 추가</button>`}
       </div>`;
     }).join('')}
@@ -7992,7 +8284,7 @@ function buildOverlapSection(allInterviewers) {
 
 // ── 면접관 가능시간 달력 뷰어 (일정 패널 옆 작은 창) ─────────────
 let _ivViewYear = null, _ivViewMonth = null, _ivViewDate = null;
-const IV_COLORS = ['#534AB7','#D9822B','#2E8B57','#C2416B','#1F7FBF','#8A6D1F','#6B7280'];
+const IV_COLORS = ['#405775','#D9822B','#2E8B57','#C2416B','#1F7FBF','#8A6D1F','#6B7280'];
 function _ivColorMap() {
   const ids = [...new Set([...(window._schedIvList || []).map(i => i.admin_id), ..._schedAvailability.map(a => a.admin_id)])];
   const m = {}; ids.forEach((id, i) => { m[id] = IV_COLORS[i % IV_COLORS.length]; }); return m;
@@ -8061,8 +8353,8 @@ function renderIvAvailViewer() {
     const list = byDate[ds] || [];
     const who = [...new Set(list.map(a => a.admin_id))];
     const sel = ds === _ivViewDate;
-    cells += `<div ${list.length ? `onclick="ivViewPick('${ds}')"` : ''} style="height:34px;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;${list.length ? 'cursor:pointer;' : 'color:var(--text3);'}${sel ? 'background:#EEEDFE;outline:1.5px solid #534AB7;' : (list.length ? 'background:var(--surface2);' : '')}">
-      <span style="${list.length ? 'font-weight:700;color:#1a1a1a' : ''}">${d}</span>
+    cells += `<div ${list.length ? `onclick="ivViewPick('${ds}')"` : ''} style="height:34px;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;${list.length ? 'cursor:pointer;' : 'color:var(--text3);'}${sel ? 'background:#E0E8F2;outline:1.5px solid #405775;' : (list.length ? 'background:var(--surface2);' : '')}">
+      <span style="${list.length ? 'font-weight:700;color:#262522' : ''}">${d}</span>
       <span style="display:flex;gap:2px;height:5px">${who.slice(0, 5).map(id => `<i style="width:5px;height:5px;border-radius:50%;background:${colors[id]}"></i>`).join('')}</span>
     </div>`;
   }
@@ -8070,13 +8362,13 @@ function renderIvAvailViewer() {
   const ivIds = Object.keys(colors);
   el.innerHTML = `
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-      <div style="font-size:13px;font-weight:700">👥 면접관 가능시간 <span style="font-size:11px;font-weight:500;color:var(--text3)">${_schedRound}차</span></div>
+      <div style="font-size:13px;font-weight:700">면접관 가능시간 <span style="font-size:11px;font-weight:500;color:var(--text3)">${_schedRound}차</span></div>
       <button class="modal-close" onclick="closeIvAvailViewer(true)" style="font-size:14px" title="닫기">✕</button>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:4px 10px;margin-bottom:8px">
       ${ivIds.map(id => {
         const n = _schedAvailability.filter(a => a.admin_id === id).length;
-        return `<span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;color:${n ? '#333' : 'var(--text3)'}"><i style="width:8px;height:8px;border-radius:50%;background:${colors[id]}"></i>${esc(_ivName(id))}${n ? '' : ' (미입력)'}</span>`;
+        return `<span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;color:${n ? '#262522' : 'var(--text3)'}"><i style="width:8px;height:8px;border-radius:50%;background:${colors[id]}"></i>${esc(_ivName(id))}${n ? '' : ' (미입력)'}</span>`;
       }).join('')}
     </div>
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
@@ -8087,13 +8379,13 @@ function renderIvAvailViewer() {
     <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:10px;color:var(--text3);text-align:center;margin-bottom:2px">${['일','월','화','수','목','금','토'].map(x => `<div>${x}</div>`).join('')}</div>
     <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px">${cells}</div>
     <div style="margin-top:10px;border-top:0.5px solid var(--border);padding-top:8px">
-      ${_ivViewDate ? `<div style="font-size:12px;font-weight:700;color:#534AB7;margin-bottom:6px">${formatSlotDate(_ivViewDate)}</div>` : ''}
+      ${_ivViewDate ? `<div style="font-size:12px;font-weight:700;color:#405775;margin-bottom:6px">${formatSlotDate(_ivViewDate)}</div>` : ''}
       ${dayList.length ? dayList.map(a => `
         <div style="display:flex;align-items:center;gap:6px;font-size:12px;padding:4px 0">
           <i style="width:8px;height:8px;border-radius:50%;background:${colors[a.admin_id]};flex-shrink:0"></i>
           <span style="font-weight:600;min-width:48px">${esc(_ivName(a.admin_id))}</span>
           <span>${_hm(a.slot_time)}${a.slot_time_end ? '~' + _hm(a.slot_time_end) : ''}</span>
-          ${a.location ? `<span style="color:#B25C00;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">· ${esc(a.location)}</span>` : ''}
+          ${a.location ? `<span style="color:#A34A0C;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">· ${esc(a.location)}</span>` : ''}
         </div>`).join('') : `<div style="font-size:11px;color:var(--text3);text-align:center;padding:6px">${_schedAvailability.length ? '점이 있는 날짜를 누르면 시간이 보입니다' : '아직 입력된 가능시간이 없습니다'}</div>`}
     </div>`;
 }
