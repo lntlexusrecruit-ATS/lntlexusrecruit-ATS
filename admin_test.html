@@ -858,6 +858,55 @@ body{font-family:'Pretendard',-apple-system,sans-serif;background:var(--bg);colo
 .schedule-panel .slot-card{border-width:1px}
 .btn-pass,.btn-fail{border-width:1px}
 .btn.btn-pass{color:#1F6B42!important}.btn.btn-fail{color:#8A2C22!important}
+/* 공고 현황: 낮은 카드, 할 일이 있는 숫자만 색 */
+.job-dash-grid{gap:12px}
+.job-dash-card{padding:14px 16px 0;display:flex;flex-direction:column}
+.job-dash-card-title{font-size:16px;padding-right:0;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.job-dash-card-dept{margin-bottom:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.job-dash-card-stats{border:none;gap:6px;margin-bottom:12px}
+.job-dash-stat,.job-dash-stat + .job-dash-stat{border:none}
+.job-dash-stat{flex-direction:row;justify-content:space-between;align-items:center;border-radius:6px;padding:0 12px;height:40px;background:#F6F4F0}
+.job-dash-stat-label{margin:0;font-size:13px;color:inherit}
+.job-dash-stat-val{font-size:22px;color:inherit}
+.job-dash-stat.zero{color:var(--text3)}
+.job-dash-stat.zero .job-dash-stat-val{font-weight:400}
+.job-dash-stat.new{background:#DCE6F0;color:#2F4F75}
+.job-dash-stat.rev{background:#FCEBDA;color:#A34A0C}
+.job-dash-stat.iv{background:#D9ECEC;color:#1B5E66}
+.job-dash-stat.pass{background:#E3F1E8;color:#1F6B42}
+.job-dash-card.mine{border-color:#E2A878}
+.job-dash-go{margin-left:auto;font-size:13px;color:var(--text2);white-space:nowrap}
+.job-dash-card:hover .job-dash-go{color:var(--accent);font-weight:600}
+.job-dash-foot{margin:auto -16px 0;padding:7px 16px;border-top:1px solid #E9E6E0;min-height:39px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text3)}
+.job-dash-iv-label{margin:0;white-space:nowrap}
+#dashboardContent .iv-badge.pending{background:#EFEDE8}
+@media (max-width:1400px){.job-dash-stat{flex-direction:column-reverse;justify-content:center;height:50px;padding:0 4px;gap:2px}.job-dash-stat-label{font-size:12px}}
+@media (max-width:768px){.job-dash-card{padding:12px 14px 0}.job-dash-card-stats{gap:6px!important}.job-dash-foot{margin:auto -14px 0;padding:7px 14px}}
+/* 홈: 할 일별 지점 목록 */
+.ht{display:grid;grid-template-columns:1.5fr;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px;align-items:start}
+.ht-col{background:var(--surface);border:1px solid #BAC4CE;border-radius:8px;overflow:hidden;padding-bottom:6px;min-width:0}
+.ht-head{border-bottom:2px solid var(--k,#4C6179);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 18px 12px;font-size:17px;font-weight:700;color:var(--text);word-break:keep-all}
+.ht-head small{display:block;font-size:13px;font-weight:400;color:var(--text2);margin-top:2px}
+.ht b{white-space:nowrap;line-height:1.1;color:#2F4F75}
+.ht i{font-style:normal;font-size:14px;font-weight:500;color:var(--text2);margin-left:3px}
+.ht-head b{font-size:34px;color:var(--k,#2F4F75)}
+.ht-col[data-k=n]{--k:#3F5F86}
+.ht-col[data-k=rv]{--k:#5F666D}
+.ht-col[data-k=w]{--k:#A0641F}
+.ht-col[data-k=u]{--k:#2B7272}
+.ht-col[data-k=f]{--k:#97483E}
+.ht-head b.zero{color:var(--text3);font-weight:400}
+.ht-row{font-family:inherit;width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:46px;padding:6px 18px;border:none;border-top:1px solid #E3E5E7;background:none;text-align:left;font-size:17px;font-weight:600;color:var(--text);cursor:pointer;word-break:keep-all}
+.ht-head+*{border-top:none!important}
+.ht-row:hover{background:#EEF2F6}
+.ht-row span{min-width:0}
+.ht-row small{font-size:13px;font-weight:400;color:var(--text2);margin-left:8px}
+.ht-col:not(:first-child) .ht-row small{display:none}
+.ht-row b{font-size:22px;color:var(--text)}
+.ht-none{border-top:1px solid #E9E6E0;padding:12px 18px;font-size:14px;color:var(--text3)}
+@media (min-width:1101px) and (max-width:1500px){.ht{gap:10px}.ht-head{padding:12px 14px;font-size:15px;white-space:nowrap}.ht-head small{display:none}.ht-head b{font-size:30px}.ht-row{padding:6px 14px;font-size:16px}.ht-none{padding:12px 14px}}
+@media (max-width:1100px){.ht{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.ht{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -986,7 +1035,7 @@ function safeUrl(u) {
       <!-- 공고 대시보드 (기본 홈) -->
       <div id="pageDashboard" class="hidden">
         <div class="topbar">
-          <div class="topbar-title">공고 현황</div>
+          <div class="topbar-title">공고 현황<span class="topbar-sub" id="dashSub"></span></div>
           <button class="btn btn-sm" id="refreshDashBtn" onclick="loadDashboard()">↻ 새로고침</button>
         </div>
         <div class="content">
@@ -2011,77 +2060,6 @@ function computeDispatchTodos(postingIds) {
   return { reviewNeeded, waitingSchedule, upcomingInterviews, decisionNeeded, totalApps: cands.length };
 }
 
-function tagDispatch(arr, flag) { return arr.map(x => Object.assign({}, x, { _isDispatch: flag })); }
-
-function mergeTodos(t1, t2) {
-  return {
-    reviewNeeded: [...tagDispatch(t1.reviewNeeded,false), ...tagDispatch(t2.reviewNeeded,true)],
-    waitingSchedule: [...tagDispatch(t1.waitingSchedule,false), ...tagDispatch(t2.waitingSchedule,true)],
-    upcomingInterviews: [...tagDispatch(t1.upcomingInterviews,false), ...tagDispatch(t2.upcomingInterviews,true)],
-    decisionNeeded: [...tagDispatch(t1.decisionNeeded,false), ...tagDispatch(t2.decisionNeeded,true)],
-    totalApps: t1.totalApps + t2.totalApps
-  };
-}
-
-// 전체 합산용 큰 카드 (클릭 시 첫 번째 해당 공고로 이동 — 단일 공고가 아니므로 안내만)
-function summaryCardHtml(icon, count, label, color) {
-  const desc = {'이력서 검토 필요':'새로 들어온 지원서입니다','면접 일정 선택 대기':'지원자가 아직 시간을 고르지 않았습니다','예정된 면접':'일정이 확정된 면접입니다','합/불 결정 필요':'면접은 끝났고 결과가 미정입니다'}[label] || '';
-  const on = (label === '이력서 검토 필요' && count > 0) ? ' on' : '';
-  return `<div class="home-card${on}">
-    <div class="home-card-t">${label}</div>
-    <div class="home-card-n">${count}<span>건</span></div>
-    <div class="home-card-d">${desc}</div>
-  </div>`;
-}
-
-// 공고별 미니 통계 — 클릭 가능한 작은 숫자 4개를 한 줄에 배치
-function jobTodoRowHtml(jobMeta, todos, isDispatch) {
-  const { reviewNeeded, waitingSchedule, upcomingInterviews, decisionNeeded } = todos;
-  const id = jobMeta.id;
-  const goPipeline = isDispatch
-    ? `openDispatchDetail('${id}')`
-    : `openJobPipeline('${id}')`;
-  const goInterviewRoom = `showPage('interviewroom', document.getElementById('sbInterviewroom'))`;
-
-  function miniStat(count, label, color, bg, action) {
-    const clickable = count > 0;
-    return `<div class="${clickable?'home-ministat clickable':'home-ministat'}" ${clickable ? `onclick="${action}"` : ''} style="background:${bg}">
-      <div class="home-ministat-label">${label}</div>
-      <div class="home-ministat-val" style="color:${color}">${count}</div>
-    </div>`;
-  }
-
-  return `<div class="home-job-row">
-    <div class="home-job-row-title">
-      <span class="home-job-row-name">${isDispatch ? '<span class="home-tag">파견</span>' : ''}${esc(jobMeta.title)}${jobMeta.is_active === false ? ' <span style="font-size:11px;font-weight:600;color:#7A3D00;background:#FEF3E2;padding:2px 8px;border-radius:10px;vertical-align:middle">마감 · 처리 남음</span>' : ''}</span>
-      <span class="home-job-row-dept">${esc(jobMeta.department) || ''}</span>
-    </div>
-    <div class="home-job-row-stats">
-      ${miniStat(reviewNeeded.length, '검토 필요', '#B25C00', '#FEF3E2', goPipeline)}
-      ${miniStat(waitingSchedule.length, '면접 일정<br>입력 대기', '#405775', '#E0E8F2', goPipeline)}
-      ${miniStat(upcomingInterviews.length, '면접 예정', '#185FA5', '#E6F1FB', goInterviewRoom)}
-      ${miniStat(decisionNeeded.length, '합/불 대기', '#A32D2D', '#FCEBEB', goPipeline)}
-    </div>
-  </div>`;
-}
-
-// 공고 목록(jobs)과 postings(파견) 각각을 순회해서 할일이 있는(또는 전체) 공고 행 렌더
-// asReviewer=true: 일반 관리자 홈 — 서류검토 담당 공고는 '관리자검토' 단계를 검토 필요로 표시
-function jobByJobListHtml(jobs, postings, asReviewer = false) {
-  const permIds = new Set(window._myPermJobIds || []);
-  const reviewStageOf = j => !asReviewer ? '지원완료' : (permIds.has(j.id) ? '관리자검토' : null);
-  // 마감 공고는 숨김 — 단, 처리할 일이 남아 있으면 '마감' 표시와 함께 유지 (2026-11-16)
-  const _closed = x => x.is_active === false;
-  const _hasTodo = t => (t.reviewNeeded.length + t.waitingSchedule.length + t.upcomingInterviews.length + t.decisionNeeded.length) > 0;
-  const jobRows = jobs.map(j => ({ m: j, t: computeTodos([j.id], reviewStageOf(j)), d: false }));
-  const postingRows = postings.map(p => ({ m: p, t: computeDispatchTodos([p.id]), d: true }));
-  const allRows = [...jobRows, ...postingRows]
-    .filter(r => !_closed(r.m) || _hasTodo(r.t))
-    .map(r => jobTodoRowHtml(r.m, r.t, r.d));
-  if (!allRows.length) return '<div class="empty-stats">표시할 공고가 없습니다.</div>';
-  return `<div class="home-job-list"><div class="home-job-head"><div>공고</div><div>이력서 검토</div><div>일정 선택 대기</div><div>예정된 면접</div><div>합·불 결정</div></div>${allRows.join('')}</div>`;
-}
-
 function myAssignedJobIds() {
   const ids1 = allJobInterviewers1.filter(ji => ji.admin_id === currentAdmin.id).map(ji => ji.job_id);
   const ids2 = allJobInterviewers2.filter(ji => ji.admin_id === currentAdmin.id).map(ji => ji.job_id);
@@ -2092,59 +2070,61 @@ function myAssignedDispatchPostingIds() {
   return [...new Set(allDispatchJobInterviewers.filter(ji => ji.admin_id === currentAdmin.id).map(ji => ji.dispatch_posting_id))];
 }
 
+// 공고 제목에서 지점 이름만: '안양전시장 …' → 안양전시장, '… 모집(양재)' → 양재, 없으면 부서명
+function homeBranchName(m) {
+  const t = String(m.title || '');
+  const a = t.match(/([^\s\-()\[\]]+(?:전시장|서비스센터|센터|지점))/), b = t.match(/\(([^()]{1,12})\)\s*$/);
+  return a ? a[1] : b ? b[1].trim() : (m.department || t || '-');
+}
+
+// 홈: 할 일별로 묶고, 해당되는 지점만 인원 많은 순서로 나열 (0명은 숨김)
+// asReviewer=true(일반 관리자): 서류검토 담당 공고는 '관리자검토' 단계 인원도 표시
+function homeBranchHtml(jobs, postings, asReviewer = false) {
+  const permIds = new Set(window._myPermJobIds || []);
+  const mine = new Set(asReviewer ? [] : [...myAssignedJobIds(), ...myAssignedDispatchPostingIds()]);
+  const list = [
+    ...jobs.map(m => ({ m, t: computeTodos([m.id]), rv: asReviewer && permIds.has(m.id) ? computeTodos([m.id], '관리자검토').reviewNeeded.length : null, go: `openJobPipeline('${m.id}')` })),
+    ...postings.map(m => ({ m, t: computeDispatchTodos([m.id]), rv: null, go: `openDispatchDetail('${m.id}')`, d: true }))
+  ].map(x => ({ ...x, n: x.t.reviewNeeded.length, w: x.t.waitingSchedule.length, u: x.t.upcomingInterviews.length, f: x.t.decisionNeeded.length }))
+    .map(x => ({ ...x, todo: (x.rv || 0) + x.w + x.u + x.f }))
+    .filter(x => x.m.is_active !== false || x.n + x.todo > 0) // 마감 공고는 할 일이 남은 경우만
+    .sort((x, y) => y.n - x.n || y.todo - x.todo);
+  if (!list.length) return '<div class="empty-stats">표시할 공고가 없습니다.</div>';
+  const room = "showPage('interviewroom', document.getElementById('sbInterviewroom'))";
+  const col = (label, desc, k, go) => {
+    const rows = list.filter(x => x[k] > 0).sort((a, b) => b[k] - a[k]);
+    return `<div class="ht-col" data-k="${k}">
+      <div class="ht-head"><span>${label}<small>${desc}</small></span><b class="${rows.length ? '' : 'zero'}">${rows.reduce((n, x) => n + x[k], 0)}<i>명</i></b></div>
+      ${rows.map(x => `<button type="button" class="ht-row" title="${esc(x.m.title)}" onclick="${go || x.go}"><span>${esc(homeBranchName(x.m))}<small>${[x.d ? '파견' : '', x.m.is_active === false ? '마감' : '', mine.has(x.m.id) ? '내 담당' : '', esc(x.m.department) || ''].filter(Boolean).join(' · ')}</small></span><b>${x[k]}<i>명</i></b></button>`).join('') || '<div class="ht-none">없습니다</div>'}
+    </div>`;
+  };
+  return `<div class="ht">
+    ${col('신규지원자', '새로 들어온 지원서', 'n')}
+    ${list.some(x => x.rv != null) ? col('서류 검토', '내가 검토할 지원서', 'rv') : ''}
+    ${col('일정 선택 대기', '지원자가 시간을 고르는 중', 'w')}
+    ${col('예정된 면접', '날짜가 정해진 면접', 'u', room)}
+    ${col('합/불 결정', '면접 평가가 아직 없는 지원자', 'f')}
+  </div>`;
+}
+
 function renderHome() {
   const c = document.getElementById('homeContent');
   const isSuper = adminProfile?.role === 'superadmin';
   const myName = adminProfile?.name || currentAdmin?.email?.split('@')[0] || '관리자';
 
   let html = `<div style="font-size:20px;font-weight:700;color:var(--text);margin-bottom:2px">안녕하세요, ${myName}님</div>
-    <div style="font-size:14px;color:var(--text2);margin-bottom:16px">오늘 처리해야 할 일들을 한눈에 확인하세요.</div>`;
+    <div style="font-size:14px;color:var(--text2);margin-bottom:12px">지점을 누르면 해당 화면이 열립니다.</div>`;
 
   if (isSuper) {
-    // 전체 공고 기준 합산 카드
-    const allJobIds = allJobs.map(j => j.id);
-    const allPostingIds = allDispatchPostingsHome.map(p => p.id);
-    const t1 = computeTodos(allJobIds);
-    const t2 = computeDispatchTodos(allPostingIds);
-    const merged = mergeTodos(t1, t2);
-
-    html += `<div class="stats-section-label">전체 공고 기준 (일반 + 파견직)</div>
-      <div style="font-size:12px;color:var(--text2);margin-bottom:10px">모집 중: 일반 ${allJobs.filter(j => j.is_active !== false).length}개 · 파견 ${allDispatchPostingsHome.filter(p => p.is_active !== false).length}개 공고</div>
-      <div class="stats-grid">
-        ${summaryCardHtml('📋', merged.reviewNeeded.length, '이력서 검토 필요', '#B25C00')}
-        ${summaryCardHtml('🗓️', merged.waitingSchedule.length, '면접 일정 선택 대기', '#405775')}
-        ${summaryCardHtml('✅', merged.upcomingInterviews.length, '예정된 면접', '#185FA5')}
-        ${summaryCardHtml('⚖️', merged.decisionNeeded.length, '합/불 결정 필요', '#A32D2D')}
-      </div>
-
-      <div class="stats-section-label">공고별 현황</div>
-      <div style="font-size:12px;color:var(--text2);margin-bottom:10px">숫자를 클릭하면 해당 공고의 처리 화면으로 이동합니다</div>
-      ${jobByJobListHtml(allJobs, allDispatchPostingsHome)}
-    `;
-
-    // 본인이 면접관으로 배정된 공고
-    const myJobIds = myAssignedJobIds();
-    const myPostingIds = myAssignedDispatchPostingIds();
-    const myJobs = allJobs.filter(j => myJobIds.includes(j.id));
-    const myPostings = allDispatchPostingsHome.filter(p => myPostingIds.includes(p.id));
-    html += `<div class="stats-section-label">내가 면접관으로 배정된 공고</div>`;
-    if (myJobs.length || myPostings.length) {
-      html += jobByJobListHtml(myJobs, myPostings);
-    } else {
-      html += `<div class="empty-stats">현재 면접관으로 배정된 공고가 없습니다.</div>`;
-    }
+    html += homeBranchHtml(allJobs, allDispatchPostingsHome);
   } else {
     const myJobIds = myAssignedJobIds();
     const myPostingIds = myAssignedDispatchPostingIds();
     const myJobs = allJobs.filter(j => myJobIds.includes(j.id));
     const myPostings = allDispatchPostingsHome.filter(p => myPostingIds.includes(p.id));
-    html += `<div class="stats-section-label">내가 담당하는 공고 (서류검토·면접)</div>`;
-    if (myJobs.length || myPostings.length) {
-      html += `<div style="font-size:12px;color:var(--text2);margin-bottom:10px">숫자를 클릭하면 해당 공고의 처리 화면으로 이동합니다</div>`;
-      html += jobByJobListHtml(myJobs, myPostings, true);
-    } else {
-      html += `<div class="empty-stats">현재 면접관으로 배정된 공고가 없습니다. 관리자에게 문의해주세요.</div>`;
-    }
+    html += (myJobs.length || myPostings.length)
+      ? homeBranchHtml(myJobs, myPostings, true)
+      : '<div class="empty-stats">현재 면접관으로 배정된 공고가 없습니다. 관리자에게 문의해주세요.</div>';
   }
 
   c.innerHTML = html;
@@ -2472,34 +2452,21 @@ async function loadDashboard() {
         }).length
       : 0;
 
-    return `<div class="job-dash-card" onclick="openJobPipeline('${j.id}')">
-      <span class="job-dash-status">모집중</span>
+    return `<div class="job-dash-card${myPendingCount > 0 ? ' mine' : ''}" onclick="openJobPipeline('${j.id}')">
       <div class="job-dash-card-title">${esc(j.title)}</div>
       <div class="job-dash-card-dept">${esc(j.department)||''} ${j.location?'· '+esc(j.location):''}</div>
       <div class="job-dash-card-stats">
-        <div class="job-dash-stat">
-          <div class="job-dash-stat-val${newApps ? '' : ' zero'}">${newApps}</div>
-          <div class="job-dash-stat-label">신규지원</div>
-        </div>
-        <div class="job-dash-stat">
-          <div class="job-dash-stat-val${reviewing ? '' : ' zero'}">${reviewing}</div>
-          <div class="job-dash-stat-label">검토중</div>
-        </div>
-        <div class="job-dash-stat">
-          <div class="job-dash-stat-val${interview ? '' : ' zero'}">${interview}</div>
-          <div class="job-dash-stat-label">면접중</div>
-        </div>
-        <div class="job-dash-stat">
-          <div class="job-dash-stat-val${passed ? ' pass' : ' zero'}">${passed}</div>
-          <div class="job-dash-stat-label">최종합격</div>
-        </div>
+        ${[['신규지원', newApps, 'new'], ['검토중', reviewing, 'rev'], ['면접중', interview, 'iv'], ['최종합격', passed, 'pass']].map(([t, n, k]) => `<div class="job-dash-stat ${n ? k : 'zero'}">
+          <span class="job-dash-stat-label">${t}</span><b class="job-dash-stat-val">${n}</b>
+        </div>`).join('')}
       </div>
-      ${myPendingCount > 0 ? `<div class="job-dash-mine">내 면접 의견 대기: ${myPendingCount}명</div>` : ''}
-      ${jInterviewers.length > 0 ? renderInterviewerBadgesSummary(j.id, jobApps, jInterviewers, allApprovals||[]) : ''}
+      <div class="job-dash-foot">${!interview ? '' : jInterviewers.length ? renderInterviewerBadgesSummary(j.id, jobApps, jInterviewers, allApprovals||[]) : '1차 면접관 미지정'}<span class="job-dash-go">지원자 보기 →</span></div>
     </div>`;
   }).join('');
 
   c.innerHTML = `<div class="job-dash-grid">${html}</div>`;
+  const sub = document.getElementById('dashSub');
+  if (sub) sub.textContent = `모집 중 ${jobs.length}개`;
 }
 
 function renderInterviewerBadgesSummary(jobId, jobApps, interviewers, allApprovals) {
@@ -2519,7 +2486,7 @@ function renderInterviewerBadgesSummary(jobId, jobApps, interviewers, allApprova
     </span>`;
   }).join('');
 
-  return `<div class="job-dash-iv-label">면접관 의견 현황</div>
+  return `<span class="job-dash-iv-label">면접관 의견</span>
     <div class="interviewer-badges">${summary}</div>`;
 }
 
